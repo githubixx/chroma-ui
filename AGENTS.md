@@ -51,6 +51,28 @@
   layouts, System mode, and usable native controls without JavaScript. Optional
   helpers must not take ownership of consumer persistence or application policy.
 
+### Bitmap-driven themes
+
+- Keep 9-slice `::before`/`::after` `border-image` frames inside the element
+  bounds (`inset: 0`, `pointer-events: none`); negative insets expand
+  `scrollWidth` and break horizontal-overflow checks on `.toolbar` / `.ui-pager`.
+- Do not tile directional panel bitmaps (gradients, top sheens, or radial
+  blooms); author seamless tiles or use `background-size: 100% 100%` with
+  `background-repeat: no-repeat` to avoid seams on tall cards.
+- When `--surface-color` is translucent so background artwork shows through,
+  explicitly set an opaque `background-color` on `.custom-select-dropdown` and
+  `.nav-burger-menu`, and an opaque high-contrast (`>= 4.5:1`) background on
+  `.custom-select-option.selected`.
+- Prefer fonts already loaded by [base.css](assets/css/base.css) or hash-locked
+  in [resources.lock.json](test/e2e/resources.lock.json) unless deliberately
+  updating the lockfile.
+- When adding a bundled bitmap theme, update [catalog_test.go](catalog_test.go),
+  [example_test.go](example_test.go), [themes_test.go](themes_test.go)
+  (SHA-256 fingerprints and whole-override artwork isolation),
+  [showcase.spec.mjs](test/e2e/showcase.spec.mjs) (`themes` and responsive
+  artwork checks), [README.md](README.md), and [GALLERY.md](GALLERY.md) with a
+  verified showcase screenshot under `screenshots/`.
+
 ## Verification
 
 - Run the smallest existing checks covering the change, expanding to the
