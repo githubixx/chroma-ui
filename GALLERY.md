@@ -76,6 +76,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the retro-arcade theme](screenshots/retro-arcade.png)
 
+## retro-arcade-2
+
+![Memory Desk with the retro-arcade-2 theme](screenshots/retro-arcade-2.png)
+
 ## solar-system-1
 
 ![Memory Desk with the solar-system-1 theme](screenshots/solar-system-1.png)

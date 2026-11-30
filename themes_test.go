@@ -93,6 +93,13 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"golden-orbit-1/assets/field-recess.webp":                        "bb2532ead41a4a518f8936ce65f57967cc7fe442187ff2d2c21603b27e87c435",
 		"golden-orbit-1/assets/panel-frame.webp":                         "dcec1f0bdc28c4447f7f79c9968c76b398a109a3cd474fe5f536875260469d43",
 		"golden-orbit-1/assets/panel-surface.webp":                       "12fc2129a700c7e51155c23faee114ce42e26794be9fdd991b4b87f856cc7fc5",
+		"retro-arcade-2/theme.yaml":                                      "ff75753c9f8360726bedaf7f98327c375468b2bea10fbe6464d5bc31c78fd1ad",
+		"retro-arcade-2/assets/planet-saturn.svg":                        "c7365b686b202e9a9aaec014504dd871b15c524b9462c9a0482aa9a1853e9ea0",
+		"retro-arcade-2/assets/planets.svg":                              "686639a9ff4f6291af624497e41dec88938e775ec74e274558bde26cbbc99464",
+		"retro-arcade-2/assets/ship-fighter.svg":                         "e2a36b501493a4ddee88c448ae7056cebb03312e34f8a3bf5aba2b2c8852a7bb",
+		"retro-arcade-2/assets/ship-interceptor.svg":                     "d4b0427ce393de85eba73e5946c03e0590f8970371d6b82ca1bf8a70afd607f7",
+		"retro-arcade-2/assets/ship-scout.svg":                           "cf88b78743a5f4fe223a4b76059a7c475822d3cda530b16cca4542eabb7f1efa",
+		"retro-arcade-2/assets/starfield.svg":                            "58480f0d9fade514009d110bbdf55c563524382a7993c4c2503abec98a09b57c",
 	}
 	for _, id := range bundledIDs {
 		if _, ok := fingerprints[id+"/theme.yaml"]; !ok {

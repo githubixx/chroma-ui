@@ -36,6 +36,7 @@ func ExampleNewCatalog() {
 	// mantle-1
 	// metal-1
 	// retro-arcade
+	// retro-arcade-2
 	// solar-system-1
 	// space-night-1
 	// spaceship-2
