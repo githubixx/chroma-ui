@@ -64,6 +64,7 @@ const themes = [
     { id: 'lighting-1', font: 'Rajdhani', radius: 0.25, scheme: 'dark' },
     { id: 'luxury-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'mantle-1', font: 'Inter', radius: 1, scheme: 'dark' },
+    { id: 'matrix-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
     { id: 'retro-telemetry-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
@@ -510,7 +511,7 @@ async function expectOpaqueDropdown(page, dropdown) {
 }
 
 for (const width of [1440, 390]) {
-    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
+    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
         test(`${theme} uses mounted responsive artwork at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 1000 });
             await open(page, `?theme=${theme}`);
@@ -569,6 +570,32 @@ for (const width of [1440, 390]) {
         for (const comet of await comets()) expect(comet.animation).toBe('none');
         await page.emulateMedia({ media: 'print' });
         for (const comet of await comets()) expect(comet.display).toBe('none');
+    });
+
+    test(`matrix-1 digital rain layers and motion preferences work at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1000 });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await open(page, '?theme=matrix-1');
+        const layers = () => page.locator('body').evaluate(body => ['::before', '::after'].map(pseudo => {
+            const style = getComputedStyle(body, pseudo);
+            return {
+                image: style.backgroundImage,
+                animation: style.animationName,
+                pointerEvents: style.pointerEvents,
+                display: style.display,
+            };
+        }));
+        const [far, near] = await layers();
+        expect(far.image).toContain('/demo/skin/themes/matrix-1/assets/rain-far.webp');
+        expect(near.image).toContain('/demo/skin/themes/matrix-1/assets/rain-near.webp');
+        expect(far.animation).toBe('matrix-rain-far');
+        expect(near.animation).toBe('matrix-rain-near');
+        expect(far.pointerEvents).toBe('none');
+        expect(near.pointerEvents).toBe('none');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        for (const layer of await layers()) expect(layer.animation).toBe('none');
+        await page.emulateMedia({ media: 'print' });
+        for (const layer of await layers()) expect(layer.display).toBe('none');
     });
 }
 

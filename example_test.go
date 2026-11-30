@@ -37,6 +37,7 @@ func ExampleNewCatalog() {
 	// lighting-1
 	// luxury-1
 	// mantle-1
+	// matrix-1
 	// metal-1
 	// noir-observatory-1
 	// orbital-amber-1

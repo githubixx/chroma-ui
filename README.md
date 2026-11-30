@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 49 themes, a validated theme catalog, shared component CSS,
+The library embeds 50 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -132,6 +132,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `lighting-1` | Luminous panels and electric accents |
 | `luxury-1` | Glossy panels and pill controls |
 | `mantle-1` | Charcoal panels, gradient accents, and serif headings |
+| `matrix-1` | Glossy obsidian-and-emerald digital rain bitmap theme with two-layer animated cascading code, cyber-noir backdrop artwork, 9-slice HUD frames, and lacquered glass controls |
 | `metal-1` | Metallic gradients and panel flares |
 | `noir-observatory-1` | Dark monochrome planetarium exhibition theme with deep matte obsidian surfaces, warm ivory accents, italic serif display headings, and fixed eclipse starfield artwork |
 | `orbital-amber-1` | Curved copper CRT telemetry theme with obsidian glass surfaces, subtle scanlines, and glowing amber phosphor accents |
