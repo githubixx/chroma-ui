@@ -85,6 +85,14 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"crt-starfield-1/theme.yaml":                                     "0b6fe1359ba65bbb9dc9508e34e910fe7ed69f1132c2cf16c11e4c3db5054e57",
 		"crt-starfield-1/assets/crt-hero-fade.webp":                      "b3d7ee1dca230a4bf363df7f1b33e30c83540b4561678b9ac18c62176c5d2457",
 		"crt-starfield-1/assets/crt-sky.webp":                            "43c597fa4c32fb28e1ae2ea6af853a3d8eccd0a0489786351c42d4bc3b9833b2",
+		"golden-orbit-1/theme.yaml":                                      "c395d151b86dba00806d100292280d0543b6c4c6488fcac2da5d4ecccbaf6d23",
+		"golden-orbit-1/assets/canvas-desktop.webp":                      "c9a84f36bd207ee285cb3bc1f72232e48260e61eacfda3c37e6acab48cbdefc9",
+		"golden-orbit-1/assets/canvas-mobile.webp":                       "749c81cf5805be5b0c8c26dd35abd4d5bc928d00c5d1f1b0e27336aa94c86dd0",
+		"golden-orbit-1/assets/control-primary.webp":                     "a21ad99510b365d6ab3be07dd86cf26b766deb92859a2f8adbe7a925ba17587f",
+		"golden-orbit-1/assets/control-secondary.webp":                   "e818779926916e3492f99acd10e2f9a2f3eae1a4c1327b8e09d6dc4c0ec50a1a",
+		"golden-orbit-1/assets/field-recess.webp":                        "bb2532ead41a4a518f8936ce65f57967cc7fe442187ff2d2c21603b27e87c435",
+		"golden-orbit-1/assets/panel-frame.webp":                         "dcec1f0bdc28c4447f7f79c9968c76b398a109a3cd474fe5f536875260469d43",
+		"golden-orbit-1/assets/panel-surface.webp":                       "12fc2129a700c7e51155c23faee114ce42e26794be9fdd991b4b87f856cc7fc5",
 	}
 	for _, id := range bundledIDs {
 		if _, ok := fingerprints[id+"/theme.yaml"]; !ok {
@@ -163,6 +171,7 @@ func TestThemeReferencesArePortableAndPublic(t *testing.T) {
 func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 	for id, artwork := range map[string]string{
 		"crt-starfield-1":       "crt-sky.webp",
+		"golden-orbit-1":        "canvas-desktop.webp",
 		"leather-style-red-1":   "editorial-desktop.webp",
 		"leather-style-black-1": "editorial-desktop.webp",
 	} {

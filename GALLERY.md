@@ -40,6 +40,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the golden-moon theme](screenshots/golden-moon.png)
 
+## golden-orbit-1
+
+![Memory Desk with the golden-orbit-1 theme](screenshots/golden-orbit-1.png)
+
 ## leather-style-black-1
 
 ![Memory Desk with the leather-style-black-1 theme](screenshots/leather-style-black-1.png)

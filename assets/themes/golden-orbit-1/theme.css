@@ -1,0 +1,537 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Golden Orbit 1 Theme - chroma-ui
+ * Bitmap-driven cosmic obsidian-and-gold HUD theme with translucent smoked
+ * panels, 9-slice reticle frames, recessed telemetry fields, and luminous
+ * brushed-amber primary controls.
+ */
+
+:root[data-theme="golden-orbit-1"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Rajdhani', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+    --primary-color: #f0a846;
+    --primary-hover: #f9c26b;
+    --secondary-color: #8f8472;
+    --success-color: #4ade80;
+    --danger-color: #f05a5a;
+    --warning-color: #f5b942;
+
+    --bg-color: #080a10;
+    --bg-image: url('assets/canvas-desktop.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center top;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(180deg, rgba(14, 17, 26, 0.72) 0%, rgba(9, 11, 18, 0.80) 100%);
+    --surface-hover: rgba(240, 168, 70, 0.08);
+    --text-color: #f3e7cf;
+    --text-muted: #b3a58e;
+    --border-color: rgba(242, 186, 108, 0.24);
+
+    --shadow:
+        0 14px 36px rgba(2, 4, 9, 0.62),
+        inset 0 1px 0 rgba(248, 206, 134, 0.12);
+    --shadow-lg:
+        0 20px 48px rgba(2, 4, 9, 0.74),
+        0 0 24px rgba(240, 168, 70, 0.12),
+        inset 0 1px 0 rgba(248, 206, 134, 0.20);
+    --recess-shadow:
+        inset 0 2px 8px rgba(2, 4, 8, 0.82),
+        inset 0 0 0 1px rgba(242, 186, 108, 0.10);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(240, 168, 70, 0.20) 0%, rgba(240, 168, 70, 0.06) 100%);
+    --nav-active-border: rgba(246, 198, 120, 0.62);
+    --nav-active-shadow:
+        inset 0 -2px 0 #f0a846,
+        0 0 14px rgba(240, 168, 70, 0.20);
+
+    --menu-scrim-color: rgba(4, 6, 11, 0.78);
+    --menu-scrim-padding: 14px;
+    --radius: 0.25rem;
+    --spacing: 1rem;
+
+    --orbit-panel-surface: url('assets/panel-surface.webp');
+    --orbit-panel-frame: url('assets/panel-frame.webp');
+    --orbit-control-primary: url('assets/control-primary.webp');
+    --orbit-control-secondary: url('assets/control-secondary.webp');
+    --orbit-field-recess: url('assets/field-recess.webp');
+
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="golden-orbit-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="golden-orbit-1"] {
+        --bg-image: url('assets/canvas-mobile.webp');
+    }
+
+    :root[data-theme="golden-orbit-1"] body {
+        background-attachment: scroll;
+    }
+}
+
+/* Integrated translucent HUD header with luminous warm-gold hairline rail */
+:root[data-theme="golden-orbit-1"] header {
+    background-color: rgba(9, 12, 19, 0.76);
+    background-image:
+        linear-gradient(90deg, transparent 0%, rgba(242, 186, 108, 0.34) 18%, rgba(249, 206, 134, 0.72) 50%, rgba(242, 186, 108, 0.34) 82%, transparent 100%),
+        linear-gradient(180deg, rgba(18, 22, 34, 0.72) 0%, rgba(8, 10, 16, 0.84) 100%);
+    background-size: 100% 1px, 100% 100%;
+    background-position: bottom center, top center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(242, 186, 108, 0.16);
+    box-shadow: 0 12px 32px rgba(2, 4, 9, 0.65);
+    backdrop-filter: blur(12px);
+}
+
+:root[data-theme="golden-orbit-1"] h1,
+:root[data-theme="golden-orbit-1"] h2,
+:root[data-theme="golden-orbit-1"] h3,
+:root[data-theme="golden-orbit-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f8ecd5;
+    text-shadow: 0 0 16px rgba(240, 168, 70, 0.22);
+}
+
+:root[data-theme="golden-orbit-1"] h2 {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(242, 186, 108, 0.18);
+}
+
+:root[data-theme="golden-orbit-1"] a {
+    color: #f2be72;
+    text-shadow: 0 1px 6px rgba(6, 8, 14, 0.85);
+}
+
+:root[data-theme="golden-orbit-1"] a:hover {
+    color: #ffe0a8;
+}
+
+:root[data-theme="golden-orbit-1"] .nav-brand h1 a,
+:root[data-theme="golden-orbit-1"] .nav-brand h1 a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+:root[data-theme="golden-orbit-1"] .nav-links a {
+    color: #d8ccb4;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.88rem;
+    transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+:root[data-theme="golden-orbit-1"] .nav-links a:hover {
+    color: #fff3da;
+    background: rgba(240, 168, 70, 0.10);
+    border-color: rgba(242, 186, 108, 0.32);
+}
+
+:root[data-theme="golden-orbit-1"] .nav-links a.active,
+:root[data-theme="golden-orbit-1"] .nav-links a[aria-current="page"] {
+    color: #fff5e0;
+}
+
+/* Translucent smoked bitmap panels framed by 9-slice golden reticle artwork */
+:root[data-theme="golden-orbit-1"] :is(.card, .panel, .toolbar) {
+    position: relative;
+    background-color: rgba(10, 13, 21, 0.56);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(242, 186, 108, 0.10) 0%, transparent 62%),
+        var(--orbit-panel-surface);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid rgba(242, 186, 108, 0.16);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+:root[data-theme="golden-orbit-1"] :is(.card, .panel, .toolbar)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 16px solid transparent;
+    border-image: var(--orbit-panel-frame) 32 / 16px stretch;
+    pointer-events: none;
+    opacity: 0.92;
+}
+
+:root[data-theme="golden-orbit-1"] .card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Recessed telemetry slots: dissolve standard boxy HTML input chrome */
+:root[data-theme="golden-orbit-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+) {
+    color: var(--text-color);
+    background-color: rgba(7, 9, 15, 0.72);
+    background-image: var(--orbit-field-recess);
+    background-size: 100% 100%;
+    border: 1px solid rgba(242, 186, 108, 0.18);
+    border-bottom-color: rgba(242, 186, 108, 0.46);
+    border-radius: 2px;
+    box-shadow: var(--recess-shadow);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+:root[data-theme="golden-orbit-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+):hover:not(:disabled) {
+    border-color: rgba(242, 186, 108, 0.34);
+    border-bottom-color: rgba(248, 206, 134, 0.72);
+}
+
+:root[data-theme="golden-orbit-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+):focus-visible,
+:root[data-theme="golden-orbit-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea
+):focus {
+    outline: 2px solid #f6be68;
+    outline-offset: 2px;
+    border-color: rgba(246, 190, 104, 0.72);
+    box-shadow:
+        var(--recess-shadow),
+        0 0 14px rgba(240, 168, 70, 0.24);
+}
+
+:root[data-theme="golden-orbit-1"] select option {
+    background-color: #0d1019;
+    color: var(--text-color);
+}
+
+:root[data-theme="golden-orbit-1"] :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--primary-color);
+}
+
+/* Custom select dropdown & burger menu: opaque obsidian + warm gold rim */
+:root[data-theme="golden-orbit-1"] .custom-select-dropdown,
+:root[data-theme="golden-orbit-1"] .nav-burger-menu {
+    background-color: #0b0e16;
+    background-image:
+        linear-gradient(180deg, rgba(242, 186, 108, 0.08) 0%, transparent 40%),
+        var(--orbit-panel-surface);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid rgba(242, 186, 108, 0.46);
+    border-radius: var(--radius);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85), 0 0 22px rgba(240, 168, 70, 0.14);
+}
+
+:root[data-theme="golden-orbit-1"] .custom-select-option {
+    color: var(--text-color);
+}
+
+:root[data-theme="golden-orbit-1"] .custom-select-option:hover:not([aria-disabled="true"]),
+:root[data-theme="golden-orbit-1"] .custom-select-option.is-active:not([aria-disabled="true"]) {
+    background: #2b2114;
+    color: #fff6e3;
+}
+
+:root[data-theme="golden-orbit-1"] .custom-select-option.selected,
+:root[data-theme="golden-orbit-1"] .custom-select-option[aria-selected="true"] {
+    background: #3d2c15;
+    color: #fff6e3;
+    box-shadow: inset 2px 0 0 #f0a846;
+}
+
+:root[data-theme="golden-orbit-1"] .custom-select-option[aria-disabled="true"] {
+    color: rgba(179, 165, 142, 0.45);
+}
+
+/* Luminous brushed-amber primary controls and smoked-obsidian HUD chips */
+:root[data-theme="golden-orbit-1"] .btn {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+
+:root[data-theme="golden-orbit-1"] .btn:focus-visible,
+:root[data-theme="golden-orbit-1"] .nav-burger-button:focus-visible {
+    outline: 2px solid #f6be68;
+    outline-offset: 2px;
+}
+
+:root[data-theme="golden-orbit-1"] .btn-primary {
+    color: #160e05;
+    background-color: #e49734;
+    background-image: var(--orbit-control-primary);
+    background-size: 100% 100%;
+    border: 1px solid rgba(255, 224, 164, 0.72);
+    box-shadow:
+        0 4px 18px rgba(240, 168, 70, 0.34),
+        inset 0 1px 0 rgba(255, 240, 206, 0.55);
+    text-shadow: 0 1px 0 rgba(255, 232, 185, 0.35);
+}
+
+:root[data-theme="golden-orbit-1"] .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow:
+        0 6px 24px rgba(240, 168, 70, 0.48),
+        inset 0 1px 0 rgba(255, 245, 220, 0.72);
+}
+
+:root[data-theme="golden-orbit-1"] .btn-secondary,
+:root[data-theme="golden-orbit-1"] .nav-burger-button {
+    color: #f3e7cf;
+    background-color: rgba(14, 18, 28, 0.78);
+    background-image: var(--orbit-control-secondary);
+    background-size: 100% 100%;
+    border: 1px solid rgba(242, 186, 108, 0.36);
+    box-shadow:
+        0 4px 14px rgba(2, 4, 9, 0.52),
+        inset 0 1px 0 rgba(248, 206, 134, 0.16);
+}
+
+:root[data-theme="golden-orbit-1"] .btn-secondary:hover:not(:disabled),
+:root[data-theme="golden-orbit-1"] .nav-burger-button:hover:not(:disabled) {
+    color: #fff6e3;
+    border-color: rgba(248, 206, 134, 0.68);
+    box-shadow:
+        0 6px 18px rgba(2, 4, 9, 0.64),
+        0 0 14px rgba(240, 168, 70, 0.22),
+        inset 0 1px 0 rgba(248, 206, 134, 0.28);
+}
+
+:root[data-theme="golden-orbit-1"] .btn-danger {
+    color: #ffe8e6;
+    background-color: rgba(68, 16, 20, 0.82);
+    background-image:
+        linear-gradient(180deg, rgba(240, 90, 90, 0.28) 0%, rgba(120, 20, 28, 0.56) 100%),
+        var(--orbit-control-secondary);
+    background-size: 100% 100%;
+    border: 1px solid rgba(240, 90, 90, 0.64);
+    box-shadow:
+        0 4px 16px rgba(240, 90, 90, 0.22),
+        inset 0 1px 0 rgba(255, 175, 175, 0.24);
+}
+
+:root[data-theme="golden-orbit-1"] .btn-danger:hover:not(:disabled) {
+    border-color: rgba(255, 128, 128, 0.88);
+    box-shadow: 0 6px 20px rgba(240, 90, 90, 0.34);
+}
+
+:root[data-theme="golden-orbit-1"] :is(.btn, input, select, textarea, .custom-select-trigger):disabled,
+:root[data-theme="golden-orbit-1"] .custom-select-trigger[aria-disabled="true"] {
+    opacity: 0.44;
+    filter: saturate(0.45);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Badges: quiet etched telemetry tags */
+:root[data-theme="golden-orbit-1"] .badge {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f8dfb0;
+    background-color: rgba(16, 20, 30, 0.80);
+    background-image: var(--orbit-control-secondary);
+    background-size: 100% 100%;
+    border: 1px solid rgba(242, 186, 108, 0.44);
+    border-radius: 2px;
+}
+
+/* Generic item list with semantic item-state color contract */
+:root[data-theme="golden-orbit-1"] .ui-item {
+    position: relative;
+    background-color: rgba(11, 14, 22, 0.62);
+    background-image:
+        linear-gradient(90deg, rgba(242, 186, 108, 0.08) 0%, transparent 45%),
+        var(--orbit-panel-surface);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid rgba(242, 186, 108, 0.24);
+    border-left: 3px solid rgba(242, 186, 108, 0.48);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(248, 206, 134, 0.08);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+:root[data-theme="golden-orbit-1"] .ui-item.is-active {
+    background-image:
+        linear-gradient(90deg, rgba(74, 222, 128, 0.16) 0%, rgba(11, 14, 22, 0.10) 55%),
+        var(--orbit-panel-surface);
+    border-color: rgba(74, 222, 128, 0.48);
+    border-left: 3px solid #4ade80;
+    box-shadow:
+        0 0 16px rgba(74, 222, 128, 0.14),
+        inset 0 1px 0 rgba(74, 222, 128, 0.18);
+}
+
+:root[data-theme="golden-orbit-1"] .ui-item.is-warning {
+    background-image:
+        linear-gradient(90deg, rgba(245, 185, 66, 0.18) 0%, rgba(11, 14, 22, 0.10) 55%),
+        var(--orbit-panel-surface);
+    border-color: rgba(245, 185, 66, 0.56);
+    border-left: 3px solid #f5b942;
+    box-shadow:
+        0 0 16px rgba(245, 185, 66, 0.16),
+        inset 0 1px 0 rgba(245, 185, 66, 0.20);
+}
+
+:root[data-theme="golden-orbit-1"] .ui-item.is-error {
+    background-image:
+        linear-gradient(90deg, rgba(240, 90, 90, 0.20) 0%, rgba(11, 14, 22, 0.10) 55%),
+        var(--orbit-panel-surface);
+    border-color: rgba(240, 90, 90, 0.62);
+    border-left: 3px solid #f05a5a;
+    box-shadow:
+        0 0 16px rgba(240, 90, 90, 0.18),
+        inset 0 1px 0 rgba(240, 90, 90, 0.22);
+}
+
+:root[data-theme="golden-orbit-1"] .ui-item.is-inactive {
+    background-color: rgba(11, 14, 22, 0.44);
+    background-image: linear-gradient(90deg, rgba(148, 163, 184, 0.08) 0%, transparent 50%);
+    border-color: rgba(148, 163, 184, 0.24);
+    border-left: 3px solid rgba(148, 163, 184, 0.42);
+    color: var(--text-muted);
+    box-shadow: none;
+}
+
+:root[data-theme="golden-orbit-1"] .ui-item.is-inactive h3 {
+    color: #9ba3b0;
+    text-shadow: none;
+}
+
+/* Open hairline telemetry tables without heavy HTML grid boxes */
+:root[data-theme="golden-orbit-1"] .data-table {
+    border-collapse: collapse;
+    background: transparent;
+}
+
+:root[data-theme="golden-orbit-1"] .data-table th {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: #e4c694;
+    background: rgba(240, 168, 70, 0.06);
+    border-bottom: 1px solid rgba(242, 186, 108, 0.34);
+}
+
+:root[data-theme="golden-orbit-1"] .data-table td {
+    border-bottom: 1px solid rgba(242, 186, 108, 0.14);
+}
+
+:root[data-theme="golden-orbit-1"] .data-table tbody tr:hover {
+    background: rgba(240, 168, 70, 0.07);
+}
+
+:root[data-theme="golden-orbit-1"] .data-table tbody tr.is-selected {
+    background: rgba(240, 168, 70, 0.15);
+}
+
+/* Telemetry progress bar */
+:root[data-theme="golden-orbit-1"] .progress {
+    background-color: rgba(7, 9, 15, 0.78);
+    background-image: var(--orbit-field-recess);
+    background-size: 100% 100%;
+    border: 1px solid rgba(242, 186, 108, 0.28);
+    border-radius: 2px;
+    box-shadow: var(--recess-shadow);
+    overflow: hidden;
+}
+
+:root[data-theme="golden-orbit-1"] .progress-bar {
+    background-color: #e49734;
+    background-image: var(--orbit-control-primary);
+    background-size: 100% 100%;
+    box-shadow: 0 0 12px rgba(240, 168, 70, 0.55);
+}
+
+/* Pager status text */
+:root[data-theme="golden-orbit-1"] .ui-pager [role="status"] {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e9d9bd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="golden-orbit-1"] *,
+    :root[data-theme="golden-orbit-1"] *::before,
+    :root[data-theme="golden-orbit-1"] *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    :root[data-theme="golden-orbit-1"] body,
+    :root[data-theme="golden-orbit-1"] header,
+    :root[data-theme="golden-orbit-1"] :is(.card, .panel, .toolbar, .ui-item) {
+        background: #ffffff !important;
+        color: #111111 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    :root[data-theme="golden-orbit-1"] :is(.card, .panel, .toolbar)::before {
+        content: none !important;
+    }
+}

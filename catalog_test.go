@@ -15,7 +15,7 @@ import (
 
 var bundledIDs = []string{
 	"aurora-glass-1", "cartoon-1", "crt-starfield-1", "dark", "fitness",
-	"glas-1", "gold-1", "golden-moon", "leather-style-black-1", "leather-style-red-1",
+	"glas-1", "gold-1", "golden-moon", "golden-orbit-1", "leather-style-black-1", "leather-style-red-1",
 	"light", "lighting-1", "luxury-1",
 	"mantle-1", "metal-1", "retro-arcade", "solar-system-1", "space-night-1",
 	"spaceship-2", "spaceship-blue-dark", "spaceship-blue-light",
