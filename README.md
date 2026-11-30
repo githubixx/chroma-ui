@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 40 themes, a validated theme catalog, shared component CSS,
+The library embeds 41 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -131,6 +131,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `mantle-1` | Charcoal panels, gradient accents, and serif headings |
 | `metal-1` | Metallic gradients and panel flares |
 | `retro-arcade` | Pixel typography, noise, and arcade effects |
+| `retro-arcade-2` | 16-bit Amiga space-shooter styling, beveled cobalt chrome, pixel planets, and low-CPU cruising starfighters |
 | `solar-system-1` | Solar-system background artwork |
 | `space-night-1` | Responsive night-sky artwork |
 | `spaceship-2` | Sharp SVG-framed controls, panels, and state fills |

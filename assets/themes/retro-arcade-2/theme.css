@@ -1,0 +1,648 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
+/* Retro Arcade 2 - 16-bit Commodore Amiga Space Shooter Theme */
+
+:root[data-theme="retro-arcade-2"] {
+    /* Fine-grained 16-bit Amiga arcade display + crisp high-density HUD monospace */
+    --font-display: 'Orbitron', 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* 16-bit Amiga 32-color arcade palette */
+    --primary-color: #2478f0;
+    --primary-hover: #4ea2ff;
+    --secondary-color: #6b84b0;
+    --success-color: #34e05a;
+    --warning-color: #ffbe2e;
+    --danger-color: #ff3b5c;
+
+    /* Deep space indigo backdrop */
+    --bg-color: #050a18;
+    --bg-image:
+        /* Subtle Amiga monitor horizontal scanlines */
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(2, 6, 18, 0.16) 3px),
+        /* Dithered 16-bit pixel planets tucked into desktop margins */
+        url('assets/planets.svg'),
+        /* Deep cobalt & violet space nebula glow */
+        radial-gradient(960px 560px at 18% 14%, rgba(36, 120, 240, 0.18), rgba(5, 10, 24, 0) 62%),
+        radial-gradient(840px 540px at 84% 78%, rgba(124, 62, 232, 0.14), rgba(5, 10, 24, 0) 64%),
+        /* Crisp 16-bit pixel starfield */
+        url('assets/starfield.svg');
+
+    --surface-color: #0a1430;
+    --panel-surface: linear-gradient(180deg, rgba(14, 26, 61, 0.94) 0%, rgba(8, 16, 38, 0.96) 100%);
+    --surface-hover: rgba(78, 162, 255, 0.12);
+
+    --text-color: #e6f1ff;
+    --text-muted: #93aed6;
+
+    --border-color: #295ab8;
+    --panel-border: #2e6be0;
+
+    --shadow:
+        inset 0 1px 0 rgba(132, 214, 255, 0.30),
+        inset 1px 0 0 rgba(132, 214, 255, 0.18),
+        inset 0 -2px 0 rgba(3, 8, 22, 0.88),
+        0 10px 28px rgba(2, 5, 16, 0.72);
+    --shadow-lg:
+        inset 0 1px 0 rgba(132, 214, 255, 0.36),
+        inset 0 -2px 0 rgba(3, 8, 22, 0.92),
+        0 18px 46px rgba(2, 5, 16, 0.84);
+    --panel-shadow: var(--shadow);
+
+    --nav-active-bg: linear-gradient(180deg, #2779f0 0%, #1649a8 100%);
+    --nav-active-border: #6bc8ff;
+    --nav-active-shadow:
+        inset 0 2px 0 rgba(164, 232, 255, 0.55),
+        inset 0 -2px 0 rgba(8, 28, 78, 0.85),
+        0 0 16px rgba(56, 152, 255, 0.28);
+
+    --menu-scrim-color: rgba(3, 7, 18, 0.76);
+    --menu-scrim-padding: 16px;
+
+    /* Crisp 2px pixel-stepped corners */
+    --radius: 0.125rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+:root[data-theme="retro-arcade-2"] {
+    overflow-x: clip;
+}
+
+:root[data-theme="retro-arcade-2"] body {
+    background-color: var(--bg-color);
+    background-image: var(--bg-image);
+    background-size: auto, 1440px 900px, auto, auto, 512px 512px;
+    background-position: 0 0, top center, center, center, 0 0;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: scroll;
+    image-rendering: pixelated;
+    isolation: isolate;
+}
+
+:root[data-theme="retro-arcade-2"] main.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Slowly rotating 16-bit ringed Saturn positioned cleanly below the header in the upper-right margin */
+:root[data-theme="retro-arcade-2"]::before {
+    content: "";
+    position: fixed;
+    top: 86px;
+    right: 10px;
+    width: 120px;
+    height: 84px;
+    pointer-events: none;
+    z-index: 0;
+    background: url('assets/planet-saturn.svg') no-repeat center / contain;
+    image-rendering: pixelated;
+    opacity: 0.94;
+    will-change: transform;
+    animation: retro2-saturn-drift 31s ease-in-out infinite;
+    animation-delay: calc(var(--chroma-anim-clock, 0s) - 6s);
+}
+
+@keyframes retro2-saturn-drift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, 4px, 0);
+    }
+}
+
+/* Low-CPU GPU-composited cruising 16-bit spaceships (no JS, transform+opacity only) */
+:root[data-theme="retro-arcade-2"]::after,
+:root[data-theme="retro-arcade-2"] body::before,
+:root[data-theme="retro-arcade-2"] body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    image-rendering: pixelated;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* Distant Amiga recon scout (prime 43s cycle, alternating steep/shallow diagonal passes) */
+:root[data-theme="retro-arcade-2"]::after {
+    width: 36px;
+    height: 22px;
+    background-image: url('assets/ship-scout.svg');
+    animation: retro2-patrol-scout 43s linear infinite;
+    animation-delay: calc(var(--chroma-anim-clock, 0s) - 17s);
+}
+
+/* Heavy Xenon-style starfighter (prime 59s cycle, alternating climb & dive diagonal passes) */
+:root[data-theme="retro-arcade-2"] body::before {
+    width: 64px;
+    height: 42px;
+    background-image: url('assets/ship-fighter.svg');
+    animation: retro2-patrol-fighter 59s linear infinite;
+    animation-delay: calc(var(--chroma-anim-clock, 0s) - 9s);
+}
+
+/* Cobalt formation interceptor (prime 73s cycle, alternating right-to-left diagonal passes) */
+:root[data-theme="retro-arcade-2"] body::after {
+    width: 52px;
+    height: 34px;
+    background-image: url('assets/ship-interceptor.svg');
+    animation: retro2-patrol-interceptor 73s linear infinite;
+    animation-delay: calc(var(--chroma-anim-clock, 0s) - 31s);
+}
+
+@keyframes retro2-patrol-fighter {
+    /* Pass 1: diagonal climb bottom-left -> upper-right */
+    0%, 4% {
+        opacity: 0;
+        transform: translate3d(-96px, calc(var(--chroma-vh, 100vh) * 0.78), 0) rotate(-22deg);
+    }
+    7% {
+        opacity: 0.9;
+    }
+    34% {
+        opacity: 0.9;
+    }
+    38% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 96px), calc(var(--chroma-vh, 100vh) * 0.12), 0) rotate(-22deg);
+    }
+    /* Reposition offscreen for Pass 2: diagonal dive upper-left -> lower-right */
+    55% {
+        opacity: 0;
+        transform: translate3d(-96px, calc(var(--chroma-vh, 100vh) * 0.14), 0) rotate(18deg);
+    }
+    59% {
+        opacity: 0.88;
+    }
+    86% {
+        opacity: 0.88;
+    }
+    90%, 100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 96px), calc(var(--chroma-vh, 100vh) * 0.74), 0) rotate(18deg);
+    }
+}
+
+@keyframes retro2-patrol-interceptor {
+    /* Pass 1: diagonal climb bottom-right -> upper-left */
+    0%, 8% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 84px), calc(var(--chroma-vh, 100vh) * 0.82), 0) rotate(24deg);
+    }
+    12% {
+        opacity: 0.85;
+    }
+    38% {
+        opacity: 0.85;
+    }
+    42% {
+        opacity: 0;
+        transform: translate3d(-84px, calc(var(--chroma-vh, 100vh) * 0.10), 0) rotate(24deg);
+    }
+    /* Reposition offscreen for Pass 2: diagonal swoop upper-right -> lower-left */
+    61% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 84px), calc(var(--chroma-vh, 100vh) * 0.22), 0) rotate(-14deg);
+    }
+    65% {
+        opacity: 0.84;
+    }
+    88% {
+        opacity: 0.84;
+    }
+    92%, 100% {
+        opacity: 0;
+        transform: translate3d(-84px, calc(var(--chroma-vh, 100vh) * 0.64), 0) rotate(-14deg);
+    }
+}
+
+@keyframes retro2-patrol-scout {
+    /* Pass 1: steep diagonal climb lower-left -> top-right */
+    0%, 10% {
+        opacity: 0;
+        transform: translate3d(-60px, calc(var(--chroma-vh, 100vh) * 0.68), 0) rotate(-28deg);
+    }
+    14% {
+        opacity: 0.62;
+    }
+    40% {
+        opacity: 0.62;
+    }
+    44% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 60px), calc(var(--chroma-vh, 100vh) * 0.04), 0) rotate(-28deg);
+    }
+    /* Reposition offscreen for Pass 2: shallow diagonal cruise mid-left -> lower-right */
+    63% {
+        opacity: 0;
+        transform: translate3d(-60px, calc(var(--chroma-vh, 100vh) * 0.34), 0) rotate(12deg);
+    }
+    67% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    94%, 100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) + 60px), calc(var(--chroma-vh, 100vh) * 0.66), 0) rotate(12deg);
+    }
+}
+
+/* Header with 16-bit Amiga Copper-bar border sheen */
+:root[data-theme="retro-arcade-2"] header {
+    background: linear-gradient(180deg, #101f4a 0%, #09122e 78%, #060d22 100%);
+    border-bottom: 2px solid #3584f5;
+    box-shadow:
+        inset 0 -1px 0 rgba(126, 218, 255, 0.35),
+        0 4px 20px rgba(2, 5, 16, 0.82);
+}
+
+:root[data-theme="retro-arcade-2"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8ee8ff;
+    text-shadow:
+        0 2px 0 #123e96,
+        2px 2px 0 #050b1f,
+        0 0 14px rgba(78, 192, 255, 0.28);
+}
+
+/* Section headings in crisp Amiga highscore gold */
+:root[data-theme="retro-arcade-2"] .card h2,
+:root[data-theme="retro-arcade-2"] .panel h2,
+:root[data-theme="retro-arcade-2"] h2 {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffd452;
+    text-shadow: 0 2px 0 #050a1c;
+}
+
+:root[data-theme="retro-arcade-2"] .ui-item-info h3 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    color: #eef6ff;
+}
+
+/* Disable expensive backdrop-filter over GPU-composited starfighters */
+:root[data-theme="retro-arcade-2"] header,
+:root[data-theme="retro-arcade-2"] .nav-burger-menu,
+:root[data-theme="retro-arcade-2"] .card,
+:root[data-theme="retro-arcade-2"] .panel,
+:root[data-theme="retro-arcade-2"] .custom-select-dropdown,
+:root[data-theme="retro-arcade-2"] .btn-secondary {
+    backdrop-filter: none !important;
+}
+
+/* Beveled 16-bit Amiga HUD cards and panels */
+:root[data-theme="retro-arcade-2"] .card,
+:root[data-theme="retro-arcade-2"] .panel,
+:root[data-theme="retro-arcade-2"] .toolbar {
+    background: var(--panel-surface);
+    border: 2px solid var(--panel-border);
+    box-shadow: var(--panel-shadow);
+}
+
+/* Navigation links & burger menu */
+:root[data-theme="retro-arcade-2"] .nav-links a,
+:root[data-theme="retro-arcade-2"] .btn-menu,
+:root[data-theme="retro-arcade-2"] .btn-nav {
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+:root[data-theme="retro-arcade-2"] .nav-links a {
+    border: 2px solid #2350a8;
+    background: linear-gradient(180deg, #10214f 0%, #091330 100%);
+    color: #cde4ff;
+    box-shadow:
+        inset 0 1px 0 rgba(124, 206, 255, 0.28),
+        inset 0 -2px 0 rgba(3, 8, 22, 0.85);
+}
+
+:root[data-theme="retro-arcade-2"] .nav-links a:hover {
+    border-color: #5cb8ff;
+    color: #ffffff;
+}
+
+:root[data-theme="retro-arcade-2"] .nav-links a.active,
+:root[data-theme="retro-arcade-2"] .nav-links a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    color: #ffffff;
+    box-shadow: var(--nav-active-shadow);
+}
+
+:root[data-theme="retro-arcade-2"] .nav-burger-menu {
+    background: #081129;
+    border: 2px solid #3584f5;
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="retro-arcade-2"] .nav-burger-menu a {
+    color: #dcebff;
+}
+
+:root[data-theme="retro-arcade-2"] .nav-burger-menu a:hover {
+    background: #173a82;
+    color: #ffffff;
+}
+
+:root[data-theme="retro-arcade-2"] .burger-icon::before,
+:root[data-theme="retro-arcade-2"] .burger-icon::after {
+    background: #7ad8ff;
+    box-shadow: 0 0 8px rgba(78, 178, 255, 0.35);
+}
+
+/* Stepped 16-bit Amiga beveled buttons */
+:root[data-theme="retro-arcade-2"] .btn {
+    border-radius: var(--radius);
+    border-width: 2px;
+    border-style: solid;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-primary {
+    color: #ffffff;
+    background: linear-gradient(180deg, #3a94ff 0%, #1d64db 52%, #1346a8 100%);
+    border-color: #6bc8ff #0c2b73 #092059 #49a4ff;
+    box-shadow:
+        inset 0 2px 0 rgba(180, 238, 255, 0.45),
+        inset 0 -2px 0 rgba(7, 22, 66, 0.75),
+        0 2px 0 #04091a;
+    text-shadow: 0 1px 0 #071b4a;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #57adff 0%, #2a78f0 52%, #1956c2 100%);
+    border-color: #9be0ff #11388f #0d2b70 #6bc8ff;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-secondary {
+    color: #dcebff;
+    background: linear-gradient(180deg, #162c63 0%, #0d1c45 100%);
+    border-color: #4278d4 #0a1738 #07112b #3263b8;
+    box-shadow:
+        inset 0 1px 0 rgba(132, 206, 255, 0.25),
+        inset 0 -2px 0 rgba(4, 10, 28, 0.8),
+        0 2px 0 #04091a;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-secondary:hover:not(:disabled) {
+    color: #ffffff;
+    background: linear-gradient(180deg, #1e3b82 0%, #13275e 100%);
+    border-color: #6abaff #0e214f #0a183d #4b94f0;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-danger {
+    color: #ffffff;
+    background: linear-gradient(180deg, #f04664 0%, #c91e3e 54%, #94112b 100%);
+    border-color: #ff8aa0 #660a1e #4d0716 #eb5c78;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 194, 206, 0.35),
+        inset 0 -2px 0 rgba(64, 5, 18, 0.78),
+        0 2px 0 #04091a;
+    text-shadow: 0 1px 0 #4d0716;
+}
+
+:root[data-theme="retro-arcade-2"] .btn-danger:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ff5e7b 0%, #dc294b 54%, #a81533 100%);
+}
+
+/* Recessed 16-bit form inputs & opaque custom selects */
+:root[data-theme="retro-arcade-2"] input[type="text"],
+:root[data-theme="retro-arcade-2"] input[type="search"],
+:root[data-theme="retro-arcade-2"] input[type="email"],
+:root[data-theme="retro-arcade-2"] input[type="password"],
+:root[data-theme="retro-arcade-2"] input[type="number"],
+:root[data-theme="retro-arcade-2"] input[type="url"],
+:root[data-theme="retro-arcade-2"] textarea,
+:root[data-theme="retro-arcade-2"] select,
+:root[data-theme="retro-arcade-2"] .custom-select-trigger {
+    font-family: var(--font-sans);
+    background-color: #060e24;
+    color: #eaf3ff;
+    border: 2px solid #2657b5;
+    border-radius: var(--radius);
+    box-shadow:
+        inset 0 2px 0 rgba(2, 6, 18, 0.85),
+        inset 0 -1px 0 rgba(94, 178, 255, 0.16);
+}
+
+:root[data-theme="retro-arcade-2"] input:focus,
+:root[data-theme="retro-arcade-2"] textarea:focus,
+:root[data-theme="retro-arcade-2"] select:focus,
+:root[data-theme="retro-arcade-2"] .custom-select-trigger:focus-visible,
+:root[data-theme="retro-arcade-2"] .custom-select-trigger.open {
+    border-color: #6bc8ff;
+    outline: 2px solid rgba(107, 200, 255, 0.35);
+    outline-offset: 1px;
+}
+
+:root[data-theme="retro-arcade-2"] .custom-select-dropdown {
+    background-color: #08122d;
+    background-image: linear-gradient(180deg, #0d1c45 0%, #071029 100%);
+    border: 2px solid #3c8cf5;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="retro-arcade-2"] .custom-select-option {
+    color: #dcebff;
+}
+
+:root[data-theme="retro-arcade-2"] .custom-select-option:hover {
+    background-color: #16367a;
+    color: #ffffff;
+}
+
+:root[data-theme="retro-arcade-2"] .custom-select-option.selected {
+    background-color: #1856c2;
+    color: #ffffff;
+    text-shadow: 0 1px 0 #071b4a;
+}
+
+/* Item state color contract: default (steel-blue), active (green), warning (gold), error (red), inactive (muted) */
+:root[data-theme="retro-arcade-2"] .ui-item {
+    background: linear-gradient(180deg, rgba(13, 27, 64, 0.94) 0%, rgba(8, 16, 40, 0.96) 100%);
+    border: 2px solid #2a5fc4;
+    border-left: 4px solid #489bff;
+    box-shadow:
+        inset 0 1px 0 rgba(126, 206, 255, 0.24),
+        inset 0 -2px 0 rgba(3, 8, 22, 0.85);
+}
+
+:root[data-theme="retro-arcade-2"] .ui-item.is-active {
+    background: linear-gradient(180deg, rgba(11, 46, 33, 0.95) 0%, rgba(7, 28, 22, 0.97) 100%);
+    border-color: #29c956;
+    border-left-color: var(--success-color);
+    box-shadow:
+        inset 0 1px 0 rgba(138, 255, 168, 0.28),
+        inset 0 -2px 0 rgba(3, 18, 12, 0.85);
+}
+
+:root[data-theme="retro-arcade-2"] .ui-item.is-warning {
+    background: linear-gradient(180deg, rgba(48, 36, 11, 0.95) 0%, rgba(30, 22, 8, 0.97) 100%);
+    border-color: #e6a825;
+    border-left-color: var(--warning-color);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 228, 138, 0.28),
+        inset 0 -2px 0 rgba(20, 14, 4, 0.85);
+}
+
+:root[data-theme="retro-arcade-2"] .ui-item.is-error {
+    background: linear-gradient(180deg, rgba(51, 14, 27, 0.95) 0%, rgba(31, 8, 18, 0.97) 100%);
+    border-color: #e63253;
+    border-left-color: var(--danger-color);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 148, 168, 0.28),
+        inset 0 -2px 0 rgba(24, 5, 12, 0.85);
+}
+
+:root[data-theme="retro-arcade-2"] .ui-item.is-inactive {
+    background: linear-gradient(180deg, rgba(15, 22, 42, 0.88) 0%, rgba(10, 15, 30, 0.92) 100%);
+    border-color: #465778;
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+/* Arcade badges */
+:root[data-theme="retro-arcade-2"] .badge {
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid rgba(132, 214, 255, 0.45);
+}
+
+:root[data-theme="retro-arcade-2"] .badge-success,
+:root[data-theme="retro-arcade-2"] .badge.is-active {
+    background: linear-gradient(180deg, #52f075 0%, #21b849 100%);
+    color: #041c0c;
+    border-color: #9effb0;
+}
+
+/* Framed 16-bit arcade energy meter progress bar */
+:root[data-theme="retro-arcade-2"] .progress {
+    height: 14px;
+    padding: 0;
+    background: #050c20;
+    border: 2px solid #3584f5;
+    border-radius: var(--radius);
+    box-shadow:
+        inset 0 2px 0 rgba(2, 5, 16, 0.9),
+        0 0 10px rgba(46, 132, 245, 0.22);
+    overflow: hidden;
+}
+
+:root[data-theme="retro-arcade-2"] .progress-bar {
+    height: 100%;
+    border-radius: 0;
+    background-color: var(--success-color);
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0px, transparent 10px, rgba(4, 22, 12, 0.35) 10px, rgba(4, 22, 12, 0.35) 12px),
+        linear-gradient(180deg, #9cff7a 0%, #34e05a 38%, #1bb342 75%, #0f782d 100%);
+}
+
+/* Tables */
+:root[data-theme="retro-arcade-2"] .data-table th {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8ee8ff;
+    border-bottom: 2px solid #2b62c9;
+}
+
+:root[data-theme="retro-arcade-2"] .data-table td {
+    border-bottom-color: rgba(53, 132, 245, 0.22);
+}
+
+:root[data-theme="retro-arcade-2"] .data-table tbody tr:hover {
+    background: rgba(53, 132, 245, 0.14);
+}
+
+/* Links */
+:root[data-theme="retro-arcade-2"] a:not(.btn):not(.nav-links a) {
+    color: #78d8ff;
+}
+
+:root[data-theme="retro-arcade-2"] a:not(.btn):not(.nav-links a):hover {
+    color: #b8eeff;
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="retro-arcade-2"]::before {
+        top: 82px;
+        right: 8px;
+        width: 112px;
+        height: 78px;
+    }
+
+    :root[data-theme="retro-arcade-2"] body {
+        background-size: auto, 960px 600px, auto, auto, 512px 512px;
+        background-position: 0 0, top right, center, center, 0 0;
+    }
+
+    :root[data-theme="retro-arcade-2"] .nav-brand h1 {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="retro-arcade-2"]::before,
+    :root[data-theme="retro-arcade-2"]::after,
+    :root[data-theme="retro-arcade-2"] body::before,
+    :root[data-theme="retro-arcade-2"] body::after {
+        animation: none;
+    }
+
+    :root[data-theme="retro-arcade-2"]::after {
+        opacity: 0;
+    }
+
+    :root[data-theme="retro-arcade-2"] body::before {
+        opacity: 0.9;
+        transform: translate3d(28px, calc(var(--chroma-vh, 100vh) * 0.23), 0) rotate(-14deg);
+    }
+
+    :root[data-theme="retro-arcade-2"] body::after {
+        opacity: 0.85;
+        transform: translate3d(calc(var(--chroma-vw, 100vw) - 86px), calc(var(--chroma-vh, 100vh) * 0.66), 0) rotate(16deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 1280px) {
+    :root[data-theme="retro-arcade-2"] body::before,
+    :root[data-theme="retro-arcade-2"] body::after {
+        opacity: 0;
+    }
+}
+
+@media print {
+    :root[data-theme="retro-arcade-2"]::before,
+    :root[data-theme="retro-arcade-2"]::after,
+    :root[data-theme="retro-arcade-2"] body::before,
+    :root[data-theme="retro-arcade-2"] body::after {
+        display: none;
+    }
+}

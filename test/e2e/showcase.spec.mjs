@@ -62,6 +62,7 @@ const themes = [
     { id: 'luxury-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'mantle-1', font: 'Inter', radius: 1, scheme: 'dark' },
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
+    { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
     { id: 'solar-system-1', font: 'Rajdhani', radius: 0.35, scheme: 'dark' },
     { id: 'space-night-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'light', font: 'Inter', radius: 0.75, scheme: 'light' },
