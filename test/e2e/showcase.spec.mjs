@@ -55,6 +55,7 @@ const themes = [
     { id: 'glas-1', font: 'Inter', radius: 0.75, scheme: 'light' },
     { id: 'gold-1', font: 'Inter', radius: 0.35, scheme: 'dark' },
     { id: 'golden-moon', font: 'Lora', radius: 0.75, scheme: 'dark' },
+    { id: 'golden-orbit-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
     { id: 'leather-style-black-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'leather-style-red-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'lighting-1', font: 'Rajdhani', radius: 0.25, scheme: 'dark' },
@@ -500,7 +501,7 @@ async function expectOpaqueDropdown(page, dropdown) {
 }
 
 for (const width of [1440, 390]) {
-    for (const theme of ['aurora-glass-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
+    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
         test(`${theme} uses mounted responsive artwork at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 1000 });
             await open(page, `?theme=${theme}`);
@@ -894,6 +895,125 @@ test('retro healthy activity uses success styling and retains the moving starfie
         return { name: style.animationName, duration: style.animationDuration, images: style.backgroundImage.match(/url\(/g)?.length };
     });
     expect(starfield).toEqual({ name: 'retro-starfield', duration: '60s', images: 4 });
+});
+
+test('retro-arcade-2 uses 16-bit pixel typography and low-CPU CSS starfighters respecting reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page, '?app=memory&theme=retro-arcade-2');
+    expect(await page.locator('.nav-brand h1').evaluate(el => getComputedStyle(el).fontFamily)).toContain('Orbitron');
+    expect(await page.evaluate(() => Array.from(document.fonts).some(face =>
+        face.family.replaceAll('"', '').replaceAll("'", '') === 'Orbitron' && face.status === 'loaded'))).toBe(true);
+    const bodies = await page.evaluate(() => [
+        { target: document.documentElement, pseudo: '::before', asset: 'planet-saturn.svg' },
+        { target: document.documentElement, pseudo: '::after', asset: 'ship-scout.svg' },
+        { target: document.body, pseudo: '::before', asset: 'ship-fighter.svg' },
+        { target: document.body, pseudo: '::after', asset: 'ship-interceptor.svg' },
+    ].map(({ target, pseudo, asset }) => {
+        const style = getComputedStyle(target, pseudo);
+        return {
+            asset,
+            position: style.position,
+            pointerEvents: style.pointerEvents,
+            backgroundImage: style.backgroundImage,
+            animationName: style.animationName,
+            top: parseFloat(style.top),
+        };
+    }));
+    const headerBottom = await page.locator('header').evaluate(el => el.getBoundingClientRect().bottom);
+    expect(bodies[0].top).toBeGreaterThanOrEqual(headerBottom);
+    for (const body of bodies) {
+        expect(body.position).toBe('fixed');
+        expect(body.pointerEvents).toBe('none');
+        expect(body.backgroundImage).toContain(`/demo/skin/themes/retro-arcade-2/assets/${body.asset}`);
+        expect(body.animationName).not.toBe('none');
+    }
+    const firstDelay = await page.evaluate(() => parseFloat(getComputedStyle(document.body, '::before').animationDelay));
+    expect(firstDelay).toBeLessThan(-9);
+    await page.waitForTimeout(250);
+    await open(page, '?app=mail&theme=retro-arcade-2');
+    const secondDelay = await page.evaluate(() => parseFloat(getComputedStyle(document.body, '::before').animationDelay));
+    expect(secondDelay).toBeLessThan(firstDelay);
+    expect(await page.context().cookies()).toEqual([]);
+    expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const reduced = await page.evaluate(() => [
+        getComputedStyle(document.documentElement, '::after').animationName,
+        getComputedStyle(document.body, '::before').animationName,
+        getComputedStyle(document.body, '::after').animationName,
+    ]);
+    expect(reduced).toEqual(['none', 'none', 'none']);
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate(() => [
+        getComputedStyle(document.documentElement, '::after').display,
+        getComputedStyle(document.body, '::before').display,
+        getComputedStyle(document.body, '::after').display,
+    ]);
+    expect(printed).toEqual(['none', 'none', 'none']);
+});
+
+test('retro-arcade-2 starfighters span the full viewport after window resize', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page, '?app=memory&theme=retro-arcade-2');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--chroma-vw').trim())).toBe('800px');
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await expect.poll(() => page.evaluate(() => ({
+        vw: getComputedStyle(document.documentElement).getPropertyValue('--chroma-vw').trim(),
+        vh: getComputedStyle(document.documentElement).getPropertyValue('--chroma-vh').trim(),
+    }))).toEqual({ vw: '1600px', vh: '900px' });
+
+    const endpoints = await page.evaluate(() => {
+        const xAt = (name, progress) => {
+            const anim = document.getAnimations({ subtree: true }).find(a => a.animationName === name);
+            if (!anim) return null;
+            const timing = anim.effect.getComputedTiming();
+            anim.pause();
+            const cycles = Math.ceil(Math.max(0, -timing.delay) / timing.duration);
+            anim.currentTime = timing.delay + (cycles + progress) * timing.duration;
+            const target = anim.effect.target;
+            const pseudo = anim.effect.pseudoElement;
+            const matrix = new DOMMatrixReadOnly(getComputedStyle(target, pseudo).transform);
+            return matrix.m41;
+        };
+        return {
+            fighterRightEdge: xAt('retro2-patrol-fighter', 0.38),
+            interceptorStartRight: xAt('retro2-patrol-interceptor', 0.08),
+            scoutRightEdge: xAt('retro2-patrol-scout', 0.44),
+        };
+    });
+    expect(endpoints.fighterRightEdge).toBeGreaterThan(1650);
+    expect(endpoints.interceptorStartRight).toBeGreaterThan(1650);
+    expect(endpoints.scoutRightEdge).toBeGreaterThan(1620);
+
+    await page.setViewportSize({ width: 900, height: 700 });
+    await expect.poll(() => page.evaluate(() => ({
+        vw: getComputedStyle(document.documentElement).getPropertyValue('--chroma-vw').trim(),
+        vh: getComputedStyle(document.documentElement).getPropertyValue('--chroma-vh').trim(),
+    }))).toEqual({ vw: '900px', vh: '700px' });
+
+    const shrunk = await page.evaluate(() => {
+        const xAt = (name, progress) => {
+            const anim = document.getAnimations({ subtree: true }).find(a => a.animationName === name);
+            if (!anim) return null;
+            const timing = anim.effect.getComputedTiming();
+            const cycles = Math.ceil(Math.max(0, -timing.delay) / timing.duration);
+            anim.currentTime = timing.delay + (cycles + progress) * timing.duration;
+            const matrix = new DOMMatrixReadOnly(getComputedStyle(anim.effect.target, anim.effect.pseudoElement).transform);
+            return matrix.m41;
+        };
+        return {
+            fighterRightEdge: xAt('retro2-patrol-fighter', 0.38),
+            interceptorStartRight: xAt('retro2-patrol-interceptor', 0.08),
+            scoutRightEdge: xAt('retro2-patrol-scout', 0.44),
+        };
+    });
+    expect(shrunk.fighterRightEdge).toBeGreaterThan(950);
+    expect(shrunk.fighterRightEdge).toBeLessThan(1050);
+    expect(shrunk.interceptorStartRight).toBeGreaterThan(950);
+    expect(shrunk.interceptorStartRight).toBeLessThan(1050);
+    expect(shrunk.scoutRightEdge).toBeGreaterThan(920);
+    expect(shrunk.scoutRightEdge).toBeLessThan(1020);
 });
 
 test('metal flares and grey spaceship HUD decorations survive extraction', async ({ page }) => {

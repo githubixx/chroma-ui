@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 39 themes, a validated theme catalog, shared component CSS,
+The library embeds 40 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -123,6 +123,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `glas-1` | Light glass surfaces |
 | `gold-1` | Gold accents and polished surfaces |
 | `golden-moon` | Lunar artwork and SVG button treatments |
+| `golden-orbit-1` | Cosmic obsidian-and-gold bitmap canvas, 9-slice HUD frames, translucent smoked panels, and brushed-amber controls |
 | `leather-style-red-1` | Cinematic fashion artwork, glossy red patent surfaces, and chrome frames |
 | `leather-style-black-1` | Natural-color fashion artwork, glossy black patent surfaces, and chrome frames |
 | `lighting-1` | Luminous panels and electric accents |
