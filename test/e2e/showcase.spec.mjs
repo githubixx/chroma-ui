@@ -50,9 +50,12 @@ async function open(page, query = '') {
 }
 
 const themes = [
+    { id: 'astro-visor-1', font: 'Space Grotesk', radius: 0.45, scheme: 'dark' },
     { id: 'aurora-glass-1', font: 'Manrope', radius: 0.5, scheme: 'dark' },
     { id: 'fitness', font: 'Inter', radius: 1.25, scheme: 'dark' },
     { id: 'glas-1', font: 'Inter', radius: 0.75, scheme: 'light' },
+    { id: 'glas-2', font: 'Manrope', radius: 1, scheme: 'dark' },
+    { id: 'glas-3', font: 'Manrope', radius: 1, scheme: 'dark' },
     { id: 'gold-1', font: 'Inter', radius: 0.35, scheme: 'dark' },
     { id: 'golden-moon', font: 'Lora', radius: 0.75, scheme: 'dark' },
     { id: 'golden-orbit-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
@@ -63,18 +66,23 @@ const themes = [
     { id: 'mantle-1', font: 'Inter', radius: 1, scheme: 'dark' },
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
+    { id: 'retro-telemetry-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
     { id: 'solar-system-1', font: 'Rajdhani', radius: 0.35, scheme: 'dark' },
     { id: 'space-night-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'light', font: 'Inter', radius: 0.75, scheme: 'light' },
     { id: 'dark', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'cartoon-1', font: 'Fredoka', radius: 1, scheme: 'dark' },
     { id: 'metal-1', font: 'Barlow Condensed', radius: 0.25, scheme: 'dark' },
+    { id: 'noir-observatory-1', font: 'Inter', radius: 0.125, scheme: 'dark' },
+    { id: 'orbital-amber-1', font: 'Space Grotesk', radius: 1, scheme: 'dark' },
+    { id: 'orbital-amber-2', font: 'Space Grotesk', radius: 0.65, scheme: 'dark' },
     ...['blue', 'cyan', 'green', 'grey', 'magenta', 'mono', 'orange', 'purple', 'red', 'yellow'].flatMap(color =>
         ['dark', 'light'].map(shade => ({
             id: `spaceship-${color}-${shade}`, font: 'Rajdhani', radius: 0.25, scheme: 'dark',
         }))),
     { id: 'spaceship-2', font: 'Share Tech Mono', radius: 0, scheme: 'dark', framed: true },
     { id: 'crt-starfield-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
+    { id: 'tactile-cyan-1', font: 'Manrope', radius: 1, scheme: 'dark' },
 ];
 
 async function expectPagerLayout(page) {
@@ -297,7 +305,7 @@ for (const app of ['memory', 'mail']) {
                     return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)?.closest('[role="option"]') === option;
                 })).toBe(true);
                 await lastOption.click();
-                await expect(page.locator('#theme')).toHaveValue('spaceship-yellow-light');
+                await expect(page.locator('#theme')).toHaveValue('tactile-cyan-1');
                 expect(await page.locator('.card').first().evaluate(card => card.scrollTop)).toBe(0);
             });
         }

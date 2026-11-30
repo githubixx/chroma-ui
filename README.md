@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 41 themes, a validated theme catalog, shared component CSS,
+The library embeds 49 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -117,10 +117,13 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | --- | --- |
 | `light` | Light neutral surfaces |
 | `dark` | Dark neutral surfaces |
+| `astro-visor-1` | Retro-futuristic helmet visor HUD theme with deep petrol-teal glass panels, glowing amber-coral bezel accents, and fixed exoplanet horizon artwork |
 | `aurora-glass-1` | Aurora artwork, glass panels, and framed controls |
 | `cartoon-1` | Rounded, colorful panels and Fredoka typography |
 | `fitness` | High-energy colors and textured surfaces |
 | `glas-1` | Light glass surfaces |
+| `glas-2` | Midnight indigo glass surfaces with magenta-violet and cyan highlights |
+| `glas-3` | Dark smoked charcoal glass surfaces with crisp silver specular rims and turquoise-cyan accents |
 | `gold-1` | Gold accents and polished surfaces |
 | `golden-moon` | Lunar artwork and SVG button treatments |
 | `golden-orbit-1` | Cosmic obsidian-and-gold bitmap canvas, 9-slice HUD frames, translucent smoked panels, and brushed-amber controls |
@@ -130,13 +133,18 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `luxury-1` | Glossy panels and pill controls |
 | `mantle-1` | Charcoal panels, gradient accents, and serif headings |
 | `metal-1` | Metallic gradients and panel flares |
+| `noir-observatory-1` | Dark monochrome planetarium exhibition theme with deep matte obsidian surfaces, warm ivory accents, italic serif display headings, and fixed eclipse starfield artwork |
+| `orbital-amber-1` | Curved copper CRT telemetry theme with obsidian glass surfaces, subtle scanlines, and glowing amber phosphor accents |
+| `orbital-amber-2` | Retro-futuristic orbital star-map theme with slate-navy telemetry panels, cream-gold accents, mint-cyan highlights, and striped amber controls |
 | `retro-arcade` | Pixel typography, noise, and arcade effects |
 | `retro-arcade-2` | 16-bit Amiga space-shooter styling, beveled cobalt chrome, pixel planets, and low-CPU cruising starfighters |
+| `retro-telemetry-1` | Matte dusty charcoal retro-futuristic telemetry surfaces with muted ice-cyan and warm sand-cream accents |
 | `solar-system-1` | Solar-system background artwork |
 | `space-night-1` | Responsive night-sky artwork |
 | `spaceship-2` | Sharp SVG-framed controls, panels, and state fills |
 | `spaceship-<color>-<dark\|light>` | 20 HUD palettes with angular decorations |
 | `crt-starfield-1` | CRT/starfield artwork and restrained comet animation |
+| `tactile-cyan-1` | Dark neumorphic matte charcoal surfaces with sculpted shadows and glowing aqua-cyan LED accents |
 
 Aurora Glass and the Leather Style themes use resolution-independent CSS
 reflections and beveled edges, with recessed form fields and raised buttons.

@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+/* Tactile Cyan 1 Theme - chroma-ui */
+
+:root[data-theme="tactile-cyan-1"] {
+    --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Sora', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #2ef2e8;
+    --primary-hover: #6bfaf2;
+    --secondary-color: #7c8796;
+    --success-color: #2ee59d;
+    --danger-color: #f45b69;
+    --warning-color: #f6b73c;
+
+    --bg-color: #262a30;
+    --bg-image: url('assets/tactile-cyan-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(145deg, #30353d 0%, #282c33 55%, #23272d 100%);
+    --surface-hover: rgba(46, 242, 232, 0.08);
+    --text-color: #e9f1f4;
+    --text-muted: #98a4b3;
+    --border-color: rgba(255, 255, 255, 0.06);
+
+    --shadow:
+        -5px -5px 12px rgba(68, 75, 86, 0.34),
+        6px 6px 16px rgba(10, 12, 16, 0.72),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.06),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.32);
+    --shadow-lg:
+        -7px -7px 16px rgba(68, 75, 86, 0.38),
+        10px 10px 24px rgba(8, 10, 14, 0.80),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.08),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.38);
+    --recess-shadow:
+        inset 4px 4px 9px rgba(10, 12, 16, 0.82),
+        inset -3px -3px 7px rgba(68, 75, 86, 0.30),
+        0 1px 0 rgba(255, 255, 255, 0.05);
+
+    --nav-active-bg: linear-gradient(145deg, #21252b 0%, #2b3139 100%);
+    --nav-active-border: rgba(46, 242, 232, 0.62);
+    --nav-active-shadow:
+        inset 3px 3px 7px rgba(10, 12, 16, 0.76),
+        inset -2px -2px 5px rgba(68, 75, 86, 0.26),
+        0 0 14px rgba(46, 242, 232, 0.24);
+
+    --menu-scrim-color: rgba(12, 15, 20, 0.64);
+    --menu-scrim-padding: 16px;
+    --radius: 1rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="tactile-cyan-1"] body {
+    min-height: 100vh;
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: scroll;
+}
+
+:root[data-theme="tactile-cyan-1"] header {
+    background-color: rgba(37, 41, 48, 0.92);
+    background-image: linear-gradient(180deg, rgba(54, 60, 70, 0.42), rgba(34, 38, 45, 0.78));
+    border-bottom: 1px solid rgba(46, 242, 232, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 10px 26px rgba(8, 10, 14, 0.72),
+        0 1px 14px rgba(46, 242, 232, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+:root[data-theme="tactile-cyan-1"] h1,
+:root[data-theme="tactile-cyan-1"] h2,
+:root[data-theme="tactile-cyan-1"] h3,
+:root[data-theme="tactile-cyan-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: #f1f7f9;
+}
+
+:root[data-theme="tactile-cyan-1"] a {
+    color: #5ef5ed;
+}
+
+:root[data-theme="tactile-cyan-1"] a:hover {
+    color: #9bfcf6;
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-brand h1 a,
+:root[data-theme="tactile-cyan-1"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-links a {
+    color: var(--text-color);
+    border: 1px solid transparent;
+    transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-links a:hover {
+    color: #8bfaf4;
+    background: rgba(46, 242, 232, 0.08);
+    border-color: rgba(46, 242, 232, 0.24);
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-links a.active,
+:root[data-theme="tactile-cyan-1"] .nav-links a[aria-current="page"] {
+    color: #9ffcf7;
+}
+
+/* Extruded matte dark neumorphic panels */
+:root[data-theme="tactile-cyan-1"] .card,
+:root[data-theme="tactile-cyan-1"] .panel,
+:root[data-theme="tactile-cyan-1"] .toolbar,
+:root[data-theme="tactile-cyan-1"] .ui-item {
+    background-color: rgba(39, 43, 50, 0.94);
+    background-image: linear-gradient(145deg, rgba(50, 56, 65, 0.92) 0%, rgba(40, 44, 51, 0.95) 55%, rgba(34, 38, 44, 0.96) 100%);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme="tactile-cyan-1"] .card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Tactile hardware buttons */
+:root[data-theme="tactile-cyan-1"] .btn {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Glowing aqua-cyan LED primary button (inspired by the illuminated ON toggle) */
+:root[data-theme="tactile-cyan-1"] .btn-primary {
+    background: linear-gradient(135deg, #74fff8 0%, #2ef2e8 52%, #11d0c8 100%);
+    color: #072024;
+    border-color: rgba(168, 255, 250, 0.82);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.30);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(6, 68, 66, 0.32),
+        0 0 18px rgba(46, 242, 232, 0.42),
+        0 0 6px rgba(116, 255, 248, 0.34),
+        4px 4px 12px rgba(10, 12, 16, 0.72),
+        -2px -2px 8px rgba(72, 80, 92, 0.24);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn-primary:hover {
+    background: linear-gradient(135deg, #8efff9 0%, #48f7ee 52%, #1adfd7 100%);
+    border-color: rgba(206, 255, 252, 0.92);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.75),
+        inset 0 -1px 2px rgba(6, 68, 66, 0.32),
+        0 0 24px rgba(46, 242, 232, 0.56),
+        0 0 8px rgba(142, 255, 249, 0.44),
+        5px 5px 14px rgba(10, 12, 16, 0.76),
+        -2px -2px 8px rgba(72, 80, 92, 0.28);
+}
+
+/* Raised matte charcoal button with glowing cyan rim (inspired by the tactile deck keys) */
+:root[data-theme="tactile-cyan-1"] .btn-secondary {
+    background: linear-gradient(145deg, #343a43 0%, #272b32 100%);
+    color: #c9faf7;
+    border-color: rgba(46, 242, 232, 0.36);
+    box-shadow:
+        -4px -4px 10px rgba(68, 75, 86, 0.34),
+        5px 5px 12px rgba(10, 12, 16, 0.78),
+        inset 1px 1px 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(46, 242, 232, 0.14);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn-secondary:hover {
+    color: #ecfffe;
+    background: linear-gradient(145deg, #39404a 0%, #2b3038 100%);
+    border-color: rgba(46, 242, 232, 0.72);
+    box-shadow:
+        -4px -4px 10px rgba(68, 75, 86, 0.38),
+        5px 5px 14px rgba(10, 12, 16, 0.80),
+        0 0 14px rgba(46, 242, 232, 0.26),
+        inset 1px 1px 1px rgba(255, 255, 255, 0.10),
+        inset 0 0 0 1px rgba(46, 242, 232, 0.28);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn-success {
+    background: linear-gradient(135deg, #52f0b1 0%, #24c989 100%);
+    color: #052016;
+    border-color: rgba(154, 252, 212, 0.65);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 0 16px rgba(46, 229, 157, 0.34),
+        4px 4px 12px rgba(10, 12, 16, 0.72);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn-danger {
+    background: linear-gradient(145deg, #dc4456 0%, #ad2638 100%);
+    color: #ffffff;
+    border-color: rgba(255, 148, 162, 0.48);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 214, 220, 0.28),
+        0 0 14px rgba(244, 91, 105, 0.28),
+        4px 4px 12px rgba(10, 12, 16, 0.72);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.96);
+}
+
+:root[data-theme="tactile-cyan-1"] .btn:disabled,
+:root[data-theme="tactile-cyan-1"] .btn[disabled] {
+    opacity: 0.55;
+    box-shadow:
+        -2px -2px 6px rgba(68, 75, 86, 0.22),
+        3px 3px 8px rgba(10, 12, 16, 0.62);
+}
+
+:root[data-theme="tactile-cyan-1"] .badge {
+    background: #21252b;
+    color: #74fff8;
+    border: 1px solid rgba(46, 242, 232, 0.48);
+    border-radius: 999px;
+    padding: 0.22rem 0.65rem;
+    font-weight: 600;
+    box-shadow:
+        inset 2px 2px 5px rgba(10, 12, 16, 0.76),
+        inset -1px -1px 4px rgba(68, 75, 86, 0.24),
+        0 0 10px rgba(46, 242, 232, 0.20);
+}
+
+/* Recessed matte pill inputs & selects (inspired by the recessed search bar) */
+:root[data-theme="tactile-cyan-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #22262c;
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="tactile-cyan-1"] textarea {
+    border-radius: 0.9rem;
+}
+
+:root[data-theme="tactile-cyan-1"] .custom-select-trigger:hover {
+    border-color: rgba(46, 242, 232, 0.36);
+}
+
+:root[data-theme="tactile-cyan-1"] option {
+    background: #262a31;
+    color: var(--text-color);
+}
+
+/* Opaque dark matte floating menus and dropdowns */
+:root[data-theme="tactile-cyan-1"] .nav-burger-menu,
+:root[data-theme="tactile-cyan-1"] .custom-select-dropdown {
+    background-color: #262a31;
+    background-image: linear-gradient(145deg, #2e333b 0%, #24282f 100%);
+    border: 1px solid rgba(46, 242, 232, 0.26);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-burger-menu a:hover,
+:root[data-theme="tactile-cyan-1"] .custom-select-option:hover {
+    color: #9ffcf7;
+    background-color: rgba(46, 242, 232, 0.12);
+}
+
+:root[data-theme="tactile-cyan-1"] .nav-burger-menu a.active,
+:root[data-theme="tactile-cyan-1"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #9ffcf7;
+}
+
+:root[data-theme="tactile-cyan-1"] .custom-select-option.selected {
+    background-color: #2ef2e8;
+    background-image: none;
+    color: #072024;
+    font-weight: 600;
+}
+
+:root[data-theme="tactile-cyan-1"] input:focus,
+:root[data-theme="tactile-cyan-1"] select:focus,
+:root[data-theme="tactile-cyan-1"] textarea:focus,
+:root[data-theme="tactile-cyan-1"] .btn:focus-visible,
+:root[data-theme="tactile-cyan-1"] .custom-select-trigger:focus-visible,
+:root[data-theme="tactile-cyan-1"] .nav-burger-menu a:focus-visible {
+    border-color: #2ef2e8;
+    outline-color: rgba(46, 242, 232, 0.76);
+}
+
+:root[data-theme="tactile-cyan-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(46, 242, 232, 0.18),
+        0 0 14px rgba(46, 242, 232, 0.24);
+}
+
+:root[data-theme="tactile-cyan-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: linear-gradient(135deg, #74fff8 0%, #2ef2e8 52%, #11d0c8 100%);
+    color: #072024;
+    border-color: rgba(168, 255, 250, 0.82);
+    box-shadow: 0 0 14px rgba(46, 242, 232, 0.42);
+}
+
+/* Recessed slider track with glowing aqua-cyan LED bar */
+:root[data-theme="tactile-cyan-1"] .progress {
+    background: #1d2127;
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+        inset 3px 3px 7px rgba(8, 10, 14, 0.86),
+        inset -2px -2px 5px rgba(68, 75, 86, 0.26),
+        0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme="tactile-cyan-1"] .progress-bar {
+    background: linear-gradient(90deg, #0ebcb5 0%, #2ef2e8 68%, #84fff9 100%);
+    box-shadow:
+        0 0 12px rgba(46, 242, 232, 0.65),
+        0 0 4px rgba(132, 255, 249, 0.72);
+}
+
+/* Data table subtle matte dividers */
+:root[data-theme="tactile-cyan-1"] .data-table th,
+:root[data-theme="tactile-cyan-1"] .data-table td {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="tactile-cyan-1"] .data-table tbody tr:hover {
+    background: rgba(46, 242, 232, 0.05);
+}
+
+:root[data-theme="tactile-cyan-1"] .data-table tbody tr.is-selected {
+    background: rgba(46, 242, 232, 0.14);
+}
+
+/* Item state color contract */
+:root[data-theme="tactile-cyan-1"] .ui-item.is-active {
+    border-left-color: var(--success-color);
+    background-image:
+        linear-gradient(135deg, rgba(46, 229, 157, 0.15), rgba(38, 44, 48, 0.06) 46%),
+        linear-gradient(145deg, rgba(50, 56, 65, 0.92) 0%, rgba(40, 44, 51, 0.95) 55%, rgba(34, 38, 44, 0.96) 100%);
+}
+
+:root[data-theme="tactile-cyan-1"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.7;
+}
+
+:root[data-theme="tactile-cyan-1"] .ui-item.is-warning {
+    border-left-color: var(--warning-color);
+    border-color: rgba(246, 183, 60, 0.45);
+    border-left-color: var(--warning-color);
+    background-image:
+        linear-gradient(135deg, rgba(246, 183, 60, 0.15), rgba(46, 44, 36, 0.06) 46%),
+        linear-gradient(145deg, rgba(50, 56, 65, 0.92) 0%, rgba(40, 44, 51, 0.95) 55%, rgba(34, 38, 44, 0.96) 100%);
+}
+
+:root[data-theme="tactile-cyan-1"] .ui-item.is-error {
+    border-left-color: var(--danger-color);
+    border-color: rgba(244, 91, 105, 0.48);
+    border-left-color: var(--danger-color);
+    background-image:
+        linear-gradient(135deg, rgba(244, 91, 105, 0.16), rgba(48, 36, 40, 0.06) 46%),
+        linear-gradient(145deg, rgba(50, 56, 65, 0.92) 0%, rgba(40, 44, 51, 0.95) 55%, rgba(34, 38, 44, 0.96) 100%);
+}
+
+:root[data-theme="tactile-cyan-1"] footer {
+    background-color: rgba(35, 39, 46, 0.94);
+    background-image: linear-gradient(180deg, rgba(44, 49, 58, 0.55), rgba(32, 36, 42, 0.90));
+    border-top-color: rgba(46, 242, 232, 0.16);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="tactile-cyan-1"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="tactile-cyan-1"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="tactile-cyan-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="tactile-cyan-1"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}

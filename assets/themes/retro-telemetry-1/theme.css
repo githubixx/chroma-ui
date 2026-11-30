@@ -1,0 +1,440 @@
+/* Retro Telemetry 1 Theme - chroma-ui */
+
+:root[data-theme="retro-telemetry-1"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Rajdhani', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #82c7d0;
+    --primary-hover: #a2dae1;
+    --secondary-color: #7b8082;
+    --success-color: #5bc289;
+    --danger-color: #dc5b5b;
+    --warning-color: #e0b052;
+
+    --bg-color: #1c1c1d;
+    --bg-image: url('assets/retro-telemetry-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(180deg, rgba(39, 40, 42, 0.94) 0%, rgba(30, 31, 33, 0.96) 100%);
+    --surface-hover: rgba(130, 199, 208, 0.09);
+    --text-color: #ece6d3;
+    --text-muted: #9da6a8;
+    --border-color: rgba(130, 199, 208, 0.28);
+
+    --shadow:
+        0 8px 22px rgba(8, 9, 10, 0.62),
+        inset 0 1px 0 rgba(236, 230, 211, 0.06),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-lg:
+        0 14px 32px rgba(8, 9, 10, 0.72),
+        0 0 0 1px rgba(130, 199, 208, 0.22),
+        inset 0 1px 0 rgba(236, 230, 211, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.50);
+    --recess-shadow:
+        inset 0 2px 6px rgba(6, 7, 8, 0.76),
+        inset 0 0 0 1px rgba(130, 199, 208, 0.14),
+        0 1px 0 rgba(236, 230, 211, 0.05);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(130, 199, 208, 0.16) 0%, rgba(130, 199, 208, 0.06) 100%);
+    --nav-active-border: rgba(130, 199, 208, 0.54);
+    --nav-active-shadow:
+        inset 0 -2px 0 #e5dec5,
+        0 0 10px rgba(130, 199, 208, 0.14);
+
+    --menu-scrim-color: rgba(12, 12, 13, 0.76);
+    --menu-scrim-padding: 16px;
+    --radius: 0.35rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="retro-telemetry-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+}
+
+/* Matte charcoal telemetry header with dual-tone cyan/sand bottom rule */
+:root[data-theme="retro-telemetry-1"] header {
+    background-color: rgba(28, 29, 30, 0.95);
+    background-image:
+        linear-gradient(90deg, #82c7d0 0%, #82c7d0 18%, #e5dec5 18%, #e5dec5 32%, rgba(130, 199, 208, 0.34) 32%, rgba(130, 199, 208, 0.34) 100%),
+        linear-gradient(180deg, rgba(38, 39, 41, 0.94) 0%, rgba(26, 27, 29, 0.97) 100%);
+    background-size: 100% 2px, 100% 100%;
+    background-position: bottom left, top left;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(130, 199, 208, 0.24);
+    box-shadow:
+        0 10px 24px rgba(8, 9, 10, 0.68),
+        inset 0 1px 0 rgba(236, 230, 211, 0.06);
+    backdrop-filter: blur(10px);
+}
+
+:root[data-theme="retro-telemetry-1"] h1,
+:root[data-theme="retro-telemetry-1"] h2,
+:root[data-theme="retro-telemetry-1"] h3,
+:root[data-theme="retro-telemetry-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #efe9d6;
+}
+
+:root[data-theme="retro-telemetry-1"] a {
+    color: #82c7d0;
+}
+
+:root[data-theme="retro-telemetry-1"] a:hover {
+    color: #efe9d6;
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-brand h1 a,
+:root[data-theme="retro-telemetry-1"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-links a {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #b7d7dc;
+    border: 1px solid transparent;
+    transition: color 0.18s, background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-links a:hover {
+    color: #efe9d6;
+    background: rgba(130, 199, 208, 0.10);
+    border-color: rgba(130, 199, 208, 0.34);
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-links a.active,
+:root[data-theme="retro-telemetry-1"] .nav-links a[aria-current="page"] {
+    color: #efe9d6;
+}
+
+/* Matte charcoal schematic panels with subtle top cyan/sand instrument rule */
+:root[data-theme="retro-telemetry-1"] .card,
+:root[data-theme="retro-telemetry-1"] .panel,
+:root[data-theme="retro-telemetry-1"] .toolbar {
+    background-color: rgba(35, 36, 38, 0.94);
+    background-image:
+        linear-gradient(90deg, #82c7d0 0%, #82c7d0 42px, #e5dec5 42px, #e5dec5 64px, transparent 64px),
+        linear-gradient(180deg, rgba(42, 43, 46, 0.94) 0%, rgba(31, 32, 34, 0.96) 100%);
+    background-size: 100% 2px, 100% 100%;
+    background-position: top left, top left;
+    background-repeat: no-repeat;
+    border-color: rgba(130, 199, 208, 0.28);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme="retro-telemetry-1"] .card:hover {
+    border-color: rgba(229, 222, 197, 0.42);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Crisp matte instrument controls */
+:root[data-theme="retro-telemetry-1"] .btn {
+    border-radius: 0.3rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s, filter 0.18s;
+}
+
+/* Muted ice-cyan primary key with crisp dark label */
+:root[data-theme="retro-telemetry-1"] .btn-primary {
+    background: linear-gradient(180deg, #91d1d9 0%, #78bec8 100%);
+    color: #161819;
+    border-color: #b4e2e8;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(242, 250, 252, 0.42),
+        0 3px 10px rgba(8, 9, 10, 0.56);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-primary:hover {
+    background: linear-gradient(180deg, #a7dfe6 0%, #8accd5 100%);
+    color: #111314;
+    border-color: #e5dec5;
+    box-shadow:
+        inset 0 1px 0 rgba(250, 253, 254, 0.50),
+        0 0 12px rgba(130, 199, 208, 0.26),
+        0 4px 12px rgba(8, 9, 10, 0.64);
+}
+
+/* Matte charcoal secondary key with warm sand-cream label and ice-cyan frame */
+:root[data-theme="retro-telemetry-1"] .btn-secondary {
+    background: linear-gradient(180deg, #2d2f31 0%, #232527 100%);
+    color: #ece5cf;
+    border-color: rgba(130, 199, 208, 0.44);
+    box-shadow:
+        inset 0 1px 0 rgba(236, 230, 211, 0.07),
+        0 3px 9px rgba(8, 9, 10, 0.52);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-secondary:hover {
+    background: linear-gradient(180deg, #35383b 0%, #2a2c2f 100%);
+    color: #f7f3e4;
+    border-color: #e5dec5;
+    box-shadow:
+        inset 0 1px 0 rgba(236, 230, 211, 0.12),
+        0 0 10px rgba(229, 222, 197, 0.16),
+        0 4px 11px rgba(8, 9, 10, 0.60);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-success {
+    background: linear-gradient(180deg, #6ece98 0%, #4fb57d 100%);
+    color: #0b1f14;
+    border-color: rgba(162, 232, 192, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        0 3px 9px rgba(8, 9, 10, 0.54);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-success:hover {
+    background: linear-gradient(180deg, #80d8a7 0%, #5ec48b 100%);
+    color: #08180f;
+    border-color: rgba(194, 245, 216, 0.86);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-danger {
+    background: linear-gradient(180deg, #e06a6a 0%, #c44a4a 100%);
+    color: #fff8f6;
+    border-color: rgba(244, 166, 166, 0.62);
+    text-shadow: 0 1px 2px rgba(42, 8, 8, 0.58);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 224, 220, 0.22),
+        0 3px 9px rgba(8, 9, 10, 0.54);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn-danger:hover {
+    background: linear-gradient(180deg, #ea7878 0%, #d25555 100%);
+    color: #ffffff;
+    border-color: rgba(255, 194, 194, 0.80);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.95);
+}
+
+:root[data-theme="retro-telemetry-1"] .btn:disabled,
+:root[data-theme="retro-telemetry-1"] .btn[disabled] {
+    opacity: 0.58;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+/* Telemetry status pill badge */
+:root[data-theme="retro-telemetry-1"] .badge {
+    background: #1f2123;
+    color: #e5dec5;
+    border: 1px solid rgba(130, 199, 208, 0.50);
+    border-radius: 0.25rem;
+    padding: 0.20rem 0.62rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: inset 0 1px 2px rgba(6, 7, 8, 0.62);
+}
+
+/* Recessed charcoal inputs & selects */
+:root[data-theme="retro-telemetry-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #1a1b1c;
+    color: #ece6d3;
+    border: 1px solid rgba(130, 199, 208, 0.36);
+    border-radius: 0.3rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="retro-telemetry-1"] :is(input, textarea)::placeholder {
+    color: #848d90;
+}
+
+:root[data-theme="retro-telemetry-1"] .custom-select-trigger:hover {
+    border-color: #e5dec5;
+}
+
+:root[data-theme="retro-telemetry-1"] option {
+    background: #212224;
+    color: #ece6d3;
+}
+
+/* Opaque matte charcoal floating menus and dropdowns */
+:root[data-theme="retro-telemetry-1"] .nav-burger-menu,
+:root[data-theme="retro-telemetry-1"] .custom-select-dropdown {
+    background-color: #212224;
+    background-image: linear-gradient(180deg, #27292b 0%, #1d1e20 100%);
+    border: 1px solid rgba(130, 199, 208, 0.44);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-burger-menu a:hover,
+:root[data-theme="retro-telemetry-1"] .custom-select-option:hover {
+    color: #efe9d6;
+    background-color: rgba(130, 199, 208, 0.14);
+}
+
+:root[data-theme="retro-telemetry-1"] .nav-burger-menu a.active,
+:root[data-theme="retro-telemetry-1"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #efe9d6;
+}
+
+/* Selected option in warm sand-cream with ice-cyan leading bar */
+:root[data-theme="retro-telemetry-1"] .custom-select-option.selected {
+    background-color: #e5dec5;
+    background-image: none;
+    color: #18191a;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #5aa9b4;
+}
+
+:root[data-theme="retro-telemetry-1"] input:focus,
+:root[data-theme="retro-telemetry-1"] select:focus,
+:root[data-theme="retro-telemetry-1"] textarea:focus,
+:root[data-theme="retro-telemetry-1"] .btn:focus-visible,
+:root[data-theme="retro-telemetry-1"] .custom-select-trigger:focus-visible,
+:root[data-theme="retro-telemetry-1"] .nav-burger-menu a:focus-visible {
+    border-color: #e5dec5;
+    outline-color: rgba(130, 199, 208, 0.90);
+}
+
+:root[data-theme="retro-telemetry-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(130, 199, 208, 0.24);
+}
+
+:root[data-theme="retro-telemetry-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: linear-gradient(180deg, #ece5cf 0%, #dcd3b6 100%);
+    color: #18191a;
+    border-color: #82c7d0;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(130, 199, 208, 0.22);
+}
+
+/* Hatched telemetry load progress bar */
+:root[data-theme="retro-telemetry-1"] .progress {
+    background: #1a1b1c;
+    border-color: rgba(130, 199, 208, 0.42);
+    border-radius: 0.25rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="retro-telemetry-1"] .progress-bar {
+    background-color: #82c7d0;
+    background-image:
+        repeating-linear-gradient(
+            -55deg,
+            rgba(28, 28, 29, 0.24) 0px,
+            rgba(28, 28, 29, 0.24) 4px,
+            transparent 4px,
+            transparent 10px
+        ),
+        linear-gradient(90deg, #74bcc6 0%, #98d4dc 54%, #e5dec5 100%);
+    box-shadow: 0 0 8px rgba(130, 199, 208, 0.34);
+}
+
+/* Telemetry data table */
+:root[data-theme="retro-telemetry-1"] .data-table th {
+    font-family: var(--font-display);
+    font-size: 0.90rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #e5dec5;
+    border-bottom-color: rgba(130, 199, 208, 0.44);
+}
+
+:root[data-theme="retro-telemetry-1"] .data-table td {
+    border-bottom-color: rgba(130, 199, 208, 0.16);
+}
+
+:root[data-theme="retro-telemetry-1"] .data-table tbody tr:hover {
+    background: rgba(130, 199, 208, 0.09);
+}
+
+:root[data-theme="retro-telemetry-1"] .data-table tbody tr.is-selected {
+    background: rgba(229, 222, 197, 0.14);
+}
+
+/* Default item row in matte charcoal with neutral slate-taupe border, distinct from active */
+:root[data-theme="retro-telemetry-1"] .ui-item {
+    background-color: rgba(31, 32, 34, 0.95);
+    background-image: linear-gradient(180deg, rgba(38, 39, 41, 0.95) 0%, rgba(28, 29, 31, 0.97) 100%);
+    border-color: rgba(132, 138, 140, 0.42);
+    box-shadow: var(--shadow);
+}
+
+/* Item state color contract */
+:root[data-theme="retro-telemetry-1"] .ui-item.is-active {
+    border-color: rgba(91, 194, 137, 0.62);
+    border-left-color: var(--success-color);
+    background-image:
+        linear-gradient(135deg, rgba(91, 194, 137, 0.16), rgba(26, 36, 30, 0.06) 50%),
+        linear-gradient(180deg, rgba(31, 42, 36, 0.95) 0%, rgba(24, 32, 28, 0.97) 100%);
+}
+
+:root[data-theme="retro-telemetry-1"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+:root[data-theme="retro-telemetry-1"] .ui-item.is-warning {
+    border-color: rgba(224, 176, 82, 0.65);
+    border-left-color: var(--warning-color);
+    background-image:
+        linear-gradient(135deg, rgba(224, 176, 82, 0.16), rgba(42, 36, 22, 0.06) 50%),
+        linear-gradient(180deg, rgba(44, 38, 27, 0.95) 0%, rgba(31, 27, 20, 0.97) 100%);
+}
+
+:root[data-theme="retro-telemetry-1"] .ui-item.is-error {
+    border-color: rgba(220, 91, 91, 0.66);
+    border-left-color: var(--danger-color);
+    background-image:
+        linear-gradient(135deg, rgba(220, 91, 91, 0.16), rgba(44, 24, 24, 0.06) 50%),
+        linear-gradient(180deg, rgba(46, 28, 28, 0.95) 0%, rgba(32, 21, 21, 0.97) 100%);
+}
+
+:root[data-theme="retro-telemetry-1"] footer {
+    background-color: rgba(26, 27, 29, 0.95);
+    background-image: linear-gradient(180deg, rgba(36, 37, 40, 0.72), rgba(24, 25, 27, 0.97));
+    border-top-color: rgba(130, 199, 208, 0.30);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="retro-telemetry-1"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="retro-telemetry-1"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="retro-telemetry-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="retro-telemetry-1"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}

@@ -1,0 +1,435 @@
+/* Orbital Amber 1 Theme - chroma-ui */
+
+:root[data-theme="orbital-amber-1"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Orbitron', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #ffb338;
+    --primary-hover: #ffd16b;
+    --secondary-color: #9e8a78;
+    --success-color: #3fd982;
+    --danger-color: #ef4433;
+    --warning-color: #f6bf38;
+
+    --bg-color: #0b0806;
+    --bg-image: url('assets/orbital-amber-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(165deg, rgba(36, 23, 15, 0.94) 0%, rgba(19, 13, 10, 0.96) 52%, rgba(13, 9, 7, 0.97) 100%);
+    --surface-hover: rgba(255, 179, 56, 0.10);
+    --text-color: #f7ebda;
+    --text-muted: #c2aa90;
+    --border-color: rgba(232, 132, 54, 0.42);
+
+    --shadow:
+        0 10px 28px rgba(0, 0, 0, 0.76),
+        0 0 0 1px rgba(255, 179, 56, 0.12),
+        inset 0 1px 0 rgba(255, 214, 153, 0.24),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.60);
+    --shadow-lg:
+        0 16px 38px rgba(0, 0, 0, 0.84),
+        0 0 22px rgba(232, 122, 42, 0.22),
+        0 0 0 1px rgba(255, 179, 56, 0.22),
+        inset 0 1px 0 rgba(255, 224, 176, 0.30),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+    --recess-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(232, 132, 54, 0.14),
+        0 1px 0 rgba(255, 198, 128, 0.08);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(255, 179, 56, 0.24) 0%, rgba(214, 104, 34, 0.14) 100%);
+    --nav-active-border: rgba(255, 186, 73, 0.72);
+    --nav-active-shadow:
+        0 0 16px rgba(255, 166, 48, 0.28),
+        inset 0 1px 0 rgba(255, 232, 188, 0.32);
+
+    --menu-scrim-color: rgba(8, 5, 4, 0.74);
+    --menu-scrim-padding: 16px;
+    --radius: 1rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="orbital-amber-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+}
+
+/* Curved copper CRT glass header */
+:root[data-theme="orbital-amber-1"] header {
+    background-color: rgba(16, 11, 8, 0.94);
+    background-image:
+        linear-gradient(180deg, rgba(255, 184, 92, 0.11) 0%, rgba(28, 17, 11, 0.78) 38%, rgba(12, 8, 6, 0.94) 100%),
+        repeating-linear-gradient(0deg, rgba(255, 200, 120, 0.03) 0px, rgba(255, 200, 120, 0.03) 1px, transparent 1px, transparent 4px);
+    border-bottom: 1px solid rgba(255, 166, 62, 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 168, 0.24),
+        0 10px 28px rgba(0, 0, 0, 0.80),
+        0 1px 16px rgba(238, 124, 38, 0.20);
+    backdrop-filter: blur(14px);
+}
+
+:root[data-theme="orbital-amber-1"] h1,
+:root[data-theme="orbital-amber-1"] h2,
+:root[data-theme="orbital-amber-1"] h3,
+:root[data-theme="orbital-amber-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    color: #fff0d4;
+    text-shadow: 0 0 14px rgba(255, 172, 56, 0.28);
+}
+
+:root[data-theme="orbital-amber-1"] a {
+    color: #ffc866;
+}
+
+:root[data-theme="orbital-amber-1"] a:hover {
+    color: #ffe3a8;
+}
+
+:root[data-theme="orbital-amber-1"] .nav-brand h1 a,
+:root[data-theme="orbital-amber-1"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="orbital-amber-1"] .nav-links a {
+    color: #f7ebda;
+    border: 1px solid transparent;
+    transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-theme="orbital-amber-1"] .nav-links a:hover {
+    color: #ffe2a8;
+    background: rgba(255, 179, 56, 0.12);
+    border-color: rgba(255, 179, 56, 0.34);
+}
+
+:root[data-theme="orbital-amber-1"] .nav-links a.active,
+:root[data-theme="orbital-amber-1"] .nav-links a[aria-current="page"] {
+    color: #fff4df;
+}
+
+/* Obsidian CRT glass panels with subtle scanline texture and copper rim highlight */
+:root[data-theme="orbital-amber-1"] .card,
+:root[data-theme="orbital-amber-1"] .panel,
+:root[data-theme="orbital-amber-1"] .toolbar,
+:root[data-theme="orbital-amber-1"] .ui-item {
+    background-color: rgba(16, 11, 8, 0.92);
+    background-image:
+        radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 206, 140, 0.11), transparent 62%),
+        repeating-linear-gradient(0deg, rgba(255, 198, 122, 0.028) 0px, rgba(255, 198, 122, 0.028) 1px, transparent 1px, transparent 4px),
+        linear-gradient(165deg, rgba(35, 22, 14, 0.92) 0%, rgba(18, 12, 9, 0.95) 54%, rgba(12, 8, 6, 0.97) 100%);
+    border-color: rgba(232, 132, 54, 0.42);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme="orbital-amber-1"] .card:hover {
+    border-color: rgba(255, 168, 64, 0.56);
+    box-shadow: var(--shadow-lg);
+}
+
+/* High-contrast readable console buttons */
+:root[data-theme="orbital-amber-1"] .btn {
+    border-radius: 0.65rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s, filter 0.18s;
+}
+
+/* Luminous amber phosphor primary button with deep espresso text for AAA readability */
+:root[data-theme="orbital-amber-1"] .btn-primary {
+    background: linear-gradient(180deg, #ffd46e 0%, #f5a028 56%, #d87612 100%);
+    color: #160b03;
+    border-color: rgba(255, 226, 150, 0.88);
+    text-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 224, 0.72),
+        inset 0 -1px 2px rgba(96, 40, 4, 0.42),
+        0 0 16px rgba(255, 168, 48, 0.38),
+        0 4px 12px rgba(0, 0, 0, 0.68);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-primary:hover {
+    background: linear-gradient(180deg, #ffe08a 0%, #ffb23f 56%, #e38318 100%);
+    color: #120902;
+    border-color: rgba(255, 238, 186, 0.95);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 250, 234, 0.82),
+        inset 0 -1px 2px rgba(96, 40, 4, 0.38),
+        0 0 22px rgba(255, 179, 56, 0.54),
+        0 5px 14px rgba(0, 0, 0, 0.74);
+}
+
+/* Deep obsidian CRT button with warm ivory text and glowing copper-amber rim */
+:root[data-theme="orbital-amber-1"] .btn-secondary {
+    background: linear-gradient(180deg, #271a12 0%, #19100b 100%);
+    color: #fff3de;
+    border-color: rgba(255, 179, 56, 0.56);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 214, 153, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+        0 4px 10px rgba(0, 0, 0, 0.68);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-secondary:hover {
+    background: linear-gradient(180deg, #342217 0%, #21150e 100%);
+    color: #ffffff;
+    border-color: rgba(255, 198, 92, 0.85);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 224, 176, 0.28),
+        0 0 14px rgba(255, 168, 56, 0.28),
+        0 5px 12px rgba(0, 0, 0, 0.74);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-success {
+    background: linear-gradient(180deg, #62ec9e 0%, #2dc470 100%);
+    color: #061c0f;
+    border-color: rgba(164, 252, 200, 0.78);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        0 0 14px rgba(63, 217, 130, 0.32),
+        0 4px 12px rgba(0, 0, 0, 0.68);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-success:hover {
+    background: linear-gradient(180deg, #78f2ad 0%, #3ad27d 100%);
+    color: #04160b;
+    border-color: rgba(196, 255, 220, 0.90);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-danger {
+    background: linear-gradient(180deg, #e84838 0%, #b8261a 100%);
+    color: #fffaf5;
+    border-color: rgba(255, 152, 138, 0.62);
+    text-shadow: 0 1px 2px rgba(56, 6, 2, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 214, 206, 0.30),
+        0 0 14px rgba(239, 68, 51, 0.32),
+        0 4px 12px rgba(0, 0, 0, 0.68);
+}
+
+:root[data-theme="orbital-amber-1"] .btn-danger:hover {
+    background: linear-gradient(180deg, #f25848 0%, #c92f22 100%);
+    color: #ffffff;
+    border-color: rgba(255, 182, 172, 0.80);
+}
+
+:root[data-theme="orbital-amber-1"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.95);
+}
+
+:root[data-theme="orbital-amber-1"] .btn:disabled,
+:root[data-theme="orbital-amber-1"] .btn[disabled] {
+    opacity: 0.62;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+/* Telemetry status pill badge */
+:root[data-theme="orbital-amber-1"] .badge {
+    background: #17100b;
+    color: #ffd37a;
+    border: 1px solid rgba(255, 179, 56, 0.54);
+    border-radius: 999px;
+    padding: 0.22rem 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow:
+        inset 0 1px 4px rgba(0, 0, 0, 0.72),
+        0 0 10px rgba(255, 168, 48, 0.20);
+}
+
+/* Recessed CRT scope inputs & selects */
+:root[data-theme="orbital-amber-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #110b08;
+    color: #f7ebda;
+    border: 1px solid rgba(232, 132, 54, 0.44);
+    border-radius: 0.65rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="orbital-amber-1"] :is(input, textarea)::placeholder {
+    color: #a99076;
+}
+
+:root[data-theme="orbital-amber-1"] .custom-select-trigger:hover {
+    border-color: rgba(255, 184, 72, 0.72);
+}
+
+:root[data-theme="orbital-amber-1"] option {
+    background: #16100c;
+    color: #f7ebda;
+}
+
+/* Opaque dark obsidian floating menus and dropdowns */
+:root[data-theme="orbital-amber-1"] .nav-burger-menu,
+:root[data-theme="orbital-amber-1"] .custom-select-dropdown {
+    background-color: #16100c;
+    background-image: linear-gradient(165deg, #211610 0%, #140e0a 100%);
+    border: 1px solid rgba(255, 172, 62, 0.48);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="orbital-amber-1"] .nav-burger-menu a:hover,
+:root[data-theme="orbital-amber-1"] .custom-select-option:hover {
+    color: #ffe3a8;
+    background-color: rgba(255, 179, 56, 0.15);
+}
+
+:root[data-theme="orbital-amber-1"] .nav-burger-menu a.active,
+:root[data-theme="orbital-amber-1"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #fff4df;
+}
+
+:root[data-theme="orbital-amber-1"] .custom-select-option.selected {
+    background-color: #ffb338;
+    background-image: none;
+    color: #160b03;
+    font-weight: 700;
+}
+
+:root[data-theme="orbital-amber-1"] input:focus,
+:root[data-theme="orbital-amber-1"] select:focus,
+:root[data-theme="orbital-amber-1"] textarea:focus,
+:root[data-theme="orbital-amber-1"] .btn:focus-visible,
+:root[data-theme="orbital-amber-1"] .custom-select-trigger:focus-visible,
+:root[data-theme="orbital-amber-1"] .nav-burger-menu a:focus-visible {
+    border-color: #ffbe4d;
+    outline-color: rgba(255, 190, 77, 0.85);
+}
+
+:root[data-theme="orbital-amber-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(255, 179, 56, 0.24),
+        0 0 14px rgba(255, 166, 48, 0.28);
+}
+
+:root[data-theme="orbital-amber-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: linear-gradient(180deg, #ffd46e 0%, #f5a028 56%, #d87612 100%);
+    color: #160b03;
+    border-color: rgba(255, 226, 150, 0.88);
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(255, 168, 48, 0.42);
+}
+
+/* Segmented phosphor telemetry progress bar */
+:root[data-theme="orbital-amber-1"] .progress {
+    background: #0f0a08;
+    border-color: rgba(232, 132, 54, 0.42);
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="orbital-amber-1"] .progress-bar {
+    background-color: #ffb338;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(22, 11, 3, 0.24) 0px,
+            rgba(22, 11, 3, 0.24) 2px,
+            transparent 2px,
+            transparent 7px
+        ),
+        linear-gradient(90deg, #ef4433 0%, #f59624 42%, #ffcf5c 84%, #fff1c2 100%);
+    box-shadow:
+        0 0 12px rgba(255, 172, 52, 0.62),
+        0 0 4px rgba(255, 232, 176, 0.65);
+}
+
+/* Telemetry data table */
+:root[data-theme="orbital-amber-1"] .data-table th {
+    color: #ffd37a;
+    border-bottom-color: rgba(255, 172, 62, 0.42);
+}
+
+:root[data-theme="orbital-amber-1"] .data-table td {
+    border-bottom-color: rgba(232, 132, 54, 0.18);
+}
+
+:root[data-theme="orbital-amber-1"] .data-table tbody tr:hover {
+    background: rgba(120, 184, 255, 0.08);
+}
+
+:root[data-theme="orbital-amber-1"] .data-table tbody tr.is-selected {
+    background: rgba(255, 179, 56, 0.15);
+}
+
+/* Item state color contract */
+:root[data-theme="orbital-amber-1"] .ui-item.is-active {
+    border-color: rgba(63, 217, 130, 0.48);
+    border-left-color: var(--success-color);
+    background-image:
+        linear-gradient(135deg, rgba(63, 217, 130, 0.16), rgba(18, 28, 22, 0.08) 46%),
+        repeating-linear-gradient(0deg, rgba(255, 198, 122, 0.025) 0px, rgba(255, 198, 122, 0.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(165deg, rgba(24, 30, 22, 0.94) 0%, rgba(14, 18, 14, 0.96) 100%);
+}
+
+:root[data-theme="orbital-amber-1"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+:root[data-theme="orbital-amber-1"] .ui-item.is-warning {
+    border-color: rgba(246, 191, 56, 0.58);
+    border-left-color: var(--warning-color);
+    background-image:
+        linear-gradient(135deg, rgba(246, 191, 56, 0.18), rgba(44, 34, 14, 0.08) 46%),
+        repeating-linear-gradient(0deg, rgba(255, 198, 122, 0.025) 0px, rgba(255, 198, 122, 0.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(165deg, rgba(38, 27, 13, 0.94) 0%, rgba(20, 14, 8, 0.96) 100%);
+}
+
+:root[data-theme="orbital-amber-1"] .ui-item.is-error {
+    border-color: rgba(239, 68, 51, 0.60);
+    border-left-color: var(--danger-color);
+    background-image:
+        linear-gradient(135deg, rgba(239, 68, 51, 0.18), rgba(46, 16, 14, 0.08) 46%),
+        repeating-linear-gradient(0deg, rgba(255, 198, 122, 0.025) 0px, rgba(255, 198, 122, 0.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(165deg, rgba(40, 17, 14, 0.94) 0%, rgba(20, 10, 9, 0.96) 100%);
+}
+
+:root[data-theme="orbital-amber-1"] footer {
+    background-color: rgba(15, 10, 8, 0.94);
+    background-image: linear-gradient(180deg, rgba(32, 20, 13, 0.65), rgba(11, 8, 6, 0.94));
+    border-top-color: rgba(232, 132, 54, 0.42);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="orbital-amber-1"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="orbital-amber-1"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="orbital-amber-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="orbital-amber-1"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}

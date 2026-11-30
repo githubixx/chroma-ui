@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* Noir Observatory 1 Theme - chroma-ui */
+
+:root[data-theme="noir-observatory-1"] {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Lora', 'Cinzel', Georgia, 'Times New Roman', serif;
+
+    --primary-color: #ebe4d6;
+    --primary-hover: #f7f2e8;
+    --secondary-color: #7c776e;
+    --success-color: #62c48c;
+    --danger-color: #db5f5f;
+    --warning-color: #e0b050;
+
+    --bg-color: #0e0e0d;
+    --bg-image: url('assets/noir-observatory-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(180deg, rgba(22, 22, 20, 0.90) 0%, rgba(16, 16, 15, 0.94) 100%);
+    --surface-hover: rgba(235, 228, 214, 0.06);
+    --text-color: #ece6dc;
+    --text-muted: #9e988d;
+    --border-color: rgba(235, 228, 214, 0.16);
+
+    --shadow:
+        0 12px 32px rgba(0, 0, 0, 0.68),
+        0 1px 0 rgba(235, 228, 214, 0.05) inset;
+    --shadow-lg:
+        0 20px 48px rgba(0, 0, 0, 0.78),
+        0 1px 0 rgba(235, 228, 214, 0.09) inset;
+    --recess-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.72),
+        0 1px 0 rgba(235, 228, 214, 0.05);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(235, 228, 214, 0.11) 0%, rgba(235, 228, 214, 0.04) 100%);
+    --nav-active-border: rgba(235, 228, 214, 0.42);
+    --nav-active-shadow: inset 0 -1px 0 #ebe4d6;
+
+    --menu-scrim-color: rgba(6, 6, 6, 0.76);
+    --menu-scrim-padding: 16px;
+    --radius: 0.125rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="noir-observatory-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+}
+
+/* Editorial obsidian header with quiet ivory hairline */
+:root[data-theme="noir-observatory-1"] header {
+    background-color: rgba(15, 15, 14, 0.92);
+    background-image: linear-gradient(180deg, rgba(26, 25, 23, 0.88) 0%, rgba(14, 14, 13, 0.95) 100%);
+    border-bottom: 1px solid rgba(235, 228, 214, 0.16);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(12px);
+}
+
+/* High-contrast italic serif editorial display headings */
+:root[data-theme="noir-observatory-1"] h1,
+:root[data-theme="noir-observatory-1"] h2,
+:root[data-theme="noir-observatory-1"] h3,
+:root[data-theme="noir-observatory-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f2ece2;
+}
+
+:root[data-theme="noir-observatory-1"] a {
+    color: #e6dfd1;
+}
+
+:root[data-theme="noir-observatory-1"] a:hover {
+    color: #ffffff;
+}
+
+:root[data-theme="noir-observatory-1"] .nav-brand h1 a,
+:root[data-theme="noir-observatory-1"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="noir-observatory-1"] .nav-links a {
+    color: #d6cfc2;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.82rem;
+    transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-theme="noir-observatory-1"] .nav-links a:hover {
+    color: #f7f2e8;
+    background: rgba(235, 228, 214, 0.07);
+    border-color: rgba(235, 228, 214, 0.24);
+}
+
+:root[data-theme="noir-observatory-1"] .nav-links a.active,
+:root[data-theme="noir-observatory-1"] .nav-links a[aria-current="page"] {
+    color: #f7f2e8;
+}
+
+/* Matte obsidian exhibition panels with warm-stone hairline borders */
+:root[data-theme="noir-observatory-1"] .card,
+:root[data-theme="noir-observatory-1"] .panel,
+:root[data-theme="noir-observatory-1"] .toolbar,
+:root[data-theme="noir-observatory-1"] .ui-item {
+    background-color: rgba(18, 18, 17, 0.92);
+    background-image: linear-gradient(180deg, rgba(26, 26, 24, 0.90) 0%, rgba(16, 16, 15, 0.95) 100%);
+    border-color: rgba(235, 228, 214, 0.16);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme="noir-observatory-1"] .card:hover {
+    border-color: rgba(235, 228, 214, 0.26);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Sharp rectangular editorial buttons */
+:root[data-theme="noir-observatory-1"] .btn {
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Signature warm-ivory primary CTA (matching the reference ticket button) */
+:root[data-theme="noir-observatory-1"] .btn-primary {
+    background: linear-gradient(180deg, #f2ece0 0%, #e6dece 100%);
+    color: #111110;
+    border-color: #f7f2e8;
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+:root[data-theme="noir-observatory-1"] .btn-primary:hover {
+    background: linear-gradient(180deg, #faf6ee 0%, #eee7da 100%);
+    color: #0b0b0a;
+    border-color: #ffffff;
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.80);
+}
+
+/* Matte charcoal secondary button with crisp ivory hairline */
+:root[data-theme="noir-observatory-1"] .btn-secondary {
+    background: rgba(24, 24, 22, 0.94);
+    color: #ebe4d6;
+    border-color: rgba(235, 228, 214, 0.36);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="noir-observatory-1"] .btn-secondary:hover {
+    background: rgba(38, 37, 34, 0.96);
+    color: #faf6ee;
+    border-color: rgba(235, 228, 214, 0.68);
+}
+
+:root[data-theme="noir-observatory-1"] .btn-success {
+    background: linear-gradient(180deg, #6dcf97 0%, #4da975 100%);
+    color: #091810;
+    border-color: rgba(154, 232, 186, 0.68);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme="noir-observatory-1"] .btn-danger {
+    background: linear-gradient(180deg, #df6868 0%, #b84242 100%);
+    color: #ffffff;
+    border-color: rgba(245, 166, 166, 0.52);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme="noir-observatory-1"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.95);
+}
+
+:root[data-theme="noir-observatory-1"] .btn:disabled,
+:root[data-theme="noir-observatory-1"] .btn[disabled] {
+    opacity: 0.48;
+    box-shadow: none;
+}
+
+/* Editorial rectangular tag badges */
+:root[data-theme="noir-observatory-1"] .badge {
+    background: rgba(20, 20, 18, 0.94);
+    color: #ebe4d6;
+    border: 1px solid rgba(235, 228, 214, 0.34);
+    border-radius: var(--radius);
+    padding: 0.2rem 0.58rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Matte obsidian inputs & selects with hairline borders */
+:root[data-theme="noir-observatory-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #141413;
+    color: var(--text-color);
+    border: 1px solid rgba(235, 228, 214, 0.22);
+    border-radius: var(--radius);
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="noir-observatory-1"] .custom-select-trigger:hover {
+    border-color: rgba(235, 228, 214, 0.48);
+}
+
+:root[data-theme="noir-observatory-1"] option {
+    background: #161614;
+    color: var(--text-color);
+}
+
+/* Fully opaque obsidian floating menus and dropdowns */
+:root[data-theme="noir-observatory-1"] .nav-burger-menu,
+:root[data-theme="noir-observatory-1"] .custom-select-dropdown {
+    background-color: #161614;
+    background-image: linear-gradient(180deg, #1b1b19 0%, #131312 100%);
+    border: 1px solid rgba(235, 228, 214, 0.28);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="noir-observatory-1"] .nav-burger-menu a:hover,
+:root[data-theme="noir-observatory-1"] .custom-select-option:hover {
+    color: #f7f2e8;
+    background-color: rgba(235, 228, 214, 0.11);
+}
+
+:root[data-theme="noir-observatory-1"] .nav-burger-menu a.active,
+:root[data-theme="noir-observatory-1"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #f7f2e8;
+}
+
+:root[data-theme="noir-observatory-1"] .custom-select-option.selected {
+    background-color: #ebe4d6;
+    background-image: none;
+    color: #111110;
+    font-weight: 600;
+}
+
+:root[data-theme="noir-observatory-1"] input:focus,
+:root[data-theme="noir-observatory-1"] select:focus,
+:root[data-theme="noir-observatory-1"] textarea:focus,
+:root[data-theme="noir-observatory-1"] .btn:focus-visible,
+:root[data-theme="noir-observatory-1"] .custom-select-trigger:focus-visible,
+:root[data-theme="noir-observatory-1"] .nav-burger-menu a:focus-visible {
+    border-color: #ebe4d6;
+    outline-color: rgba(235, 228, 214, 0.78);
+}
+
+:root[data-theme="noir-observatory-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(235, 228, 214, 0.18);
+}
+
+:root[data-theme="noir-observatory-1"] .toggle-chip {
+    border-radius: var(--radius);
+}
+
+:root[data-theme="noir-observatory-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: #ebe4d6;
+    color: #111110;
+    border-color: #f7f2e8;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Minimalist hairline progress track with warm-ivory fill */
+:root[data-theme="noir-observatory-1"] .progress {
+    background: #121211;
+    border-color: rgba(235, 228, 214, 0.20);
+    border-radius: var(--radius);
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="noir-observatory-1"] .progress-bar {
+    background: linear-gradient(90deg, #cfc7b8 0%, #ebe4d6 70%, #faf6ee 100%);
+    border-radius: var(--radius);
+}
+
+/* Data table editorial hairlines */
+:root[data-theme="noir-observatory-1"] .data-table th {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ebe4d6;
+    border-bottom-color: rgba(235, 228, 214, 0.24);
+}
+
+:root[data-theme="noir-observatory-1"] .data-table td {
+    border-bottom-color: rgba(235, 228, 214, 0.10);
+}
+
+:root[data-theme="noir-observatory-1"] .data-table tbody tr:hover {
+    background: rgba(235, 228, 214, 0.05);
+}
+
+:root[data-theme="noir-observatory-1"] .data-table tbody tr.is-selected {
+    background: rgba(235, 228, 214, 0.13);
+}
+
+/* Item state color contract */
+:root[data-theme="noir-observatory-1"] .ui-item.is-active {
+    border-left-color: var(--success-color);
+    background-image:
+        linear-gradient(135deg, rgba(98, 196, 140, 0.16), rgba(22, 26, 23, 0.06) 46%),
+        linear-gradient(180deg, rgba(26, 26, 24, 0.90) 0%, rgba(16, 16, 15, 0.95) 100%);
+}
+
+:root[data-theme="noir-observatory-1"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+:root[data-theme="noir-observatory-1"] .ui-item.is-warning {
+    border-color: rgba(224, 176, 80, 0.45);
+    border-left-color: var(--warning-color);
+    background-image:
+        linear-gradient(135deg, rgba(224, 176, 80, 0.16), rgba(28, 25, 19, 0.06) 46%),
+        linear-gradient(180deg, rgba(26, 26, 24, 0.90) 0%, rgba(16, 16, 15, 0.95) 100%);
+}
+
+:root[data-theme="noir-observatory-1"] .ui-item.is-error {
+    border-color: rgba(219, 95, 95, 0.48);
+    border-left-color: var(--danger-color);
+    background-image:
+        linear-gradient(135deg, rgba(219, 95, 95, 0.17), rgba(28, 20, 20, 0.06) 46%),
+        linear-gradient(180deg, rgba(26, 26, 24, 0.90) 0%, rgba(16, 16, 15, 0.95) 100%);
+}
+
+:root[data-theme="noir-observatory-1"] footer {
+    background-color: rgba(14, 14, 13, 0.94);
+    background-image: linear-gradient(180deg, rgba(22, 22, 20, 0.84) 0%, rgba(12, 12, 11, 0.96) 100%);
+    border-top-color: rgba(235, 228, 214, 0.16);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="noir-observatory-1"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="noir-observatory-1"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="noir-observatory-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="noir-observatory-1"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        border-color: #666666 !important;
+    }
+
+    :root[data-theme="noir-observatory-1"] body {
+        background-image: none !important;
+    }
+}

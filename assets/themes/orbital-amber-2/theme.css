@@ -1,0 +1,551 @@
+/* Orbital Amber 2 Theme - chroma-ui */
+
+:root[data-theme="orbital-amber-2"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Orbitron', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #f3dc96;
+    --primary-hover: #f7a028;
+    --secondary-color: #6c7f99;
+    --success-color: #3fd982;
+    --danger-color: #ef3b2d;
+    --warning-color: #f5a623;
+
+    --bg-color: #14151c;
+    --bg-image: url('assets/orbital-amber-2-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(165deg, rgba(48, 61, 80, 0.94) 0%, rgba(36, 46, 62, 0.96) 58%, rgba(28, 36, 49, 0.97) 100%);
+    --surface-hover: rgba(142, 200, 189, 0.12);
+    --text-color: #edf1f7;
+    --text-muted: #a4b6ce;
+    --border-color: rgba(88, 108, 138, 0.62);
+
+    --shadow:
+        0 10px 28px rgba(6, 7, 12, 0.72),
+        0 0 0 1px rgba(142, 200, 189, 0.08),
+        inset 0 1px 0 rgba(210, 224, 245, 0.14),
+        inset 0 -1px 0 rgba(8, 10, 16, 0.55);
+    --shadow-lg:
+        0 16px 36px rgba(6, 7, 12, 0.80),
+        0 0 20px rgba(244, 138, 30, 0.16),
+        0 0 0 1px rgba(142, 200, 189, 0.22),
+        inset 0 1px 0 rgba(226, 236, 250, 0.20),
+        inset 0 -1px 0 rgba(8, 10, 16, 0.62);
+    --recess-shadow:
+        inset 0 2px 8px rgba(6, 8, 14, 0.82),
+        inset 0 0 0 1px rgba(88, 108, 138, 0.22),
+        0 1px 0 rgba(190, 210, 236, 0.08);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(243, 220, 150, 0.16) 0%, rgba(243, 220, 150, 0.05) 100%);
+    --nav-active-border: rgba(243, 220, 150, 0.52);
+    --nav-active-shadow:
+        inset 0 3px 0 #f03326,
+        0 0 14px rgba(243, 220, 150, 0.18);
+
+    --menu-scrim-color: rgba(10, 11, 16, 0.76);
+    --menu-scrim-padding: 16px;
+    --radius: 0.65rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="orbital-amber-2"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+}
+
+/* Orbital star-map header with slate track bar and amber leading segment */
+:root[data-theme="orbital-amber-2"] header {
+    background-color: rgba(20, 22, 30, 0.95);
+    background-image:
+        linear-gradient(90deg, #f4831f 0%, #f4831f 11%, #506179 11%, #506179 calc(100% - 14px), #f03326 calc(100% - 14px), #f03326 100%),
+        linear-gradient(180deg, rgba(30, 34, 48, 0.92) 0%, rgba(18, 20, 28, 0.96) 100%);
+    background-size: 100% 3px, 100% 100%;
+    background-position: bottom left, top left;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(80, 97, 121, 0.45);
+    box-shadow:
+        0 10px 28px rgba(6, 7, 12, 0.78),
+        inset 0 1px 0 rgba(186, 206, 232, 0.09);
+    backdrop-filter: blur(12px);
+}
+
+:root[data-theme="orbital-amber-2"] h1,
+:root[data-theme="orbital-amber-2"] h2,
+:root[data-theme="orbital-amber-2"] h3,
+:root[data-theme="orbital-amber-2"] .nav-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+    color: #f4de9a;
+    text-shadow: 0 1px 10px rgba(244, 178, 72, 0.18);
+}
+
+:root[data-theme="orbital-amber-2"] a {
+    color: #92c9c6;
+}
+
+:root[data-theme="orbital-amber-2"] a:hover {
+    color: #f4df9d;
+}
+
+:root[data-theme="orbital-amber-2"] .nav-brand h1 a,
+:root[data-theme="orbital-amber-2"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="orbital-amber-2"] .nav-links a {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: #92c9c6;
+    border: 1px solid transparent;
+    transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-theme="orbital-amber-2"] .nav-links a:hover {
+    color: #f4df9d;
+    background: rgba(142, 200, 189, 0.10);
+    border-color: rgba(142, 200, 189, 0.34);
+}
+
+:root[data-theme="orbital-amber-2"] .nav-links a.active,
+:root[data-theme="orbital-amber-2"] .nav-links a[aria-current="page"] {
+    color: #f4df9d;
+}
+
+/* Slate-navy telemetry panels with vertical orange right-edge accent bar */
+:root[data-theme="orbital-amber-2"] .card,
+:root[data-theme="orbital-amber-2"] .panel,
+:root[data-theme="orbital-amber-2"] .toolbar {
+    background-color: rgba(42, 53, 70, 0.94);
+    background-image:
+        linear-gradient(180deg, transparent 14px, #f48a1e 14px, #f48a1e 72%, rgba(88, 108, 138, 0.52) 72%, rgba(88, 108, 138, 0.52) calc(100% - 14px), transparent calc(100% - 14px)),
+        linear-gradient(165deg, rgba(52, 66, 87, 0.94) 0%, rgba(39, 50, 67, 0.96) 56%, rgba(30, 39, 53, 0.97) 100%);
+    background-size: 3px 100%, 100% 100%;
+    background-position: right 6px top 0, top left;
+    background-repeat: no-repeat;
+    border-color: rgba(88, 108, 138, 0.68);
+    box-shadow: var(--shadow);
+}
+
+:root[data-theme="orbital-amber-2"] .card:hover {
+    border-color: rgba(142, 200, 189, 0.62);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Crisp retro-futuristic controls */
+:root[data-theme="orbital-amber-2"] .btn {
+    border-radius: 0.55rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s, filter 0.18s;
+}
+
+/* Signature PLAY button: cream-gold top, sunset-amber stripes below, double amber frame */
+:root[data-theme="orbital-amber-2"] .btn-primary {
+    border-radius: 0.9rem;
+    background-color: #f5e09d;
+    background-image:
+        linear-gradient(
+            180deg,
+            #f6e3a4 0%,
+            #f3dc92 52%,
+            #f5b94c 52%,
+            #f5b94c 61%,
+            #f6e3a4 61%,
+            #f6e3a4 65%,
+            #f5a130 65%,
+            #f5a130 74%,
+            #f6e3a4 74%,
+            #f6e3a4 78%,
+            #f38a1e 78%,
+            #f38a1e 88%,
+            #f6e3a4 88%,
+            #f6e3a4 91%,
+            #ec7412 91%,
+            #ec7412 100%
+        );
+    color: #14151c;
+    border-color: #14151c;
+    text-shadow: 0 1px 0 rgba(255, 248, 224, 0.45);
+    box-shadow:
+        0 0 0 1.5px #14151c,
+        0 0 0 3px #f38a24,
+        0 5px 14px rgba(6, 7, 12, 0.68);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-primary:hover {
+    background-color: #faebba;
+    background-image:
+        linear-gradient(
+            180deg,
+            #faebba 0%,
+            #f7e3a2 52%,
+            #f8c35d 52%,
+            #f8c35d 61%,
+            #faebba 61%,
+            #faebba 65%,
+            #f7ae40 65%,
+            #f7ae40 74%,
+            #faebba 74%,
+            #faebba 78%,
+            #f6972c 78%,
+            #f6972c 88%,
+            #faebba 88%,
+            #faebba 91%,
+            #f2801e 91%,
+            #f2801e 100%
+        );
+    color: #101118;
+    border-color: #14151c;
+    box-shadow:
+        0 0 0 1.5px #14151c,
+        0 0 0 3px #ffa43b,
+        0 0 18px rgba(244, 138, 30, 0.40),
+        0 6px 16px rgba(6, 7, 12, 0.74);
+}
+
+/* Deep slate-navy selector button with cream-gold label and subtle right vent lines */
+:root[data-theme="orbital-amber-2"] .btn-secondary {
+    background-color: #181c26;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(88, 108, 138, 0.28) 3px,
+            rgba(88, 108, 138, 0.28) 4px
+        ),
+        linear-gradient(180deg, #1e2431 0%, #161a24 100%);
+    background-size: 16px 100%, 100% 100%;
+    background-position: right 0 top 0, top left;
+    background-repeat: no-repeat;
+    color: #f3de9b;
+    border-color: #45556e;
+    text-shadow: 0 1px 2px rgba(6, 7, 12, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(186, 206, 232, 0.10),
+        0 4px 10px rgba(6, 7, 12, 0.58);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-secondary:hover {
+    background-color: #212838;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(142, 200, 189, 0.36) 3px,
+            rgba(142, 200, 189, 0.36) 4px
+        ),
+        linear-gradient(180deg, #273044 0%, #1b2230 100%);
+    background-size: 16px 100%, 100% 100%;
+    background-position: right 0 top 0, top left;
+    background-repeat: no-repeat;
+    color: #fff2c4;
+    border-color: #8ec8bd;
+    box-shadow:
+        inset 0 1px 0 rgba(206, 236, 230, 0.18),
+        0 0 12px rgba(142, 200, 189, 0.24),
+        0 5px 12px rgba(6, 7, 12, 0.66);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-success {
+    background: linear-gradient(180deg, #62ec9e 0%, #2ec471 100%);
+    color: #071d10;
+    border-color: rgba(168, 252, 204, 0.78);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 0 14px rgba(63, 217, 130, 0.28),
+        0 4px 10px rgba(6, 7, 12, 0.62);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-success:hover {
+    background: linear-gradient(180deg, #78f2ad 0%, #3ad27d 100%);
+    color: #05160c;
+    border-color: rgba(198, 255, 222, 0.90);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-danger {
+    background: linear-gradient(180deg, #f04436 0%, #c6261a 100%);
+    color: #fff8f5;
+    border-color: rgba(255, 162, 152, 0.62);
+    text-shadow: 0 1px 2px rgba(56, 6, 2, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 214, 206, 0.28),
+        0 0 14px rgba(239, 59, 45, 0.30),
+        0 4px 10px rgba(6, 7, 12, 0.62);
+}
+
+:root[data-theme="orbital-amber-2"] .btn-danger:hover {
+    background: linear-gradient(180deg, #f75547 0%, #d42d20 100%);
+    color: #ffffff;
+    border-color: rgba(255, 188, 178, 0.80);
+}
+
+:root[data-theme="orbital-amber-2"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.95);
+}
+
+:root[data-theme="orbital-amber-2"] .btn:disabled,
+:root[data-theme="orbital-amber-2"] .btn[disabled] {
+    opacity: 0.60;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+/* Orbital telemetry badge */
+:root[data-theme="orbital-amber-2"] .badge {
+    background: #171c26;
+    color: #f4de9a;
+    border: 1px solid rgba(142, 200, 189, 0.58);
+    border-radius: 999px;
+    padding: 0.22rem 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    box-shadow: inset 0 1px 3px rgba(6, 7, 12, 0.65);
+}
+
+/* Recessed slate-navy inputs & selects */
+:root[data-theme="orbital-amber-2"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #141822;
+    color: #edf1f7;
+    border: 1px solid #485974;
+    border-radius: 0.55rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="orbital-amber-2"] :is(input, textarea)::placeholder {
+    color: #8498b4;
+}
+
+:root[data-theme="orbital-amber-2"] .custom-select-trigger:hover {
+    border-color: #8ec8bd;
+}
+
+:root[data-theme="orbital-amber-2"] option {
+    background: #19202e;
+    color: #edf1f7;
+}
+
+/* Opaque dark slate floating menus and dropdowns */
+:root[data-theme="orbital-amber-2"] .nav-burger-menu,
+:root[data-theme="orbital-amber-2"] .custom-select-dropdown {
+    background-color: #19202e;
+    background-image: linear-gradient(165deg, #222b3d 0%, #161c28 100%);
+    border: 1px solid #536785;
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="orbital-amber-2"] .nav-burger-menu a:hover,
+:root[data-theme="orbital-amber-2"] .custom-select-option:hover {
+    color: #f4df9d;
+    background-color: rgba(142, 200, 189, 0.16);
+}
+
+:root[data-theme="orbital-amber-2"] .nav-burger-menu a.active,
+:root[data-theme="orbital-amber-2"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #f4df9d;
+}
+
+/* Selected option echoes the highlighted PLANET 43.B cream-gold bar with mint rim */
+:root[data-theme="orbital-amber-2"] .custom-select-option.selected {
+    background-color: #f2dc96;
+    background-image: none;
+    color: #14151c;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #f03326;
+}
+
+:root[data-theme="orbital-amber-2"] input:focus,
+:root[data-theme="orbital-amber-2"] select:focus,
+:root[data-theme="orbital-amber-2"] textarea:focus,
+:root[data-theme="orbital-amber-2"] .btn:focus-visible,
+:root[data-theme="orbital-amber-2"] .custom-select-trigger:focus-visible,
+:root[data-theme="orbital-amber-2"] .nav-burger-menu a:focus-visible {
+    border-color: #f3dc96;
+    outline-color: rgba(244, 162, 44, 0.90);
+}
+
+:root[data-theme="orbital-amber-2"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(244, 162, 44, 0.28),
+        0 0 12px rgba(244, 138, 30, 0.24);
+}
+
+:root[data-theme="orbital-amber-2"] .toggle-chip-input:checked + .toggle-chip {
+    background: linear-gradient(180deg, #f5e09d 0%, #f4a432 100%);
+    color: #14151c;
+    border-color: #8ec8bd;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(244, 138, 30, 0.34);
+}
+
+/* Orbital header-track inspired progress bar */
+:root[data-theme="orbital-amber-2"] .progress {
+    background: #141822;
+    border-color: #506179;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="orbital-amber-2"] .progress-bar {
+    background-color: #f4831f;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(20, 21, 28, 0.22) 0px,
+            rgba(20, 21, 28, 0.22) 2px,
+            transparent 2px,
+            transparent 8px
+        ),
+        linear-gradient(90deg, #ef3b2d 0%, #f4831f 36%, #f4c052 78%, #f6e4a8 100%);
+    box-shadow: 0 0 10px rgba(244, 131, 31, 0.52);
+}
+
+/* Telemetry data table */
+:root[data-theme="orbital-amber-2"] .data-table th {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    color: #f4de9a;
+    border-bottom-color: rgba(142, 200, 189, 0.42);
+}
+
+:root[data-theme="orbital-amber-2"] .data-table td {
+    border-bottom-color: rgba(88, 108, 138, 0.28);
+}
+
+:root[data-theme="orbital-amber-2"] .data-table tbody tr:hover {
+    background: rgba(142, 200, 189, 0.10);
+}
+
+:root[data-theme="orbital-amber-2"] .data-table tbody tr.is-selected {
+    background: rgba(243, 220, 150, 0.18);
+}
+
+/* Default item row echoes the dark planet selector cards with right-side vent lines */
+:root[data-theme="orbital-amber-2"] .ui-item {
+    background-color: rgba(24, 28, 38, 0.94);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(88, 108, 138, 0.30) 4px,
+            rgba(88, 108, 138, 0.30) 5px
+        ),
+        linear-gradient(165deg, rgba(28, 34, 46, 0.94) 0%, rgba(20, 24, 34, 0.97) 100%);
+    background-size: 24px 100%, 100% 100%;
+    background-position: right 0 top 0, top left;
+    background-repeat: no-repeat;
+    border-color: #43536c;
+    box-shadow: var(--shadow);
+}
+
+/* Item state color contract */
+:root[data-theme="orbital-amber-2"] .ui-item.is-active {
+    border-color: rgba(63, 217, 130, 0.54);
+    border-left-color: var(--success-color);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(63, 217, 130, 0.24) 4px,
+            rgba(63, 217, 130, 0.24) 5px
+        ),
+        linear-gradient(135deg, rgba(63, 217, 130, 0.18), rgba(20, 34, 28, 0.08) 48%),
+        linear-gradient(165deg, rgba(24, 38, 32, 0.94) 0%, rgba(16, 26, 22, 0.97) 100%);
+    background-size: 24px 100%, 100% 100%, 100% 100%;
+    background-position: right 0 top 0, top left, top left;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="orbital-amber-2"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+:root[data-theme="orbital-amber-2"] .ui-item.is-warning {
+    border-color: rgba(245, 166, 35, 0.62);
+    border-left-color: var(--warning-color);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(245, 166, 35, 0.26) 4px,
+            rgba(245, 166, 35, 0.26) 5px
+        ),
+        linear-gradient(135deg, rgba(245, 166, 35, 0.18), rgba(46, 34, 16, 0.08) 48%),
+        linear-gradient(165deg, rgba(42, 32, 18, 0.94) 0%, rgba(24, 19, 12, 0.97) 100%);
+    background-size: 24px 100%, 100% 100%, 100% 100%;
+    background-position: right 0 top 0, top left, top left;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="orbital-amber-2"] .ui-item.is-error {
+    border-color: rgba(239, 59, 45, 0.64);
+    border-left-color: var(--danger-color);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(239, 59, 45, 0.26) 4px,
+            rgba(239, 59, 45, 0.26) 5px
+        ),
+        linear-gradient(135deg, rgba(239, 59, 45, 0.18), rgba(46, 18, 18, 0.08) 48%),
+        linear-gradient(165deg, rgba(44, 20, 20, 0.94) 0%, rgba(24, 13, 14, 0.97) 100%);
+    background-size: 24px 100%, 100% 100%, 100% 100%;
+    background-position: right 0 top 0, top left, top left;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="orbital-amber-2"] footer {
+    background-color: rgba(20, 22, 30, 0.95);
+    background-image: linear-gradient(180deg, rgba(34, 42, 56, 0.68), rgba(18, 20, 28, 0.96));
+    border-top-color: rgba(80, 97, 121, 0.56);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="orbital-amber-2"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="orbital-amber-2"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="orbital-amber-2"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="orbital-amber-2"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}

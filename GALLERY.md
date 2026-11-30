@@ -8,6 +8,10 @@ Aurora Glass and the two Leather Style previews are full-page captures at
 1440 CSS pixels wide and 2x pixel density, so their material details can be
 inspected at higher resolution.
 
+## astro-visor-1
+
+![Memory Desk with the astro-visor-1 theme](screenshots/astro-visor-1.png)
+
 ## aurora-glass-1
 
 ![Memory Desk with the aurora-glass-1 theme](screenshots/aurora-glass-1.png)
@@ -31,6 +35,14 @@ inspected at higher resolution.
 ## glas-1
 
 ![Memory Desk with the glas-1 theme](screenshots/glas-1.png)
+
+## glas-2
+
+![Memory Desk with the glas-2 theme](screenshots/glas-2.png)
+
+## glas-3
+
+![Memory Desk with the glas-3 theme](screenshots/glas-3.png)
 
 ## gold-1
 
@@ -72,6 +84,18 @@ inspected at higher resolution.
 
 ![Memory Desk with the metal-1 theme](screenshots/metal-1.png)
 
+## noir-observatory-1
+
+![Memory Desk with the noir-observatory-1 theme](screenshots/noir-observatory-1.png)
+
+## orbital-amber-1
+
+![Memory Desk with the orbital-amber-1 theme](screenshots/orbital-amber-1.png)
+
+## orbital-amber-2
+
+![Memory Desk with the orbital-amber-2 theme](screenshots/orbital-amber-2.png)
+
 ## retro-arcade
 
 ![Memory Desk with the retro-arcade theme](screenshots/retro-arcade.png)
@@ -79,6 +103,10 @@ inspected at higher resolution.
 ## retro-arcade-2
 
 ![Memory Desk with the retro-arcade-2 theme](screenshots/retro-arcade-2.png)
+
+## retro-telemetry-1
+
+![Memory Desk with the retro-telemetry-1 theme](screenshots/retro-telemetry-1.png)
 
 ## solar-system-1
 
@@ -95,3 +123,7 @@ inspected at higher resolution.
 ## spaceship-red-dark
 
 ![Memory Desk with the spaceship-red-dark HUD theme](screenshots/spaceship-red-dark.png)
+
+## tactile-cyan-1
+
+![Memory Desk with the tactile-cyan-1 theme](screenshots/tactile-cyan-1.png)

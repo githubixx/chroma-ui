@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+/* Glas 3 Theme - chroma-ui */
+
+:root[data-theme="glas-3"] {
+    --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Sora', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #26d7e6;
+    --primary-hover: #4be8f5;
+    --secondary-color: #8892a4;
+    --success-color: #34d399;
+    --danger-color: #fb7185;
+    --warning-color: #fbbf24;
+
+    --bg-color: #15181e;
+    --bg-image:
+        radial-gradient(640px 440px at 14% 12%, rgba(255, 255, 255, 0.055), transparent 64%),
+        radial-gradient(700px 480px at 84% 18%, rgba(42, 220, 236, 0.095), transparent 66%),
+        radial-gradient(620px 460px at 78% 82%, rgba(42, 220, 236, 0.07), transparent 68%),
+        radial-gradient(760px 520px at 20% 84%, rgba(164, 178, 202, 0.05), transparent 65%);
+
+    --surface-color: linear-gradient(155deg, rgba(66, 73, 86, 0.44) 0%, rgba(35, 40, 49, 0.72) 48%, rgba(24, 28, 35, 0.84) 100%);
+    --surface-hover: rgba(255, 255, 255, 0.09);
+    --text-color: #f3f6fa;
+    --text-muted: #a4aebf;
+    --border-color: rgba(255, 255, 255, 0.24);
+
+    --shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 6px 14px rgba(0, 0, 0, 0.42),
+        0 18px 36px rgba(0, 0, 0, 0.50);
+    --shadow-lg:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 18px rgba(0, 0, 0, 0.48),
+        0 24px 52px rgba(0, 0, 0, 0.62);
+
+    --nav-active-bg: linear-gradient(135deg, rgba(38, 215, 230, 0.22), rgba(56, 64, 78, 0.48));
+    --nav-active-border: rgba(74, 230, 242, 0.62);
+    --nav-active-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 0 18px rgba(38, 215, 230, 0.24);
+
+    --menu-scrim-color: rgba(9, 11, 16, 0.64);
+    --menu-scrim-padding: 16px;
+    --radius: 1rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+:root[data-theme="glas-3"] body {
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="glas-3"] header {
+    background-color: rgba(22, 26, 33, 0.80);
+    background-image: linear-gradient(180deg, rgba(72, 79, 92, 0.32), rgba(26, 30, 38, 0.62));
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 30px rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(22px) saturate(135%);
+}
+
+:root[data-theme="glas-3"] h1,
+:root[data-theme="glas-3"] h2,
+:root[data-theme="glas-3"] h3,
+:root[data-theme="glas-3"] .nav-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: #f7f9fc;
+}
+
+:root[data-theme="glas-3"] a {
+    color: #5ee7f2;
+}
+
+:root[data-theme="glas-3"] a:hover {
+    color: #9af4fb;
+}
+
+:root[data-theme="glas-3"] .nav-brand h1 a,
+:root[data-theme="glas-3"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="glas-3"] .card,
+:root[data-theme="glas-3"] .panel,
+:root[data-theme="glas-3"] .ui-item,
+:root[data-theme="glas-3"] .toolbar {
+    background-color: rgba(24, 28, 35, 0.68);
+    background-image: var(--surface-color);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px) saturate(130%);
+}
+
+:root[data-theme="glas-3"] .card,
+:root[data-theme="glas-3"] .panel,
+:root[data-theme="glas-3"] .ui-item {
+    position: relative;
+    overflow: hidden;
+}
+
+:root[data-theme="glas-3"] .card:has(.custom-select-dropdown.open),
+:root[data-theme="glas-3"] .panel:has(.custom-select-dropdown.open),
+:root[data-theme="glas-3"] .ui-item:has(.custom-select-dropdown.open) {
+    overflow: visible;
+}
+
+/* Smoked glass diagonal specular catch along top-left and bottom-right rims */
+:root[data-theme="glas-3"] .card::before,
+:root[data-theme="glas-3"] .panel::before,
+:root[data-theme="glas-3"] .ui-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse 68% 36% at 18% 0%, rgba(255, 255, 255, 0.16), transparent 64%),
+        radial-gradient(ellipse 56% 32% at 84% 100%, rgba(255, 255, 255, 0.08), transparent 64%);
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="glas-3"] .card::after,
+:root[data-theme="glas-3"] .panel::after,
+:root[data-theme="glas-3"] .ui-item::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12),
+        inset -1px 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+}
+
+:root[data-theme="glas-3"] .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 999px;
+    background-clip: padding-box;
+    font-weight: 600;
+}
+
+:root[data-theme="glas-3"] .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 46%, transparent 52%);
+}
+
+/* Luminous turquoise-cyan glass CTA */
+:root[data-theme="glas-3"] .btn-primary {
+    background: linear-gradient(180deg, #43ebf7 0%, #24d4e3 54%, #15b2c2 100%);
+    color: #06191f;
+    border-color: rgba(176, 250, 255, 0.78);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 1px rgba(6, 56, 66, 0.35),
+        0 4px 16px rgba(36, 212, 227, 0.34),
+        0 2px 6px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="glas-3"] .btn-primary:hover {
+    background: linear-gradient(180deg, #5ef1fb 0%, #34e0ee 54%, #1dc4d4 100%);
+    border-color: rgba(208, 253, 255, 0.88);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -1px 1px rgba(6, 56, 66, 0.35),
+        0 6px 24px rgba(48, 226, 240, 0.44),
+        0 2px 8px rgba(0, 0, 0, 0.50);
+}
+
+/* Signature dark smoked-glass pill button with silver specular rim */
+:root[data-theme="glas-3"] .btn-secondary {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(56, 62, 74, 0.44) 40%, rgba(28, 32, 40, 0.84) 100%), rgba(24, 28, 35, 0.86);
+    color: #f3f6fa;
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.46);
+}
+
+:root[data-theme="glas-3"] .btn-secondary:hover {
+    color: #ffffff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(64, 74, 88, 0.52) 42%, rgba(32, 38, 48, 0.88) 100%), rgba(28, 33, 42, 0.90);
+    border-color: rgba(74, 230, 242, 0.64);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(74, 230, 242, 0.20),
+        0 5px 16px rgba(38, 215, 230, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-theme="glas-3"] .btn-danger {
+    background: linear-gradient(180deg, #e24862 0%, #bf2640 100%);
+    color: #ffffff;
+    border-color: rgba(255, 174, 188, 0.54);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 228, 234, 0.40),
+        0 4px 14px rgba(218, 48, 78, 0.30);
+}
+
+:root[data-theme="glas-3"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.58), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="glas-3"] .badge {
+    background: linear-gradient(180deg, rgba(46, 224, 238, 0.22), rgba(20, 138, 154, 0.28)), #1a262f;
+    color: #b4f8fd;
+    border: 1px solid rgba(74, 230, 242, 0.48);
+    border-radius: 999px;
+    padding: 0.22rem 0.65rem;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(38, 215, 230, 0.18);
+}
+
+/* Smoked glass pill search & form controls */
+:root[data-theme="glas-3"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: linear-gradient(180deg, rgba(16, 19, 25, 0.62), rgba(34, 39, 48, 0.44)), rgba(26, 30, 38, 0.88);
+    color: var(--text-color);
+    border-color: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.54),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="glas-3"] textarea {
+    border-radius: 0.9rem;
+}
+
+:root[data-theme="glas-3"] .custom-select-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.46);
+}
+
+:root[data-theme="glas-3"] option {
+    background: #1c2028;
+    color: var(--text-color);
+}
+
+/* Opaque dark smoked-glass floating menus and dropdowns */
+:root[data-theme="glas-3"] .nav-burger-menu,
+:root[data-theme="glas-3"] .custom-select-dropdown {
+    background-color: #1c2028;
+    background-image: linear-gradient(155deg, rgba(66, 73, 86, 0.34), rgba(26, 30, 38, 0.46));
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="glas-3"] .nav-burger-menu a:hover,
+:root[data-theme="glas-3"] .custom-select-option:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="glas-3"] .nav-burger-menu a.active,
+:root[data-theme="glas-3"] .nav-burger-menu a[aria-current="page"],
+:root[data-theme="glas-3"] .custom-select-option.selected {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #ffffff;
+}
+
+:root[data-theme="glas-3"] input:focus,
+:root[data-theme="glas-3"] select:focus,
+:root[data-theme="glas-3"] textarea:focus,
+:root[data-theme="glas-3"] .btn:focus-visible,
+:root[data-theme="glas-3"] .custom-select-trigger:focus-visible,
+:root[data-theme="glas-3"] .nav-burger-menu a:focus-visible {
+    border-color: #3ee4f2;
+    outline-color: rgba(62, 228, 242, 0.72);
+}
+
+/* Progress track and glowing turquoise-cyan bar */
+:root[data-theme="glas-3"] .progress {
+    background: rgba(18, 21, 27, 0.88);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.62),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="glas-3"] .progress-bar {
+    background: linear-gradient(90deg, #16b2c2 0%, #34e0ee 68%, #7cf3fc 100%);
+    box-shadow: 0 0 14px rgba(46, 224, 238, 0.46);
+}
+
+/* Data table subtle glass dividers */
+:root[data-theme="glas-3"] .data-table th,
+:root[data-theme="glas-3"] .data-table td {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="glas-3"] .data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="glas-3"] .data-table tbody tr.is-selected {
+    background: rgba(38, 215, 230, 0.16);
+}
+
+/* Item state color contract */
+:root[data-theme="glas-3"] .ui-item.is-active {
+    border-left-color: var(--success-color);
+    background-image: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(34, 42, 48, 0.12) 50%), var(--surface-color);
+}
+
+:root[data-theme="glas-3"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.7;
+}
+
+:root[data-theme="glas-3"] .ui-item.is-warning {
+    border-left-color: var(--warning-color);
+    background-image: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(44, 40, 32, 0.12) 50%), var(--surface-color);
+}
+
+:root[data-theme="glas-3"] .ui-item.is-error {
+    border-left-color: var(--danger-color);
+    background-image: linear-gradient(135deg, rgba(251, 113, 133, 0.18), rgba(46, 32, 36, 0.12) 50%), var(--surface-color);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="glas-3"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="glas-3"] :is(.card, .btn, .progress-bar, .custom-select-option) {
+        transition: none;
+    }
+
+    :root[data-theme="glas-3"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="glas-3"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    :root[data-theme="glas-3"] :is(.card, .panel, .ui-item)::before,
+    :root[data-theme="glas-3"] :is(.card, .panel, .ui-item)::after,
+    :root[data-theme="glas-3"] .btn::after {
+        display: none;
+    }
+}

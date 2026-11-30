@@ -19,12 +19,15 @@ func ExampleNewCatalog() {
 		fmt.Println(theme.ID)
 	}
 	// Output:
+	// astro-visor-1
 	// aurora-glass-1
 	// cartoon-1
 	// crt-starfield-1
 	// dark
 	// fitness
 	// glas-1
+	// glas-2
+	// glas-3
 	// gold-1
 	// golden-moon
 	// golden-orbit-1
@@ -35,8 +38,12 @@ func ExampleNewCatalog() {
 	// luxury-1
 	// mantle-1
 	// metal-1
+	// noir-observatory-1
+	// orbital-amber-1
+	// orbital-amber-2
 	// retro-arcade
 	// retro-arcade-2
+	// retro-telemetry-1
 	// solar-system-1
 	// space-night-1
 	// spaceship-2
@@ -60,6 +67,7 @@ func ExampleNewCatalog() {
 	// spaceship-red-light
 	// spaceship-yellow-dark
 	// spaceship-yellow-light
+	// tactile-cyan-1
 }
 
 func ExampleCatalog_Handler() {

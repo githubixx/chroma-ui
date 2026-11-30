@@ -49,6 +49,8 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"aurora-glass-1/theme.yaml":                                      "730f2edcf3b1ffc9177446db5c25c14d2c25bfa78a96ddbee0d17954f2e93129",
 		"fitness/theme.yaml":                                             "7f4b3a56e04396026cf9fd38c73b7a10a65446b742be0811a635f5d9c18a2d25",
 		"glas-1/theme.yaml":                                              "107fc6dfb5d15a9fc27d24c40c1b6cb6f9d97666d9279a73e288ad04b99946c0",
+		"glas-2/theme.yaml":                                              "26be07ad57624f10a7b43bff06450b44e909edabb408938525ed01cd6832875b",
+		"glas-3/theme.yaml":                                              "2df44ebec66f2e44584800f2f1aee30c7bf7a1230e15b05179e04befdd5d0f77",
 		"gold-1/theme.yaml":                                              "c94d84b496bff414f283b2ab90088f22532dcaabf870d48237fc0838495e9610",
 		"golden-moon/theme.yaml":                                         "59be3ab5c2b10b9fa704eb2ec2d7b4da299d8eb1b3de87f6c936eaae6d640f19",
 		"lighting-1/theme.yaml":                                          "41310919bdd2e09cc00b6fdea0d2d22dbcad3f8c2794def72c8a0fc4c36c92c2",
@@ -100,6 +102,18 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"retro-arcade-2/assets/ship-interceptor.svg":                     "d4b0427ce393de85eba73e5946c03e0590f8970371d6b82ca1bf8a70afd607f7",
 		"retro-arcade-2/assets/ship-scout.svg":                           "cf88b78743a5f4fe223a4b76059a7c475822d3cda530b16cca4542eabb7f1efa",
 		"retro-arcade-2/assets/starfield.svg":                            "58480f0d9fade514009d110bbdf55c563524382a7993c4c2503abec98a09b57c",
+		"tactile-cyan-1/theme.yaml":                                      "4ea760fc7ce945d58933f2f781dbf83b0197f764a396ea398226131fed23c5fb",
+		"tactile-cyan-1/assets/tactile-cyan-bg.webp":                     "b13204ba4682e0a6660df815e7e044e924298a2f825d564c2fed9b2a4ef35c05",
+		"orbital-amber-1/theme.yaml":                                     "e1c7b0aa2cfeb826632ec8a3eb67f54bd9dce69cecc1d5e1dbd1c07cbfe19c70",
+		"orbital-amber-1/assets/orbital-amber-bg.webp":                   "c2127b096ab0d4aa5c2e977376c59e2b94d6c1c60ee52f50a9ce13e273dfc36c",
+		"orbital-amber-2/theme.yaml":                                     "7cba71dd3577c7c6f7240b71ea28c74bb623afbab0af54245e75f2ef2dc2337a",
+		"orbital-amber-2/assets/orbital-amber-2-bg.webp":                 "6ffd41d638acfc151dac88ef3f0aec88292d3e1bfec784b4243617edc73fa708",
+		"retro-telemetry-1/theme.yaml":                                   "487f70bf9e4c2c943f3421afd08413c64c9650780b60a24c71eade94ff47ab53",
+		"retro-telemetry-1/assets/retro-telemetry-bg.webp":               "98df5d4a96a7c31760215749eed91a496e0860814b37256c907e31a6a17e39bf",
+		"astro-visor-1/theme.yaml":                                       "a460a32f6a110150c7762d4ab943e011d6672be6629b42b7fe021012a43ca65c",
+		"astro-visor-1/assets/astro-visor-bg.webp":                       "b44e489c9f12811cf919fc470fee4c9e187c458731f283f3f11a9495604c10f1",
+		"noir-observatory-1/theme.yaml":                                  "98d999e9492db7f6f92f557313e2baf86f4f50428fe1dff7612e21977e2463e7",
+		"noir-observatory-1/assets/noir-observatory-bg.webp":             "e846628852ce9229daccbc3dc6d604f79b6e0ae557d9452dd77edde8cd120d21",
 	}
 	for _, id := range bundledIDs {
 		if _, ok := fingerprints[id+"/theme.yaml"]; !ok {
@@ -181,6 +195,12 @@ func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 		"golden-orbit-1":        "canvas-desktop.webp",
 		"leather-style-red-1":   "editorial-desktop.webp",
 		"leather-style-black-1": "editorial-desktop.webp",
+		"tactile-cyan-1":        "tactile-cyan-bg.webp",
+		"orbital-amber-1":       "orbital-amber-bg.webp",
+		"orbital-amber-2":       "orbital-amber-2-bg.webp",
+		"retro-telemetry-1":     "retro-telemetry-bg.webp",
+		"astro-visor-1":         "astro-visor-bg.webp",
+		"noir-observatory-1":    "noir-observatory-bg.webp",
 	} {
 		t.Run(id, func(t *testing.T) {
 			asset := "/themes/" + id + "/assets/" + artwork

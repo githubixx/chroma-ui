@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+/* Glas 2 Theme - chroma-ui */
+
+:root[data-theme="glas-2"] {
+    --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Sora', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #b845f5;
+    --primary-hover: #cf6bff;
+    --secondary-color: #7e8eb8;
+    --success-color: #34d399;
+    --danger-color: #fb7185;
+    --warning-color: #fbbf24;
+
+    --bg-color: #070a18;
+    --bg-image:
+        radial-gradient(640px 460px at 78% 16%, rgba(88, 168, 255, 0.22), rgba(114, 92, 255, 0.08) 48%, transparent 72%),
+        radial-gradient(580px 440px at 86% 64%, rgba(226, 78, 255, 0.16), rgba(118, 76, 255, 0.07) 46%, transparent 70%),
+        radial-gradient(760px 520px at 18% 82%, rgba(70, 148, 255, 0.14), transparent 64%),
+        radial-gradient(900px 600px at 20% 10%, rgba(114, 86, 255, 0.10), transparent 62%);
+
+    --surface-color: linear-gradient(145deg, rgba(44, 52, 102, 0.50) 0%, rgba(17, 22, 52, 0.72) 52%, rgba(29, 19, 62, 0.76) 100%);
+    --surface-hover: rgba(142, 166, 255, 0.14);
+    --text-color: #f2f5ff;
+    --text-muted: #a5b0d2;
+    --border-color: rgba(168, 184, 255, 0.26);
+
+    --shadow:
+        inset 0 1px 0 rgba(232, 240, 255, 0.22),
+        inset 0 -1px 0 rgba(196, 128, 255, 0.12),
+        0 4px 12px rgba(2, 4, 16, 0.42),
+        0 18px 42px rgba(3, 6, 22, 0.56);
+    --shadow-lg:
+        inset 0 1px 0 rgba(238, 244, 255, 0.30),
+        inset 0 -1px 0 rgba(206, 134, 255, 0.18),
+        0 6px 16px rgba(2, 4, 16, 0.48),
+        0 24px 56px rgba(3, 6, 22, 0.64),
+        0 0 32px rgba(148, 108, 255, 0.16);
+
+    --nav-active-bg: linear-gradient(135deg, rgba(226, 78, 255, 0.22), rgba(102, 168, 255, 0.20));
+    --nav-active-border: rgba(188, 168, 255, 0.54);
+    --nav-active-shadow: 0 0 18px rgba(214, 88, 255, 0.20), 0 0 26px rgba(98, 168, 255, 0.16);
+
+    --menu-scrim-color: rgba(3, 5, 18, 0.62);
+    --menu-scrim-padding: 16px;
+    --radius: 1rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+:root[data-theme="glas-2"] header {
+    background-color: rgba(8, 12, 28, 0.78);
+    background-image: linear-gradient(95deg, rgba(24, 30, 68, 0.48), rgba(16, 20, 48, 0.54) 55%, rgba(36, 24, 72, 0.44));
+    border-bottom-color: rgba(164, 182, 255, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(232, 242, 255, 0.16),
+        0 12px 32px rgba(2, 4, 16, 0.60);
+    backdrop-filter: blur(22px) saturate(145%);
+}
+
+:root[data-theme="glas-2"] h1,
+:root[data-theme="glas-2"] h2,
+:root[data-theme="glas-2"] h3,
+:root[data-theme="glas-2"] .nav-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: #f6f8ff;
+    text-shadow: 0 0 22px rgba(154, 178, 255, 0.16);
+}
+
+:root[data-theme="glas-2"] body {
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="glas-2"] a {
+    color: #9ec5ff;
+}
+
+:root[data-theme="glas-2"] a:hover {
+    color: #e4a3ff;
+}
+
+:root[data-theme="glas-2"] .nav-brand h1 a,
+:root[data-theme="glas-2"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="glas-2"] .card,
+:root[data-theme="glas-2"] .panel,
+:root[data-theme="glas-2"] .ui-item,
+:root[data-theme="glas-2"] .toolbar {
+    background-color: rgba(10, 14, 36, 0.60);
+    background-image: var(--surface-color);
+    border-color: rgba(168, 186, 255, 0.28);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px) saturate(145%);
+}
+
+:root[data-theme="glas-2"] .card,
+:root[data-theme="glas-2"] .panel,
+:root[data-theme="glas-2"] .ui-item {
+    position: relative;
+    overflow: hidden;
+}
+
+:root[data-theme="glas-2"] .card:has(.custom-select-dropdown.open),
+:root[data-theme="glas-2"] .panel:has(.custom-select-dropdown.open),
+:root[data-theme="glas-2"] .ui-item:has(.custom-select-dropdown.open) {
+    overflow: visible;
+}
+
+/* Prismatic glass top-edge refraction and soft violet corner bloom */
+:root[data-theme="glas-2"] .card::before,
+:root[data-theme="glas-2"] .panel::before,
+:root[data-theme="glas-2"] .ui-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse at 18% 0%, rgba(126, 206, 255, 0.18), transparent 58%),
+        radial-gradient(ellipse at 86% 0%, rgba(232, 102, 255, 0.14), transparent 54%),
+        radial-gradient(ellipse at 100% 100%, rgba(132, 102, 255, 0.10), transparent 62%);
+    background-size: 100% 140px, 100% 120px, 100% 100%;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="glas-2"] .card::after,
+:root[data-theme="glas-2"] .panel::after,
+:root[data-theme="glas-2"] .ui-item::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 1px 1px rgba(226, 238, 255, 0.18),
+        inset 1px 0 1px rgba(132, 198, 255, 0.10),
+        inset -1px 0 1px rgba(224, 124, 255, 0.08),
+        inset 0 -1px 1px rgba(162, 132, 255, 0.10);
+    pointer-events: none;
+}
+
+:root[data-theme="glas-2"] .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 999px;
+    background-clip: padding-box;
+    font-weight: 600;
+}
+
+:root[data-theme="glas-2"] .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 48%, transparent 52%);
+}
+
+/* Signature magenta-to-lavender pill CTA */
+:root[data-theme="glas-2"] .btn-primary {
+    background: linear-gradient(95deg, #c732e8 0%, #8e4cf8 54%, #5e7ef6 100%);
+    color: #ffffff;
+    border-color: rgba(234, 186, 255, 0.62);
+    text-shadow: 0 1px 2px rgba(18, 6, 42, 0.45);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 236, 255, 0.48),
+        inset 0 -1px 1px rgba(42, 12, 86, 0.45),
+        0 4px 16px rgba(196, 60, 240, 0.34),
+        0 2px 6px rgba(3, 5, 20, 0.50);
+}
+
+:root[data-theme="glas-2"] .btn-primary:hover {
+    background: linear-gradient(95deg, #d742f5 0%, #9b5cff 54%, #6e8eff 100%);
+    border-color: rgba(244, 208, 255, 0.78);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 242, 255, 0.56),
+        inset 0 -1px 1px rgba(42, 12, 86, 0.45),
+        0 6px 24px rgba(208, 72, 250, 0.44),
+        0 0 28px rgba(114, 146, 255, 0.24);
+}
+
+/* Sleek dark translucent outlined pill */
+:root[data-theme="glas-2"] .btn-secondary {
+    background: linear-gradient(180deg, rgba(164, 182, 255, 0.12), rgba(20, 26, 56, 0.40)), rgba(10, 14, 34, 0.80);
+    color: #edf2ff;
+    border-color: rgba(176, 192, 255, 0.42);
+    box-shadow:
+        inset 0 1px 0 rgba(226, 236, 255, 0.22),
+        0 3px 10px rgba(2, 4, 16, 0.45);
+}
+
+:root[data-theme="glas-2"] .btn-secondary:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(212, 88, 255, 0.18), rgba(96, 174, 255, 0.18)), rgba(14, 20, 48, 0.88);
+    border-color: rgba(186, 210, 255, 0.68);
+    box-shadow:
+        inset 0 1px 0 rgba(238, 244, 255, 0.30),
+        0 4px 16px rgba(118, 134, 255, 0.22);
+}
+
+:root[data-theme="glas-2"] .btn-danger {
+    background: linear-gradient(95deg, #c92a54, #e0466c);
+    color: #ffffff;
+    border-color: rgba(255, 168, 188, 0.52);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 226, 234, 0.38),
+        0 4px 14px rgba(220, 48, 92, 0.28);
+}
+
+:root[data-theme="glas-2"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: inset 0 2px 6px rgba(2, 4, 18, 0.58), inset 0 -1px 0 rgba(216, 228, 255, 0.20);
+}
+
+:root[data-theme="glas-2"] .badge {
+    background: linear-gradient(95deg, #b730de, #7752f2);
+    color: #ffffff;
+    border: 1px solid rgba(224, 182, 255, 0.46);
+    border-radius: 999px;
+    padding: 0.22rem 0.65rem;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 236, 255, 0.34), 0 2px 10px rgba(176, 62, 236, 0.26);
+}
+
+/* Recessed frosted glass form controls */
+:root[data-theme="glas-2"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: linear-gradient(180deg, rgba(4, 6, 20, 0.52), rgba(14, 20, 46, 0.36)), rgba(9, 13, 34, 0.86);
+    color: var(--text-color);
+    border-color: rgba(154, 174, 255, 0.36);
+    border-radius: 0.75rem;
+    box-shadow:
+        inset 0 2px 5px rgba(2, 4, 18, 0.62),
+        inset 0 -1px 0 rgba(170, 192, 255, 0.10),
+        0 1px 0 rgba(210, 224, 255, 0.08);
+}
+
+:root[data-theme="glas-2"] .custom-select-trigger:hover {
+    border-color: rgba(182, 204, 255, 0.56);
+}
+
+:root[data-theme="glas-2"] option {
+    background: #0c1126;
+    color: var(--text-color);
+}
+
+/* Opaque dark-glass floating menus and dropdowns */
+:root[data-theme="glas-2"] .nav-burger-menu,
+:root[data-theme="glas-2"] .custom-select-dropdown {
+    background-color: #0b1026;
+    background-image: linear-gradient(145deg, rgba(46, 56, 112, 0.36), rgba(26, 18, 62, 0.42));
+    border-color: rgba(168, 188, 255, 0.40);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="glas-2"] .nav-burger-menu a:hover,
+:root[data-theme="glas-2"] .custom-select-option:hover {
+    color: #ffffff;
+    background-color: rgba(132, 158, 255, 0.18);
+}
+
+:root[data-theme="glas-2"] .nav-burger-menu a.active,
+:root[data-theme="glas-2"] .nav-burger-menu a[aria-current="page"],
+:root[data-theme="glas-2"] .custom-select-option.selected {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #ffffff;
+}
+
+:root[data-theme="glas-2"] input:focus,
+:root[data-theme="glas-2"] select:focus,
+:root[data-theme="glas-2"] textarea:focus,
+:root[data-theme="glas-2"] .btn:focus-visible,
+:root[data-theme="glas-2"] .custom-select-trigger:focus-visible,
+:root[data-theme="glas-2"] .nav-burger-menu a:focus-visible {
+    border-color: #84d6ff;
+    outline-color: rgba(132, 214, 255, 0.72);
+}
+
+/* Progress track and iridescent gradient bar */
+:root[data-theme="glas-2"] .progress {
+    background: rgba(8, 12, 30, 0.82);
+    border-color: rgba(158, 178, 255, 0.30);
+    box-shadow: inset 0 2px 4px rgba(2, 4, 18, 0.64);
+}
+
+:root[data-theme="glas-2"] .progress-bar {
+    background: linear-gradient(90deg, #cf3ef0 0%, #8c5cf8 55%, #5cc8ff 100%);
+    box-shadow: 0 0 14px rgba(176, 86, 255, 0.42);
+}
+
+/* Data table subtle glass dividers */
+:root[data-theme="glas-2"] .data-table th,
+:root[data-theme="glas-2"] .data-table td {
+    border-bottom-color: rgba(162, 180, 255, 0.18);
+}
+
+:root[data-theme="glas-2"] .data-table tbody tr:hover {
+    background: rgba(138, 162, 255, 0.10);
+}
+
+:root[data-theme="glas-2"] .data-table tbody tr.is-selected {
+    background: rgba(184, 69, 245, 0.18);
+}
+
+/* Item state color contract */
+:root[data-theme="glas-2"] .ui-item.is-active {
+    border-left-color: var(--success-color);
+    background-image: linear-gradient(135deg, rgba(52, 211, 153, 0.20), rgba(24, 34, 74, 0.14) 50%), var(--surface-color);
+}
+
+:root[data-theme="glas-2"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.7;
+}
+
+:root[data-theme="glas-2"] .ui-item.is-warning {
+    border-left-color: var(--warning-color);
+    background-image: linear-gradient(135deg, rgba(251, 191, 36, 0.20), rgba(24, 34, 74, 0.14) 50%), var(--surface-color);
+}
+
+:root[data-theme="glas-2"] .ui-item.is-error {
+    border-left-color: var(--danger-color);
+    background-image: linear-gradient(135deg, rgba(251, 113, 133, 0.20), rgba(24, 34, 74, 0.14) 50%), var(--surface-color);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="glas-2"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="glas-2"] :is(.card, .btn, .progress-bar, .custom-select-option) {
+        transition: none;
+    }
+
+    :root[data-theme="glas-2"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="glas-2"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    :root[data-theme="glas-2"] :is(.card, .panel, .ui-item)::before,
+    :root[data-theme="glas-2"] :is(.card, .panel, .ui-item)::after,
+    :root[data-theme="glas-2"] .btn::after {
+        display: none;
+    }
+}

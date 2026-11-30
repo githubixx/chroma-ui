@@ -1,0 +1,450 @@
+/* Astro Visor 1 Theme - chroma-ui */
+
+:root[data-theme="astro-visor-1"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Orbitron', 'Rajdhani', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --primary-color: #f49342;
+    --primary-hover: #ffb369;
+    --secondary-color: #7c96a6;
+    --success-color: #46d991;
+    --danger-color: #ef534b;
+    --warning-color: #f4a43b;
+
+    --bg-color: #0b1620;
+    --bg-image: url('assets/astro-visor-bg.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(165deg, rgba(25, 48, 65, 0.88) 0%, rgba(17, 33, 47, 0.92) 56%, rgba(13, 25, 37, 0.94) 100%);
+    --surface-hover: rgba(103, 212, 230, 0.11);
+    --text-color: #eaf5f8;
+    --text-muted: #9ebbc9;
+    --border-color: rgba(103, 212, 230, 0.36);
+
+    --shadow:
+        0 10px 28px rgba(4, 10, 16, 0.72),
+        0 0 0 1px rgba(103, 212, 230, 0.14),
+        inset 0 1px 0 rgba(146, 228, 242, 0.18),
+        inset 0 -1px 0 rgba(4, 10, 16, 0.58);
+    --shadow-lg:
+        0 16px 38px rgba(4, 10, 16, 0.80),
+        0 0 18px rgba(244, 147, 66, 0.16),
+        0 0 0 1px rgba(103, 212, 230, 0.24),
+        inset 0 1px 0 rgba(164, 234, 246, 0.24),
+        inset 0 -1px 0 rgba(4, 10, 16, 0.64);
+    --recess-shadow:
+        inset 0 2px 7px rgba(4, 9, 15, 0.82),
+        inset 0 0 0 1px rgba(103, 212, 230, 0.16),
+        0 1px 0 rgba(152, 230, 242, 0.08);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(103, 212, 230, 0.20) 0%, rgba(244, 147, 66, 0.12) 100%);
+    --nav-active-border: rgba(244, 147, 66, 0.68);
+    --nav-active-shadow:
+        inset 0 -2px 0 #f49342,
+        0 0 14px rgba(103, 212, 230, 0.22);
+
+    --menu-scrim-color: rgba(5, 11, 18, 0.76);
+    --menu-scrim-padding: 16px;
+    --radius: 0.45rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="astro-visor-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+}
+
+/* Curved visor HUD header with cyan, warm peach-cream, and coral-amber telemetry rail */
+:root[data-theme="astro-visor-1"] header {
+    background-color: rgba(14, 27, 39, 0.92);
+    background-image:
+        linear-gradient(90deg, #67d4e6 0%, #67d4e6 22%, #f6d5a3 22%, #f6d5a3 58%, #f4873e 58%, #f4873e 78%, rgba(103, 212, 230, 0.34) 78%, rgba(103, 212, 230, 0.34) 100%),
+        linear-gradient(180deg, rgba(28, 52, 70, 0.90) 0%, rgba(14, 27, 39, 0.95) 100%);
+    background-size: 100% 2px, 100% 100%;
+    background-position: bottom left, top left;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(103, 212, 230, 0.28);
+    box-shadow:
+        0 10px 26px rgba(4, 10, 16, 0.72),
+        0 2px 14px rgba(244, 135, 62, 0.12),
+        inset 0 1px 0 rgba(150, 228, 242, 0.16);
+    backdrop-filter: blur(12px);
+}
+
+:root[data-theme="astro-visor-1"] h1,
+:root[data-theme="astro-visor-1"] h2,
+:root[data-theme="astro-visor-1"] h3,
+:root[data-theme="astro-visor-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #e6f7fa;
+    text-shadow: 0 0 12px rgba(103, 212, 230, 0.22);
+}
+
+:root[data-theme="astro-visor-1"] a {
+    color: #78e0f0;
+}
+
+:root[data-theme="astro-visor-1"] a:hover {
+    color: #ffd099;
+}
+
+:root[data-theme="astro-visor-1"] .nav-brand h1 a,
+:root[data-theme="astro-visor-1"] .nav-brand h1 a:hover {
+    color: inherit;
+}
+
+:root[data-theme="astro-visor-1"] .nav-links a {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #c2e6ef;
+    border: 1px solid transparent;
+    transition: color 0.18s, background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+:root[data-theme="astro-visor-1"] .nav-links a:hover {
+    color: #f6fbff;
+    background: rgba(103, 212, 230, 0.14);
+    border-color: rgba(103, 212, 230, 0.42);
+}
+
+:root[data-theme="astro-visor-1"] .nav-links a.active,
+:root[data-theme="astro-visor-1"] .nav-links a[aria-current="page"] {
+    color: #fff2df;
+}
+
+/* Deep petrol-slate visor HUD panels with glowing amber-coral right/top accent bars */
+:root[data-theme="astro-visor-1"] .card,
+:root[data-theme="astro-visor-1"] .panel,
+:root[data-theme="astro-visor-1"] .toolbar {
+    background-color: rgba(18, 35, 49, 0.90);
+    background-image:
+        linear-gradient(90deg, #67d4e6 0%, #67d4e6 54px, #f6d5a3 54px, #f6d5a3 84px, #f4873e 84px, #f4873e 104px, transparent 104px),
+        repeating-linear-gradient(0deg, rgba(103, 212, 230, 0.028) 0px, rgba(103, 212, 230, 0.028) 1px, transparent 1px, transparent 4px),
+        linear-gradient(165deg, rgba(28, 53, 72, 0.88) 0%, rgba(17, 34, 48, 0.92) 56%, rgba(13, 25, 37, 0.94) 100%);
+    background-size: 100% 2px, 100% 100%, 100% 100%;
+    background-position: top left, top left, top left;
+    background-repeat: no-repeat, repeat, no-repeat;
+    border-color: rgba(103, 212, 230, 0.40);
+    border-right: 3px solid rgba(244, 147, 66, 0.78);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+:root[data-theme="astro-visor-1"] .card:hover {
+    border-color: rgba(130, 224, 240, 0.56);
+    border-right-color: #ffad5c;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Rounded-square HUD dock buttons inspired by the bottom visor console */
+:root[data-theme="astro-visor-1"] .btn {
+    border-radius: 0.42rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s, filter 0.18s;
+}
+
+/* Warm amber-orange visor primary button with dark ink label */
+:root[data-theme="astro-visor-1"] .btn-primary {
+    background: linear-gradient(180deg, #ffba66 0%, #f48b3b 58%, #df6e2a 100%);
+    color: #131e26;
+    border-color: #ffe0ad;
+    text-shadow: 0 1px 0 rgba(255, 242, 218, 0.30);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 226, 0.55),
+        0 0 14px rgba(244, 139, 59, 0.34),
+        0 4px 12px rgba(4, 10, 16, 0.62);
+}
+
+:root[data-theme="astro-visor-1"] .btn-primary:hover {
+    background: linear-gradient(180deg, #ffc980 0%, #fa9c4d 58%, #e97c35 100%);
+    color: #0d161d;
+    border-color: #fff0d0;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 250, 236, 0.64),
+        0 0 18px rgba(250, 156, 77, 0.46),
+        0 5px 14px rgba(4, 10, 16, 0.68);
+}
+
+/* Dark petrol-teal HUD dock secondary button with luminous visor-cyan rim */
+:root[data-theme="astro-visor-1"] .btn-secondary {
+    background: linear-gradient(180deg, #213e52 0%, #152a3a 100%);
+    color: #dcf6fa;
+    border-color: rgba(103, 212, 230, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(154, 234, 246, 0.16),
+        0 3px 10px rgba(4, 10, 16, 0.56);
+}
+
+:root[data-theme="astro-visor-1"] .btn-secondary:hover {
+    background: linear-gradient(180deg, #284b63 0%, #1a3447 100%);
+    color: #ffffff;
+    border-color: #f6b365;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 174, 0.24),
+        0 0 12px rgba(103, 212, 230, 0.26),
+        0 4px 12px rgba(4, 10, 16, 0.64);
+}
+
+:root[data-theme="astro-visor-1"] .btn-success {
+    background: linear-gradient(180deg, #5be3a0 0%, #33bf7b 100%);
+    color: #072014;
+    border-color: rgba(164, 248, 206, 0.78);
+    box-shadow:
+        inset 0 1px 0 rgba(235, 255, 245, 0.42),
+        0 3px 10px rgba(4, 10, 16, 0.56);
+}
+
+:root[data-theme="astro-visor-1"] .btn-success:hover {
+    background: linear-gradient(180deg, #74ecb0 0%, #44cf8b 100%);
+    color: #05180f;
+    border-color: rgba(204, 255, 230, 0.90);
+}
+
+:root[data-theme="astro-visor-1"] .btn-danger {
+    background: linear-gradient(180deg, #f2645a 0%, #d43f37 100%);
+    color: #fff8f6;
+    border-color: rgba(255, 176, 168, 0.68);
+    text-shadow: 0 1px 2px rgba(46, 8, 8, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 216, 0.26),
+        0 3px 10px rgba(4, 10, 16, 0.58);
+}
+
+:root[data-theme="astro-visor-1"] .btn-danger:hover {
+    background: linear-gradient(180deg, #fa746b 0%, #e04c44 100%);
+    color: #ffffff;
+    border-color: rgba(255, 204, 198, 0.84);
+}
+
+:root[data-theme="astro-visor-1"] .btn:not(:disabled):not([disabled]):active {
+    box-shadow: var(--recess-shadow);
+    filter: brightness(0.95);
+}
+
+:root[data-theme="astro-visor-1"] .btn:disabled,
+:root[data-theme="astro-visor-1"] .btn[disabled] {
+    opacity: 0.58;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+/* Visor notification pill badge echoing the "New message!" / "New item!" HUD tags */
+:root[data-theme="astro-visor-1"] .badge {
+    background: rgba(15, 30, 43, 0.94);
+    color: #9be8f4;
+    border: 1px solid rgba(103, 212, 230, 0.52);
+    border-right: 3px solid #f49342;
+    border-radius: 0.32rem;
+    padding: 0.20rem 0.64rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 1px 2px rgba(4, 10, 16, 0.64);
+}
+
+/* Recessed petrol-navy inputs & selects */
+:root[data-theme="astro-visor-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #10202e;
+    color: #eaf5f8;
+    border: 1px solid rgba(103, 212, 230, 0.42);
+    border-radius: 0.38rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="astro-visor-1"] :is(input, textarea)::placeholder {
+    color: #7d9eb0;
+}
+
+:root[data-theme="astro-visor-1"] .custom-select-trigger:hover {
+    border-color: #f4a454;
+}
+
+:root[data-theme="astro-visor-1"] option {
+    background: #142736;
+    color: #eaf5f8;
+}
+
+/* Fully opaque petrol-navy floating menus and dropdowns */
+:root[data-theme="astro-visor-1"] .nav-burger-menu,
+:root[data-theme="astro-visor-1"] .custom-select-dropdown {
+    background-color: #142736;
+    background-image: linear-gradient(180deg, #1b3447 0%, #10202d 100%);
+    border: 1px solid rgba(103, 212, 230, 0.50);
+    border-right: 3px solid #f49342;
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="astro-visor-1"] .nav-burger-menu a:hover,
+:root[data-theme="astro-visor-1"] .custom-select-option:hover {
+    color: #ffffff;
+    background-color: rgba(103, 212, 230, 0.16);
+}
+
+:root[data-theme="astro-visor-1"] .nav-burger-menu a.active,
+:root[data-theme="astro-visor-1"] .nav-burger-menu a[aria-current="page"] {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-border);
+    box-shadow: var(--nav-active-shadow);
+    color: #fff2df;
+}
+
+/* Selected option in warm cream-amber with visor-cyan leading bar */
+:root[data-theme="astro-visor-1"] .custom-select-option.selected {
+    background-color: #f6d5a3;
+    background-image: none;
+    color: #111f2a;
+    font-weight: 700;
+    box-shadow: inset 4px 0 0 #2699b0;
+}
+
+:root[data-theme="astro-visor-1"] input:focus,
+:root[data-theme="astro-visor-1"] select:focus,
+:root[data-theme="astro-visor-1"] textarea:focus,
+:root[data-theme="astro-visor-1"] .btn:focus-visible,
+:root[data-theme="astro-visor-1"] .custom-select-trigger:focus-visible,
+:root[data-theme="astro-visor-1"] .nav-burger-menu a:focus-visible {
+    border-color: #ffb86c;
+    outline-color: rgba(103, 212, 230, 0.92);
+}
+
+:root[data-theme="astro-visor-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    box-shadow:
+        var(--recess-shadow),
+        0 0 0 2px rgba(103, 212, 230, 0.28);
+}
+
+:root[data-theme="astro-visor-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: linear-gradient(180deg, #ffba66 0%, #f08438 100%);
+    color: #111f2a;
+    border-color: #ffe0ad;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(244, 147, 66, 0.30);
+}
+
+/* Segmented visor telemetry progress bar echoing the bottom-left & top HUD gauges */
+:root[data-theme="astro-visor-1"] .progress {
+    background: #0d1b27;
+    border-color: rgba(103, 212, 230, 0.46);
+    border-radius: 0.32rem;
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="astro-visor-1"] .progress-bar {
+    background-color: #67d4e6;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 6px,
+            rgba(11, 22, 32, 0.46) 6px,
+            rgba(11, 22, 32, 0.46) 8px
+        ),
+        linear-gradient(90deg, #56cbe0 0%, #8be4f0 36%, #f6d5a3 70%, #f4873e 100%);
+    box-shadow: 0 0 10px rgba(103, 212, 230, 0.36);
+}
+
+/* Visor HUD data table */
+:root[data-theme="astro-visor-1"] .data-table th {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #f6d5a3;
+    border-bottom-color: rgba(103, 212, 230, 0.44);
+}
+
+:root[data-theme="astro-visor-1"] .data-table td {
+    border-bottom-color: rgba(103, 212, 230, 0.16);
+}
+
+:root[data-theme="astro-visor-1"] .data-table tbody tr:hover {
+    background: rgba(103, 212, 230, 0.10);
+}
+
+:root[data-theme="astro-visor-1"] .data-table tbody tr.is-selected {
+    background: rgba(244, 147, 66, 0.16);
+}
+
+/* Default item row in dark petrol-teal with sky-cyan border, distinct from active */
+:root[data-theme="astro-visor-1"] .ui-item {
+    background-color: rgba(17, 34, 48, 0.92);
+    background-image: linear-gradient(165deg, rgba(25, 48, 66, 0.92) 0%, rgba(14, 27, 39, 0.95) 100%);
+    border-color: rgba(103, 212, 230, 0.44);
+    box-shadow: var(--shadow);
+}
+
+/* Item state color contract */
+:root[data-theme="astro-visor-1"] .ui-item.is-active {
+    border-color: rgba(70, 217, 145, 0.68);
+    border-left-color: var(--success-color);
+    background-image:
+        linear-gradient(135deg, rgba(70, 217, 145, 0.18), rgba(16, 40, 32, 0.08) 52%),
+        linear-gradient(165deg, rgba(20, 48, 40, 0.93) 0%, rgba(13, 32, 27, 0.96) 100%);
+}
+
+:root[data-theme="astro-visor-1"] .ui-item.is-inactive {
+    border-left-color: var(--secondary-color);
+    opacity: 0.72;
+}
+
+:root[data-theme="astro-visor-1"] .ui-item.is-warning {
+    border-color: rgba(244, 164, 59, 0.72);
+    border-left-color: var(--warning-color);
+    background-image:
+        linear-gradient(135deg, rgba(244, 164, 59, 0.18), rgba(48, 34, 18, 0.08) 52%),
+        linear-gradient(165deg, rgba(50, 38, 22, 0.93) 0%, rgba(34, 25, 16, 0.96) 100%);
+}
+
+:root[data-theme="astro-visor-1"] .ui-item.is-error {
+    border-color: rgba(239, 83, 75, 0.72);
+    border-left-color: var(--danger-color);
+    background-image:
+        linear-gradient(135deg, rgba(239, 83, 75, 0.18), rgba(48, 20, 22, 0.08) 52%),
+        linear-gradient(165deg, rgba(52, 24, 26, 0.93) 0%, rgba(35, 17, 19, 0.96) 100%);
+}
+
+:root[data-theme="astro-visor-1"] footer {
+    background-color: rgba(12, 24, 35, 0.93);
+    background-image: linear-gradient(180deg, rgba(22, 42, 58, 0.74), rgba(11, 21, 31, 0.96));
+    border-top-color: rgba(244, 147, 66, 0.42);
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="astro-visor-1"] {
+        --spacing: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="astro-visor-1"] :is(.card, .btn, .progress-bar, .custom-select-option, .nav-links a) {
+        transition: none;
+    }
+
+    :root[data-theme="astro-visor-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}
+
+@media print {
+    :root[data-theme="astro-visor-1"] :is(body, header, footer, .card, .panel, .toolbar, .ui-item, .btn, .badge, input, select, textarea, .custom-select-trigger, .progress, .progress-bar) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}
