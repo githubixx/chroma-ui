@@ -436,6 +436,7 @@ pointer selects, reset/validation, dynamic fragments, single change handling,
 and no-JavaScript fallback. These are library behavior/layout tests; consumers
 remain responsible for testing their own application integration.
 
+CI runs on pull requests and pushes to `master`, not on feature-branch pushes.
 GitHub Actions runs one job per browser so Chromium and Firefox can finish
 in parallel. Each job keeps a single Playwright worker, has a 30-minute
 timeout, and uploads its own report even if the other browser fails.
