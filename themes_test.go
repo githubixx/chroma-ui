@@ -180,6 +180,21 @@ func TestThemeReferencesArePortableAndPublic(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
+				if strings.HasPrefix(parsed.Path, "../../fonts/") {
+					name := strings.TrimPrefix(parsed.Path, "../../fonts/")
+					if !fs.ValidPath(name) || fontType(name) == "" {
+						t.Fatalf("nonportable font reference %q", reference)
+					}
+					expected, err := assets.ReadFile("assets/fonts/" + name)
+					if err != nil {
+						t.Fatal(err)
+					}
+					got := response(mux, http.MethodGet, "/nested/skin/fonts/"+name)
+					if got.Code != http.StatusOK || got.Body.String() != string(expected) || got.Header().Get("Content-Type") != fontType(name) {
+						t.Fatalf("mounted font %q: %d", reference, got.Code)
+					}
+					continue
+				}
 				if parsed.IsAbs() || !fs.ValidPath(parsed.Path) || !strings.HasPrefix(parsed.Path, "assets/") {
 					t.Fatalf("nonportable asset reference %q", reference)
 				}

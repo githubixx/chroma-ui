@@ -15,13 +15,14 @@ import (
 )
 
 var coreAssetTypes = map[string]string{
-	"/css/base.css": "text/css; charset=utf-8",
-	"/js/theme.js":  "text/javascript; charset=utf-8",
-	"/js/menu.js":   "text/javascript; charset=utf-8",
-	"/js/select.js": "text/javascript; charset=utf-8",
+	"/fonts/NOTICES.txt": "text/plain; charset=utf-8",
+	"/css/base.css":      "text/css; charset=utf-8",
+	"/js/theme.js":       "text/javascript; charset=utf-8",
+	"/js/menu.js":        "text/javascript; charset=utf-8",
+	"/js/select.js":      "text/javascript; charset=utf-8",
 }
 
-// Handler serves shared CSS/JavaScript, /themes/<id>/theme.css, and public
+// Handler serves shared CSS/JavaScript and fonts, /themes/<id>/theme.css, and public
 // image/font files beneath /themes/<id>/assets/.
 // Mount it with http.StripPrefix for a custom URL prefix.
 // It deliberately exposes neither metadata nor directory listings.
@@ -39,6 +40,18 @@ func (c *Catalog) Handler(logger *slog.Logger) http.Handler {
 		var files fs.FS = assets
 		id, file := "", "assets"+r.URL.Path
 		contentType, shared := coreAssetTypes[r.URL.Path]
+		if !shared {
+			name, ok := strings.CutPrefix(r.URL.Path, "/fonts/")
+			if ok && fs.ValidPath(name) && !strings.ContainsAny(name, "\\\x00") {
+				family, filename, hasFamily := strings.Cut(name, "/")
+				if hasFamily && family != "" && !strings.HasPrefix(family, ".") &&
+					filename != "" && !strings.Contains(filename, "/") &&
+					!strings.HasPrefix(filename, ".") {
+					contentType = fontType(filename)
+					shared = contentType != ""
+				}
+			}
+		}
 		if !shared {
 			name, ok := strings.CutPrefix(r.URL.Path, "/themes/")
 			if !ok || !fs.ValidPath(name) || strings.ContainsAny(name, "\\\x00") {
@@ -103,6 +116,13 @@ func publicThemeType(name string) string {
 		return "image/svg+xml"
 	case ".ico":
 		return "image/vnd.microsoft.icon"
+	default:
+		return fontType(name)
+	}
+}
+
+func fontType(name string) string {
+	switch path.Ext(name) {
 	case ".woff":
 		return "font/woff"
 	case ".woff2":

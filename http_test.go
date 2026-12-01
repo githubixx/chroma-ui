@@ -4,6 +4,9 @@ package chromaui
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"log/slog"
@@ -198,6 +201,83 @@ func TestHTTPCoreAssets(t *testing.T) {
 	for _, path := range []string{"/css/", "/js/", "/templates/header.html", "/assets/js/menu.js", "/js/../templates/header.html", "/js/unknown.js"} {
 		if got := response(handler, http.MethodGet, path); got.Code != http.StatusNotFound {
 			t.Errorf("private/nonexistent core path %q exposed: %d", path, got.Code)
+		}
+	}
+}
+
+func TestBundledFonts(t *testing.T) {
+	data, err := os.ReadFile("test/e2e/resources.lock.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var resources map[string]struct {
+		SHA256      string `json:"sha256"`
+		Asset       string `json:"asset"`
+		ContentType string `json:"contentType"`
+	}
+	if err := json.Unmarshal(data, &resources); err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	mux.Handle("/nested/ui/", http.StripPrefix("/nested/ui", newCatalog(t, nil).Handler(nil)))
+	verified := make(map[string]bool)
+	for source, resource := range resources {
+		if !strings.HasPrefix(resource.ContentType, "font/") {
+			continue
+		}
+		if !fs.ValidPath(resource.Asset) || verified[resource.Asset] {
+			t.Fatalf("invalid or duplicate asset for %s: %q", source, resource.Asset)
+		}
+		asset := "/nested/ui/fonts/" + resource.Asset
+		got := response(mux, http.MethodGet, asset)
+		if got.Code != http.StatusOK || got.Header().Get("Content-Type") != resource.ContentType {
+			t.Fatalf("%s: status %d, headers %v", asset, got.Code, got.Header())
+		}
+		sum := sha256.Sum256(got.Body.Bytes())
+		if hex.EncodeToString(sum[:]) != resource.SHA256 {
+			t.Errorf("%s differs from locked upstream font", asset)
+		}
+		verified[resource.Asset] = true
+	}
+	embedded, err := fs.Glob(assets, "assets/fonts/*/*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range embedded {
+		if fontType(file) != "" && !verified[strings.TrimPrefix(file, "assets/fonts/")] {
+			t.Errorf("unverified embedded font: %s", file)
+		}
+	}
+	for _, path := range []string{
+		"/nested/ui/fonts/", "/nested/ui/fonts/licenses/inter/OFL.txt",
+		"/nested/ui/fonts/inter/.hidden.woff2", "/nested/ui/fonts/inter/%2e%2e/inter/a.woff2",
+		"/nested/ui/fonts/inter/nested/a.woff2", "/nested/ui/fonts/inter/missing.woff2",
+	} {
+		if got := response(mux, http.MethodGet, path); got.Code != http.StatusNotFound {
+			t.Errorf("%s: got status %d", path, got.Code)
+		}
+	}
+}
+
+func TestFontNoticesAtCustomMount(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.Handle("/nested/ui/", http.StripPrefix("/nested/ui", newCatalog(t, nil).Handler(nil)))
+	got := response(mux, http.MethodGet, "/nested/ui/fonts/NOTICES.txt")
+	if got.Code != http.StatusOK || got.Header().Get("Content-Type") != "text/plain; charset=utf-8" {
+		t.Fatalf("font notices: status %d, headers %v", got.Code, got.Header())
+	}
+	files, err := fs.Glob(assets, "assets/fonts/licenses/*/*.txt")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("finding font notices: %v (%d files)", err, len(files))
+	}
+	for _, file := range files {
+		data, err := assets.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := strings.TrimSpace(strings.ReplaceAll(string(data), "\r\n", "\n"))
+		if !strings.Contains(got.Body.String(), text) {
+			t.Errorf("public font notices missing %s", file)
 		}
 	}
 }

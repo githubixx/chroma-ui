@@ -51,6 +51,29 @@
   layouts, System mode, and usable native controls without JavaScript. Optional
   helpers must not take ownership of consumer persistence or application policy.
 
+### Fonts for all bundled themes
+
+- Prefer a system font stack or reuse a family in [assets/fonts/](assets/fonts/).
+  Check which faces [base.css](assets/css/base.css) already declares. Declare
+  any additional faces in the theme stylesheet with mount-relative URLs
+  (e.g. `../../fonts/<family>/<file>`). Never load fonts or CSS from a CDN
+  at runtime.
+- Before adding or replacing a font, verify that its license permits both
+  web serving and redistribution with application binaries. Pin the upstream
+  release or commit. For OFL fonts with Reserved Font Names, use the author's
+  unchanged distribution files; a CDN subset is not necessarily an original.
+  If provenance or permissions are unclear, use an existing family instead.
+- Store each binary once. Record its source URL, local asset path, MIME type,
+  and SHA-256 in [resources.lock.json](test/e2e/resources.lock.json). Preserve
+  upstream license text, copyright notices (including notices in the binary),
+  and accompanying font logs in [licenses/](assets/fonts/licenses/). Update
+  [NOTICES.txt](assets/fonts/NOTICES.txt) and the [README attribution](README.md#license-and-attribution).
+- Extend the [browser font-loading test](test/e2e/showcase.spec.mjs) for new
+  faces: verify actual loading under the showcase mount, not just the computed
+  family name. Run the font and notice checks in [http_test.go](http_test.go).
+  When replacing a font, compare glyph coverage, weights, styles, and
+  desktop/mobile screenshots; flag visible differences before updating previews.
+
 ### Bitmap-driven themes
 
 - Keep 9-slice `::before`/`::after` `border-image` frames inside the element
@@ -63,9 +86,6 @@
   explicitly set an opaque `background-color` on `.custom-select-dropdown` and
   `.nav-burger-menu`, and an opaque high-contrast (`>= 4.5:1`) background on
   `.custom-select-option.selected`.
-- Prefer fonts already loaded by [base.css](assets/css/base.css) or hash-locked
-  in [resources.lock.json](test/e2e/resources.lock.json) unless deliberately
-  updating the lockfile.
 - When adding a bundled bitmap theme, update [catalog_test.go](catalog_test.go),
   [example_test.go](example_test.go), [themes_test.go](themes_test.go)
   (SHA-256 fingerprints and whole-override artwork isolation),
@@ -98,8 +118,8 @@
   and Chromium/Firefox as appropriate. Inspect representative screenshots;
   computed colors alone do not prove visible borders, SVG strokes, corner
   decorations, dropdown opacity, or text contrast.
-- Keep hash-locked external resources and original artwork fingerprints intact.
-  Resource updates must be deliberate and reviewed, not silent font fallbacks.
+- Keep bundled font hashes and original artwork fingerprints intact unless
+  deliberately updating the corresponding assets.
 - If testing a consumer checkout, use an external Go workspace. Preserve its
   approved visual baselines; do not refresh consumer screenshots without
   explicit approval. A workspace build does not prove standalone release

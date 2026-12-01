@@ -1,23 +1,13 @@
 import { test as base, expect } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-
-const resourceRoot = path.resolve(import.meta.dirname, '../../.cache/e2e-resources');
-const resources = JSON.parse(await readFile(new URL('./resources.lock.json', import.meta.url), 'utf8'));
 async function routeResources(target, errors) {
-    await target.route('https://**/*', async route => {
+    await target.route('**/*', async route => {
         const url = new URL(route.request().url()).href;
-        const resource = resources[url];
-        if (!resource) {
-            errors.push(`Unregistered external resource: ${url}`);
+        if (new URL(url).origin === 'http://127.0.0.1:18764') {
+            await route.continue();
+        } else {
+            errors.push(`Unexpected external resource: ${url}`);
             await route.abort('blockedbyclient');
-            return;
         }
-        await route.fulfill({
-            contentType: resource.contentType,
-            body: await readFile(path.join(resourceRoot, resource.sha256)),
-            headers: { 'access-control-allow-origin': '*' },
-        });
     });
 }
 const test = base.extend({
@@ -85,6 +75,35 @@ const themes = [
     { id: 'crt-starfield-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
     { id: 'tactile-cyan-1', font: 'Manrope', radius: 1, scheme: 'dark' },
 ];
+
+test('bundled fonts load locally for all families and variants', async ({ page }) => {
+    const cases = [
+        ['light', ['400 16px Inter', '700 16px Space Grotesk', '600 16px Rajdhani', '600 16px Orbitron']],
+        ['spaceship-2', ['900 16px Orbitron', '400 16px Share Tech Mono']],
+        ['retro-arcade', ['400 16px "Press Start 2P"', '400 16px VT323']],
+        ['metal-1', ['600 16px Barlow Condensed', '400 16px Michroma']],
+        ['mantle-1', ['700 16px Cormorant Garamond']],
+        ['golden-moon', ['700 16px Cinzel', '600 16px Lora', 'italic 400 16px Lora']],
+        ['cartoon-1', ['700 16px Fredoka']],
+        ['aurora-glass-1', ['700 16px Manrope', '700 16px Sora']],
+    ];
+    const requests = [];
+    page.on('request', request => {
+        if (request.resourceType() === 'font') requests.push(request.url());
+    });
+    for (const [theme, fonts] of cases) {
+        await open(page, `?theme=${theme}`);
+        for (const font of fonts) {
+            const loaded = await page.evaluate(async font => {
+                const faces = await document.fonts.load(font, 'AaéΩЖ');
+                return faces.length > 0 && faces.every(face => face.status === 'loaded');
+            }, font);
+            expect(loaded, `${theme}: ${font}`).toBeTruthy();
+        }
+    }
+    expect(requests.length).toBeGreaterThan(0);
+    expect(requests.every(url => url.startsWith('http://127.0.0.1:18764/demo/skin/fonts/'))).toBeTruthy();
+});
 
 async function expectPagerLayout(page) {
     const pagers = page.locator('.ui-pager');
