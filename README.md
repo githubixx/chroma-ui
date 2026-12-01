@@ -68,7 +68,7 @@ mux := http.NewServeMux()
 mux.Handle("/ui/", http.StripPrefix("/ui", catalog.Handler(logger)))
 ```
 
-This exposes shared assets, `/ui/themes/<id>/theme.css`, and each theme's
+This exposes shared assets including `/ui/fonts/`, `/ui/themes/<id>/theme.css`, and each theme's
 `assets/` files.
 Render the selected ID on the document root:
 
@@ -103,8 +103,8 @@ catalog theme. An explicit server-rendered theme is never replaced by the
 bootstrap. `data-theme-default` optionally supplies an explicit server fallback;
 if used, include that theme's stylesheet too. Omitted or `system` defaults
 leave `data-theme` unset. The helpers never persist a selection in cookies or
-local storage. Google Fonts imports remain unchanged and require network
-access in production.
+local storage. The bundled themes use locally served fonts and do not request
+Google Fonts at runtime.
 
 Catalog metadata includes `Theme.Bundled`, which identifies the selected source
 after whole-theme overrides are applied. Applications can use it to gate
@@ -402,9 +402,10 @@ they need a consistent on-disk update.
 
 - Mount below a prefix with the standard library's `http.StripPrefix`.
 - Only `GET` and `HEAD` are supported.
-- Public paths are `/themes/<id>/theme.css` and image/font files inside
-  `/themes/<id>/assets/`, plus `/css/base.css`, `/js/theme.js`, `/js/menu.js`,
-  and `/js/select.js`.
+- The handler serves `/css/base.css`, `/js/theme.js`, `/js/menu.js`, and
+  `/js/select.js`, shared fonts at `/fonts/<family>/<filename>`, and the
+  bundled license notices at `/fonts/NOTICES.txt`. Each theme exposes
+  `/themes/<id>/theme.css` and image/font files under `/themes/<id>/assets/`.
 - Supported asset extensions: `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`,
   `.avif`, `.svg`, `.ico`, `.woff`, `.woff2`, `.ttf`, `.otf`.
 - Metadata, hidden paths, other file types, and directory listings are not
@@ -435,6 +436,12 @@ pointer selects, reset/validation, dynamic fragments, single change handling,
 and no-JavaScript fallback. These are library behavior/layout tests; consumers
 remain responsible for testing their own application integration.
 
+CI runs on pull requests and pushes to `master`, not on feature-branch pushes.
+GitHub Actions runs one job per browser so Chromium and Firefox can finish
+in parallel. Each job keeps a single Playwright worker, has a 30-minute
+timeout, and uploads its own report even if the other browser fails.
+The local command above still runs both browsers.
+
 The matrix covers both sample applications at 1440px and 390px for every
 bundled theme. Open-list checks compare pixels while changing the panels
 underneath, check selected-text contrast, scroll to and click the last option,
@@ -444,18 +451,12 @@ Item-state checks verify semantic border hues, distinguish default from active,
 and inspect rendered SVG frames. Spaceship variants additionally verify all
 four rendered state-border edges and matching HUD corner decorations.
 
-Actual Google Fonts resources are hash-locked in
-`test/e2e/resources.lock.json`; browser HTTPS requests are fulfilled from a
-verified test-only cache. Missing/unregistered resources fail tests. Reports,
+The original Google Fonts CSS fingerprints and the download URLs, local paths
+and SHA-256 fingerprints of the shipped fonts are recorded in
+[`test/e2e/resources.lock.json`](test/e2e/resources.lock.json). Go tests verify the bundled font
+files against that record; browser tests reject external requests. Reports,
 screenshots, and traces go to ignored `test-results/` and `playwright-report/`.
-To deliberately update font resources, use Node.js 22+:
-
-```sh
-npm run test:e2e:resources:update
-```
-
-Review the lock changes before accepting them. Do not replace fonts with
-silent system-font fallbacks. Browser selectors can be passed to the runner,
+Browser selectors can be passed to the runner,
 for example `bash scripts/test-e2e.sh --project=firefox`.
 
 Develop against a local checkout with an external Go workspace, not a
@@ -465,3 +466,25 @@ published revision; do not invent a release version.
 ## License and attribution
 
 GPL-3.0-or-later; see [LICENSE](LICENSE).
+Bundled fonts are separately licensed under the SIL Open Font License 1.1.
+Distribute [the font notices](assets/fonts/NOTICES.txt) with binary packages.
+The same file is embedded and served as `fonts/NOTICES.txt` relative to the
+asset mount (for example, `/ui/fonts/NOTICES.txt`); applications can link to
+it from their own licensing information. It contains the [per-family notices
+and font logs](assets/fonts/licenses/), including the copyright years in the
+Inter and Manrope binaries as well as those in the upstream license files.
+
+Four families with reserved names use unchanged original distribution files,
+not subsets from the Google Fonts API:
+
+| Family | Binary source |
+| --- | --- |
+| Lora | Cyreal's [3.008 variable fonts](https://github.com/cyrealtype/Lora-Cyrillic/tree/403b1a66ca2e79f81d749c5299559e168591a4df/fonts/variable), regular and italic |
+| Orbitron | The League of Moveable Type's [Light, Medium, Bold and Black TTFs](https://github.com/theleagueof/orbitron/tree/13e6a5222aa6818d81c9acd27edd701a2d744152); these are static weights, not the later variable-font fork |
+| Press Start 2P | CodeMan38's [2.14 release](https://github.com/codeman38/PressStart2P/releases/tag/2.14), the `PressStart2P.ttf` member of the release ZIP |
+| Share Tech Mono | Carrois's [1.002 OTF](https://github.com/googlefonts/googlefontdirectory-hg/blob/66f8f416831af7167a8ae3240c4677c87f4909c2/ofl/sharetechmono/src/ShareTechMono-Regular.otf) archived with the original FontLab source |
+
+These are not all the same revisions as the former API builds. Orbitron's
+static weights can change heading width and line breaks. The original Press
+Start 2P and Orbitron releases also lack some characters covered by the API
+builds, so the browser uses the theme's fallback fonts for those characters.

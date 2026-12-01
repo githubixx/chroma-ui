@@ -9,8 +9,6 @@ FROM mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d6
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
-COPY test/e2e/resources.mjs test/e2e/resources.lock.json ./test/e2e/
-RUN npm run test:e2e:resources
 COPY --from=builder /showcase /usr/local/bin/chroma-showcase
 COPY playwright.config.mjs ./
 COPY test/e2e/*.spec.mjs ./test/e2e/
