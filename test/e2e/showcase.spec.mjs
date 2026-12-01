@@ -262,6 +262,11 @@ for (const app of ['memory', 'mail']) {
                 await expect(page.getByRole('button', { name: app === 'memory' ? 'Create memory' : 'Create mailbox' })).toBeVisible();
                 expect(await page.locator('html').getAttribute('data-theme')).toBe(theme.id);
                 await expect(page.locator('html')).toHaveCSS('color-scheme', theme.scheme);
+                if (app === 'memory') {
+                    // Capture the sticky header before element screenshots scroll the page.
+                    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+                    await page.screenshot({ path: testInfo.outputPath('showcase.png'), fullPage: true });
+                }
                 const viewport = await page.evaluate(() => ({
                     content: document.documentElement.scrollWidth, available: document.documentElement.clientWidth,
                 }));
@@ -303,9 +308,6 @@ for (const app of ['memory', 'mail']) {
                 expect(Math.abs(bar.width / track.width - 0.65)).toBeLessThan(0.02);
                 expect(await page.locator('.data-table th').first().evaluate(element => parseFloat(getComputedStyle(element).paddingLeft))).toBeGreaterThan(1);
                 await expectPagerLayout(page);
-                if (app === 'memory') {
-                    await page.screenshot({ path: testInfo.outputPath('showcase.png'), fullPage: true });
-                }
                 const menu = page.getByLabel('Navigate', { exact: true });
                 await menu.click();
                 await expect(page.locator('.nav-burger-menu a').first()).toBeVisible();
