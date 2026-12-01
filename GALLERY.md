@@ -80,6 +80,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the mantle-1 theme](screenshots/mantle-1.png)
 
+## matrix-1
+
+![Memory Desk with the matrix-1 theme](screenshots/matrix-1.png)
+
 ## metal-1
 
 ![Memory Desk with the metal-1 theme](screenshots/metal-1.png)

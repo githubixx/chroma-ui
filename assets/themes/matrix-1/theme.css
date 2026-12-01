@@ -1,0 +1,598 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Matrix 1 Theme - chroma-ui
+ * Glossy obsidian-and-emerald bitmap theme with two-layer animated Matrix
+ * digital rain, cyber-noir patent-leather backdrop artwork, 9-slice luminous
+ * HUD frames, and lacquered liquid-glass controls.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
+:root[data-theme="matrix-1"] {
+    --font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Orbitron', 'Share Tech Mono', 'Space Grotesk', sans-serif;
+    --font-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --primary-color: #22e56b;
+    --primary-hover: #5cff9a;
+    --secondary-color: #82a392;
+    --success-color: #22e56b;
+    --danger-color: #ff5264;
+    --warning-color: #f5b942;
+
+    --bg-color: #020604;
+    --bg-image: url('assets/canvas-desktop.webp');
+    --bg-image-size: cover;
+    --bg-image-position: center top;
+    --bg-image-repeat: no-repeat;
+
+    --surface-color: linear-gradient(180deg, rgba(6, 18, 12, 0.58) 0%, rgba(3, 9, 6, 0.68) 100%);
+    --surface-hover: rgba(34, 229, 107, 0.09);
+    --text-color: #e6fff0;
+    --text-muted: #9ac2ac;
+    --border-color: rgba(46, 232, 122, 0.28);
+
+    --shadow:
+        0 14px 36px rgba(0, 4, 2, 0.72),
+        inset 0 1px 0 rgba(190, 255, 218, 0.22);
+    --shadow-lg:
+        0 20px 48px rgba(0, 4, 2, 0.82),
+        0 0 28px rgba(34, 229, 107, 0.18),
+        inset 0 1px 0 rgba(205, 255, 226, 0.34);
+    --recess-shadow:
+        inset 0 2px 10px rgba(0, 4, 2, 0.88),
+        inset 0 0 0 1px rgba(46, 232, 122, 0.14);
+
+    --nav-active-bg: linear-gradient(180deg, rgba(34, 229, 107, 0.24) 0%, rgba(16, 120, 58, 0.10) 100%);
+    --nav-active-border: rgba(92, 255, 154, 0.68);
+    --nav-active-shadow:
+        inset 0 -2px 0 #22e56b,
+        0 0 16px rgba(34, 229, 107, 0.28);
+
+    --menu-scrim-color: rgba(1, 6, 3, 0.82);
+    --menu-scrim-padding: 14px;
+    --radius: 0.35rem;
+    --spacing: 1rem;
+
+    --matrix-rain-far: url('assets/rain-far.webp');
+    --matrix-rain-near: url('assets/rain-near.webp');
+    --matrix-panel-surface: url('assets/panel-surface.webp');
+    --matrix-panel-frame: url('assets/panel-frame.webp');
+    --matrix-control-primary: url('assets/control-primary.webp');
+    --matrix-control-secondary: url('assets/control-secondary.webp');
+    --matrix-field-recess: url('assets/field-recess.webp');
+    --matrix-gloss-sheen:
+        linear-gradient(180deg, rgba(215, 255, 232, 0.18) 0%, rgba(120, 255, 178, 0.04) 44%, rgba(0, 0, 0, 0.34) 50%, transparent 100%);
+
+    color-scheme: dark;
+}
+
+/* Consume theme-relative artwork inside the theme stylesheet for mount-prefix portability. */
+:root[data-theme="matrix-1"] body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image-selected, var(--bg-image));
+    background-size: var(--bg-image-size);
+    background-position: var(--bg-image-position);
+    background-repeat: var(--bg-image-repeat);
+    background-attachment: fixed;
+    color: var(--text-color);
+}
+
+/* Two-layer parallax animated Matrix digital rain */
+:root[data-theme="matrix-1"] body::before,
+:root[data-theme="matrix-1"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: repeat;
+    background-size: 512px 1024px;
+    will-change: background-position;
+}
+
+:root[data-theme="matrix-1"] body::before {
+    background-image: var(--matrix-rain-far);
+    opacity: 0.72;
+    animation: matrix-rain-far 22s linear infinite;
+}
+
+:root[data-theme="matrix-1"] body::after {
+    background-image: var(--matrix-rain-near);
+    opacity: 0.88;
+    animation: matrix-rain-near 11s linear infinite;
+}
+
+@keyframes matrix-rain-far {
+    from { background-position: 0 0; }
+    to { background-position: 0 1024px; }
+}
+
+@keyframes matrix-rain-near {
+    from { background-position: 128px 0; }
+    to { background-position: 128px 1024px; }
+}
+
+:root[data-theme="matrix-1"] main.container,
+:root[data-theme="matrix-1"] footer {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="matrix-1"] {
+        --bg-image: url('assets/canvas-mobile.webp');
+    }
+
+    :root[data-theme="matrix-1"] body {
+        background-attachment: scroll;
+    }
+
+    :root[data-theme="matrix-1"] body::before {
+        opacity: 0.56;
+    }
+
+    :root[data-theme="matrix-1"] body::after {
+        opacity: 0.72;
+    }
+}
+
+/* Glossy obsidian-glass HUD header with glowing emerald rail */
+:root[data-theme="matrix-1"] header {
+    background-color: rgba(3, 10, 6, 0.64);
+    background-image:
+        linear-gradient(90deg, transparent 0%, rgba(34, 229, 107, 0.36) 18%, rgba(135, 255, 184, 0.82) 50%, rgba(34, 229, 107, 0.36) 82%, transparent 100%),
+        linear-gradient(180deg, rgba(160, 255, 200, 0.12) 0%, rgba(4, 14, 9, 0.62) 48%, rgba(2, 7, 4, 0.74) 100%);
+    background-size: 100% 1px, 100% 100%;
+    background-position: bottom center, top center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(46, 232, 122, 0.24);
+    box-shadow:
+        0 12px 32px rgba(0, 4, 2, 0.72),
+        0 1px 18px rgba(34, 229, 107, 0.14);
+    backdrop-filter: blur(8px);
+}
+
+:root[data-theme="matrix-1"] h1,
+:root[data-theme="matrix-1"] h2,
+:root[data-theme="matrix-1"] h3,
+:root[data-theme="matrix-1"] .nav-brand h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ebfff3;
+    text-shadow:
+        0 0 14px rgba(34, 229, 107, 0.34),
+        0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-theme="matrix-1"] h2 {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(46, 232, 122, 0.24);
+}
+
+:root[data-theme="matrix-1"] a {
+    color: #62ff9e;
+    text-shadow: 0 1px 6px rgba(0, 6, 3, 0.9);
+}
+
+:root[data-theme="matrix-1"] a:hover {
+    color: #b0ffce;
+}
+
+:root[data-theme="matrix-1"] .nav-brand h1 a,
+:root[data-theme="matrix-1"] .nav-brand h1 a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+:root[data-theme="matrix-1"] .nav-links a {
+    color: #c4e8d2;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.92rem;
+    transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+:root[data-theme="matrix-1"] .nav-links a:hover {
+    color: #f0fff6;
+    background: rgba(34, 229, 107, 0.12);
+    border-color: rgba(74, 245, 142, 0.38);
+}
+
+:root[data-theme="matrix-1"] .nav-links a.active,
+:root[data-theme="matrix-1"] .nav-links a[aria-current="page"] {
+    color: #f4fff8;
+}
+
+/* Glossy translucent obsidian-emerald panels with 9-slice luminous HUD frames */
+:root[data-theme="matrix-1"] :is(.card, .panel, .toolbar) {
+    position: relative;
+    background-color: rgba(4, 12, 8, 0.38);
+    background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(110, 255, 170, 0.16) 0%, transparent 56%),
+        var(--matrix-panel-surface);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid rgba(46, 232, 122, 0.24);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(4px);
+}
+
+:root[data-theme="matrix-1"] :is(.card, .panel, .toolbar)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 16px solid transparent;
+    border-image: var(--matrix-panel-frame) 32 / 16px stretch;
+    pointer-events: none;
+    opacity: 0.94;
+}
+
+:root[data-theme="matrix-1"] .card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Recessed glossy terminal input slots */
+:root[data-theme="matrix-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+) {
+    color: var(--text-color);
+    background-color: rgba(2, 8, 5, 0.80);
+    background-image: var(--matrix-field-recess);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(46, 232, 122, 0.24);
+    border-bottom-color: rgba(74, 245, 142, 0.56);
+    border-radius: 0.25rem;
+    box-shadow: var(--recess-shadow);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+:root[data-theme="matrix-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+):hover:not(:disabled) {
+    border-color: rgba(74, 245, 142, 0.44);
+    border-bottom-color: rgba(145, 255, 190, 0.82);
+}
+
+:root[data-theme="matrix-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    .custom-select-trigger
+):focus-visible,
+:root[data-theme="matrix-1"] :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea
+):focus {
+    outline: 2px solid #5cff9a;
+    outline-offset: 2px;
+    border-color: rgba(92, 255, 154, 0.78);
+    box-shadow:
+        var(--recess-shadow),
+        0 0 16px rgba(34, 229, 107, 0.30);
+}
+
+:root[data-theme="matrix-1"] select option {
+    background-color: #06100b;
+    color: var(--text-color);
+}
+
+:root[data-theme="matrix-1"] :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--primary-color);
+}
+
+/* Custom select dropdown & burger menu: opaque obsidian-emerald surface */
+:root[data-theme="matrix-1"] .custom-select-dropdown,
+:root[data-theme="matrix-1"] .nav-burger-menu {
+    background-color: #050d08;
+    background-image: linear-gradient(180deg, rgba(46, 232, 122, 0.10) 0%, #050d08 32%, #030805 100%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(74, 245, 142, 0.54);
+    border-radius: var(--radius);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 24px rgba(34, 229, 107, 0.18);
+}
+
+:root[data-theme="matrix-1"] .custom-select-option {
+    color: var(--text-color);
+}
+
+:root[data-theme="matrix-1"] .custom-select-option:hover:not([aria-disabled="true"]),
+:root[data-theme="matrix-1"] .custom-select-option.is-active:not([aria-disabled="true"]) {
+    background: #0b2617;
+    color: #f4fff8;
+}
+
+:root[data-theme="matrix-1"] .custom-select-option.selected,
+:root[data-theme="matrix-1"] .custom-select-option[aria-selected="true"] {
+    background: #0e4226;
+    color: #f4fff8;
+    box-shadow: inset 2px 0 0 #22e56b;
+}
+
+:root[data-theme="matrix-1"] .custom-select-option[aria-disabled="true"] {
+    color: rgba(154, 194, 172, 0.45);
+}
+
+/* Glossy lacquered buttons */
+:root[data-theme="matrix-1"] .btn {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 0.25rem;
+    transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+
+:root[data-theme="matrix-1"] .btn:focus-visible,
+:root[data-theme="matrix-1"] .nav-burger-button:focus-visible {
+    outline: 2px solid #5cff9a;
+    outline-offset: 2px;
+}
+
+:root[data-theme="matrix-1"] .btn-primary {
+    color: #03150a;
+    font-weight: 700;
+    background-color: #1cd160;
+    background-image: var(--matrix-control-primary);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(180, 255, 210, 0.80);
+    box-shadow:
+        0 4px 18px rgba(34, 229, 107, 0.38),
+        inset 0 1px 0 rgba(235, 255, 244, 0.72),
+        inset 0 -1px 2px rgba(0, 32, 14, 0.45);
+    text-shadow: 0 1px 0 rgba(190, 255, 218, 0.45);
+}
+
+:root[data-theme="matrix-1"] .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow:
+        0 6px 26px rgba(34, 229, 107, 0.54),
+        inset 0 1px 0 rgba(245, 255, 250, 0.85);
+}
+
+:root[data-theme="matrix-1"] .btn-secondary,
+:root[data-theme="matrix-1"] .nav-burger-button {
+    color: #e6fff0;
+    background-color: rgba(6, 16, 10, 0.84);
+    background-image: var(--matrix-control-secondary);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(74, 245, 142, 0.42);
+    box-shadow:
+        0 4px 14px rgba(0, 4, 2, 0.60),
+        inset 0 1px 0 rgba(195, 255, 220, 0.34),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-theme="matrix-1"] .btn-secondary:hover:not(:disabled),
+:root[data-theme="matrix-1"] .nav-burger-button:hover:not(:disabled) {
+    color: #ffffff;
+    border-color: rgba(135, 255, 184, 0.78);
+    box-shadow:
+        0 6px 20px rgba(0, 4, 2, 0.72),
+        0 0 16px rgba(34, 229, 107, 0.26),
+        inset 0 1px 0 rgba(215, 255, 232, 0.48);
+}
+
+:root[data-theme="matrix-1"] .btn-danger {
+    color: #ffe8eb;
+    background-color: rgba(64, 12, 20, 0.86);
+    background-image:
+        var(--matrix-gloss-sheen),
+        linear-gradient(180deg, rgba(255, 82, 100, 0.34) 0%, rgba(115, 14, 28, 0.66) 100%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255, 96, 114, 0.72);
+    box-shadow:
+        0 4px 16px rgba(255, 82, 100, 0.26),
+        inset 0 1px 0 rgba(255, 205, 212, 0.42);
+}
+
+:root[data-theme="matrix-1"] .btn-danger:hover:not(:disabled) {
+    border-color: rgba(255, 138, 150, 0.92);
+    box-shadow: 0 6px 22px rgba(255, 82, 100, 0.40);
+}
+
+:root[data-theme="matrix-1"] :is(.btn, input, select, textarea, .custom-select-trigger):disabled,
+:root[data-theme="matrix-1"] .custom-select-trigger[aria-disabled="true"] {
+    opacity: 0.44;
+    filter: saturate(0.45);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Glossy etched badges */
+:root[data-theme="matrix-1"] .badge {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #aefccc;
+    background-color: rgba(6, 18, 11, 0.84);
+    background-image: var(--matrix-control-secondary);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(74, 245, 142, 0.48);
+    border-radius: 0.25rem;
+    box-shadow: inset 0 1px 0 rgba(190, 255, 218, 0.26);
+}
+
+/* Generic item list with semantic item-state color contract.
+ * Default uses neutral smoked slate-chrome so it stays clearly distinct from green .is-active.
+ */
+:root[data-theme="matrix-1"] .ui-item {
+    position: relative;
+    background-color: rgba(10, 14, 16, 0.48);
+    background-image:
+        linear-gradient(180deg, rgba(215, 232, 238, 0.08) 0%, transparent 45%),
+        var(--matrix-panel-surface);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid rgba(154, 182, 188, 0.34);
+    border-left: 3px solid rgba(170, 198, 204, 0.62);
+    border-radius: 0.25rem;
+    box-shadow: inset 0 1px 0 rgba(215, 235, 240, 0.12);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+:root[data-theme="matrix-1"] .ui-item.is-active {
+    background-color: rgba(6, 26, 14, 0.54);
+    background-image:
+        linear-gradient(90deg, rgba(34, 229, 107, 0.22) 0%, rgba(4, 16, 9, 0.12) 55%),
+        var(--matrix-panel-surface);
+    border-color: rgba(34, 229, 107, 0.62);
+    border-left: 3px solid #22e56b;
+    box-shadow:
+        0 0 18px rgba(34, 229, 107, 0.18),
+        inset 0 1px 0 rgba(150, 255, 192, 0.24);
+}
+
+:root[data-theme="matrix-1"] .ui-item.is-warning {
+    background-color: rgba(28, 20, 6, 0.54);
+    background-image:
+        linear-gradient(90deg, rgba(245, 185, 66, 0.22) 0%, rgba(16, 12, 4, 0.12) 55%),
+        var(--matrix-panel-surface);
+    border-color: rgba(245, 185, 66, 0.64);
+    border-left: 3px solid #f5b942;
+    box-shadow:
+        0 0 18px rgba(245, 185, 66, 0.18),
+        inset 0 1px 0 rgba(255, 226, 150, 0.24);
+}
+
+:root[data-theme="matrix-1"] .ui-item.is-error {
+    background-color: rgba(30, 8, 12, 0.54);
+    background-image:
+        linear-gradient(90deg, rgba(255, 82, 100, 0.24) 0%, rgba(18, 6, 8, 0.12) 55%),
+        var(--matrix-panel-surface);
+    border-color: rgba(255, 82, 100, 0.68);
+    border-left: 3px solid #ff5264;
+    box-shadow:
+        0 0 18px rgba(255, 82, 100, 0.20),
+        inset 0 1px 0 rgba(255, 175, 184, 0.24);
+}
+
+:root[data-theme="matrix-1"] .ui-item.is-inactive {
+    background-color: rgba(8, 12, 11, 0.36);
+    background-image: linear-gradient(90deg, rgba(148, 163, 184, 0.08) 0%, transparent 50%);
+    border-color: rgba(148, 163, 184, 0.26);
+    border-left: 3px solid rgba(148, 163, 184, 0.44);
+    color: var(--text-muted);
+    opacity: 0.62;
+    box-shadow: none;
+}
+
+:root[data-theme="matrix-1"] .ui-item.is-inactive h3 {
+    color: #93aba0;
+    text-shadow: none;
+}
+
+/* Crisp terminal data tables */
+:root[data-theme="matrix-1"] .data-table {
+    border-collapse: collapse;
+    background: transparent;
+}
+
+:root[data-theme="matrix-1"] .data-table th {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: #9ff7c0;
+    background: rgba(34, 229, 107, 0.08);
+    border-bottom: 1px solid rgba(74, 245, 142, 0.40);
+}
+
+:root[data-theme="matrix-1"] .data-table td {
+    border-bottom: 1px solid rgba(46, 232, 122, 0.16);
+}
+
+:root[data-theme="matrix-1"] .data-table tbody tr:hover {
+    background: rgba(34, 229, 107, 0.08);
+}
+
+:root[data-theme="matrix-1"] .data-table tbody tr.is-selected {
+    background: rgba(34, 229, 107, 0.18);
+}
+
+/* Glossy phosphor progress bar */
+:root[data-theme="matrix-1"] .progress {
+    background-color: rgba(2, 8, 5, 0.84);
+    background-image: var(--matrix-field-recess);
+    background-size: 100% 100%;
+    border: 1px solid rgba(46, 232, 122, 0.34);
+    border-radius: 0.25rem;
+    box-shadow: var(--recess-shadow);
+    overflow: hidden;
+}
+
+:root[data-theme="matrix-1"] .progress-bar {
+    background-color: #22e56b;
+    background-image: var(--matrix-control-primary);
+    background-size: 100% 100%;
+    box-shadow: 0 0 14px rgba(34, 229, 107, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="matrix-1"] body::before,
+    :root[data-theme="matrix-1"] body::after {
+        animation: none;
+    }
+
+    :root[data-theme="matrix-1"] *,
+    :root[data-theme="matrix-1"] *::before,
+    :root[data-theme="matrix-1"] *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    :root[data-theme="matrix-1"] body::before,
+    :root[data-theme="matrix-1"] body::after {
+        display: none;
+    }
+}

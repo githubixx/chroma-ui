@@ -114,6 +114,16 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"astro-visor-1/assets/astro-visor-bg.webp":                       "b44e489c9f12811cf919fc470fee4c9e187c458731f283f3f11a9495604c10f1",
 		"noir-observatory-1/theme.yaml":                                  "98d999e9492db7f6f92f557313e2baf86f4f50428fe1dff7612e21977e2463e7",
 		"noir-observatory-1/assets/noir-observatory-bg.webp":             "e846628852ce9229daccbc3dc6d604f79b6e0ae557d9452dd77edde8cd120d21",
+		"matrix-1/theme.yaml":                                            "7a39ec448a2784481309146ae6c33996aac16a38f1cb5e8f8cede081bf60cef1",
+		"matrix-1/assets/canvas-desktop.webp":                            "fa3dd8e4ded580196b22c0543d1fedc2e9a32ba5246931fbea446ce2a6c0bef0",
+		"matrix-1/assets/canvas-mobile.webp":                             "955c13ec2c128c7fb3c3d0d686e89cdd70f13c392896319e5b57c3540f4df3be",
+		"matrix-1/assets/control-primary.webp":                           "73cec74064c14d51f4b98dfba8c4a634d62b8ea8bfe8214bfef57bac898e84f6",
+		"matrix-1/assets/control-secondary.webp":                         "613a88d9e124d815bfe0a72ec9b64904e22c7ffcef02ae22dc32abdeb06bfd85",
+		"matrix-1/assets/field-recess.webp":                              "a79d27ad1d828e4cf23c85cb4f6c90c70f229ac638b678d7f1c79a12c551de98",
+		"matrix-1/assets/panel-frame.webp":                               "27d7b6df03b6689baf4a6c6248e611a593426e828eac983c372df64039f4f287",
+		"matrix-1/assets/panel-surface.webp":                             "5d849acc19f3e7a8cb55459566ecdc4d078ef02ba9d55aa602d01bcea8d803d2",
+		"matrix-1/assets/rain-far.webp":                                  "0b88cd8a000cdb35601aeaa4cd1b348508b1dbb334ec3f97614f7260097b55ed",
+		"matrix-1/assets/rain-near.webp":                                 "84e29d337cf5d80438161c14dc7c8c073e122f2c147db7a1fa9ae8c35a407a16",
 	}
 	for _, id := range bundledIDs {
 		if _, ok := fingerprints[id+"/theme.yaml"]; !ok {
@@ -201,6 +211,7 @@ func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 		"retro-telemetry-1":     "retro-telemetry-bg.webp",
 		"astro-visor-1":         "astro-visor-bg.webp",
 		"noir-observatory-1":    "noir-observatory-bg.webp",
+		"matrix-1":              "canvas-desktop.webp",
 	} {
 		t.Run(id, func(t *testing.T) {
 			asset := "/themes/" + id + "/assets/" + artwork
