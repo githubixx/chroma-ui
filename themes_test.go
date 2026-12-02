@@ -124,6 +124,13 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"matrix-1/assets/panel-surface.webp":                             "5d849acc19f3e7a8cb55459566ecdc4d078ef02ba9d55aa602d01bcea8d803d2",
 		"matrix-1/assets/rain-far.webp":                                  "0b88cd8a000cdb35601aeaa4cd1b348508b1dbb334ec3f97614f7260097b55ed",
 		"matrix-1/assets/rain-near.webp":                                 "84e29d337cf5d80438161c14dc7c8c073e122f2c147db7a1fa9ae8c35a407a16",
+		"winter-1/theme.yaml":                                            "e23aced00615f6ffe8c685f1db15c4534b3020e62b510c556327047e9708b2ca",
+		"winter-1/assets/comet.svg":                                      "b44c47ee17e74881eecfbe98dbf8301176e767c0c5f670801b2632afcdfd36ff",
+		"winter-1/assets/night-desktop.webp":                             "66f87cc42258b8a259430320292820b299a51178bdeefdf2015d56a5975727c4",
+		"winter-1/assets/night-mobile.webp":                              "234e3a44ad46db2c5aae39f7094b8ebe9b9f5319252f569a825e2118127c1b45",
+		"winter-1/assets/snow.svg":                                       "1188a9a5ed51ed8dea97c591a3f3eeedd13c9980fe98ee9493a85b4ab62dbc54",
+		"winter-1/assets/snowman-base.webp":                              "f77bf07d594655fdef03abb83a53066d9037a8921bfa48f0dd7f23b9ada3556d",
+		"winter-1/assets/snowman.webp":                                   "9d9de457c44fc256a8a232c7dc38925fad032156b538447f3bbb680772d77762",
 	}
 	for _, id := range bundledIDs {
 		if _, ok := fingerprints[id+"/theme.yaml"]; !ok {
@@ -227,6 +234,7 @@ func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 		"astro-visor-1":         "astro-visor-bg.webp",
 		"noir-observatory-1":    "noir-observatory-bg.webp",
 		"matrix-1":              "canvas-desktop.webp",
+		"winter-1":              "night-desktop.webp",
 	} {
 		t.Run(id, func(t *testing.T) {
 			asset := "/themes/" + id + "/assets/" + artwork

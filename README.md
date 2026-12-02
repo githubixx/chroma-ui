@@ -146,6 +146,12 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `spaceship-<color>-<dark\|light>` | 20 HUD palettes with angular decorations |
 | `crt-starfield-1` | CRT/starfield artwork and restrained comet animation |
 | `tactile-cyan-1` | Dark neumorphic matte charcoal surfaces with sculpted shadows and glowing aqua-cyan LED accents |
+| `winter-1` | Glossy cranberry panels and honey-gold accents over a snowy scene with Santa, pets, a swaying snowman, and an occasional comet |
+
+Winter 1 uses locally served desktop and portrait artwork and a layered
+bitmap snowman. Its animations run without JavaScript; reduced-motion mode
+keeps the scene still and omits the comet. In portrait layouts, scroll below
+the content to see the pets and snowman unobstructed.
 
 Aurora Glass and the Leather Style themes use resolution-independent CSS
 reflections and beveled edges, with recessed form fields and raised buttons.

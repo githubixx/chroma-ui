@@ -1,0 +1,158 @@
+:root[data-theme="winter-1"] {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --primary-color: #ffcd8a;
+    --primary-hover: #ffe2b7;
+    --secondary-color: #c5b0bc;
+    --success-color: #8bd1a3;
+    --warning-color: #ffc370;
+    --danger-color: #ff8994;
+    --bg-color: #181426;
+    --surface-color: linear-gradient(165deg, rgba(80, 37, 52, 0.94), rgba(31, 21, 37, 0.9) 54%, rgba(35, 29, 49, 0.88));
+    --surface-hover: rgba(255, 205, 138, 0.12);
+    --text-color: #fff3e8;
+    --text-muted: #e2cbd2;
+    --border-color: rgba(255, 181, 135, 0.38);
+    --shadow: 0 8px 26px rgba(13, 7, 22, 0.42), inset 0 1px rgba(255, 222, 177, 0.14);
+    --shadow-lg: 0 12px 32px rgba(13, 7, 22, 0.56), inset 0 1px rgba(255, 222, 177, 0.23);
+    --nav-active-bg: rgba(255, 205, 138, 0.14);
+    --nav-active-border: #eca96e;
+    --nav-active-shadow: inset 0 1px rgba(255, 226, 189, 0.24);
+    --menu-scrim-color: rgba(26, 16, 29, 0.82);
+    --menu-scrim-padding: 20px;
+    --radius: 0.875rem;
+    --spacing: 1rem;
+    --winter-canvas: url('assets/night-desktop.webp');
+    --winter-scene-position: right center;
+    --winter-snowman-size: clamp(100px, 13vw, 220px);
+    --winter-snowman-left: 1.5vw;
+    --winter-snowman-bottom: 4vh;
+    color-scheme: dark;
+    background-color: var(--bg-color);
+}
+
+:root[data-theme="winter-1"] body {
+    background: transparent;
+}
+
+:root[data-theme="winter-1"]::before,
+:root[data-theme="winter-1"]::after,
+:root[data-theme="winter-1"] body::before,
+:root[data-theme="winter-1"] body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+
+:root[data-theme="winter-1"]::before {
+    inset: 0;
+    background: var(--winter-canvas) var(--winter-scene-position) / cover no-repeat;
+}
+
+/* The ground and bottom snowball are a separate, stationary layer. */
+:root[data-theme="winter-1"] body::before,
+:root[data-theme="winter-1"] body::after {
+    left: var(--winter-snowman-left);
+    bottom: var(--winter-snowman-bottom);
+    width: var(--winter-snowman-size);
+    aspect-ratio: 1;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="winter-1"] body::before {
+    background-image: url('assets/snowman-base.webp');
+}
+
+:root[data-theme="winter-1"] body::after {
+    background-image: url('assets/snowman.webp');
+    transform-origin: 50% 70%;
+    animation: winter-sway 5.6s ease-in-out infinite alternate;
+}
+
+/* Animate the comet on the snow layer without reserving another pseudo-element. */
+:root[data-theme="winter-1"]::after {
+    inset: 0;
+    background-image: url('assets/snow.svg'), url('assets/comet.svg');
+    background-size: 360px 360px, clamp(100px, 12vw, 190px) auto;
+    background-position: 0 0, -200px 14%;
+    background-repeat: repeat, no-repeat;
+    animation: winter-sky 28s linear infinite;
+}
+
+@keyframes winter-sky {
+    0% { background-position: 0 0, -200px 7%; }
+    12% { background-position: 43.2px 43.2px, calc(100% + 200px) 25%; }
+    100% { background-position: 360px 360px, calc(100% + 200px) 25%; }
+}
+
+@keyframes winter-sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+:root[data-theme="winter-1"] .nav-brand h1 {
+    color: var(--primary-hover);
+}
+
+:root[data-theme="winter-1"] .btn-primary {
+    background: linear-gradient(#ffe4b9, #ffc477 54%, #eaaa62);
+    border-color: #ffe0ad;
+    color: #381a23;
+}
+
+:root[data-theme="winter-1"] .btn-primary:hover {
+    background: linear-gradient(#fff0d7, #ffd599 54%, #f7bd78);
+}
+
+:root[data-theme="winter-1"] :is(.btn-success, .btn-danger, .badge),
+:root[data-theme="winter-1"] .toggle-chip-input:checked + .toggle-chip {
+    color: #251724;
+}
+
+:root[data-theme="winter-1"] :is(.custom-select-dropdown, .nav-burger-menu, .form-grid select[multiple] option) {
+    background-color: #2b1c2d;
+}
+
+:root[data-theme="winter-1"] .custom-select-option.selected {
+    background-color: #64374b;
+    color: var(--text-color);
+}
+
+:root[data-theme="winter-1"] .ui-item.is-active {
+    border-color: var(--success-color);
+}
+
+@media (max-aspect-ratio: 4/5) {
+    :root[data-theme="winter-1"] {
+        --winter-canvas: url('assets/night-mobile.webp');
+        --winter-scene-position: 68% bottom;
+        --winter-snowman-size: clamp(68px, 24vw, 120px);
+        --winter-snowman-bottom: 1vh;
+    }
+
+    :root[data-theme="winter-1"] body {
+        padding-bottom: 52svh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="winter-1"]::after,
+    :root[data-theme="winter-1"] body::after {
+        animation: none;
+    }
+}
+
+@media print {
+    :root[data-theme="winter-1"] body {
+        padding-bottom: 0;
+    }
+
+    :root[data-theme="winter-1"]::before,
+    :root[data-theme="winter-1"]::after,
+    :root[data-theme="winter-1"] body::before,
+    :root[data-theme="winter-1"] body::after {
+        display: none;
+    }
+}

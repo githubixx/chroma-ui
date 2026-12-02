@@ -25,7 +25,7 @@ var bundledIDs = []string{
 	"spaceship-mono-light", "spaceship-orange-dark", "spaceship-orange-light",
 	"spaceship-purple-dark", "spaceship-purple-light", "spaceship-red-dark",
 	"spaceship-red-light", "spaceship-yellow-dark", "spaceship-yellow-light",
-	"tactile-cyan-1",
+	"tactile-cyan-1", "winter-1",
 }
 
 func overrideTheme(id, name, css string) fstest.MapFS {

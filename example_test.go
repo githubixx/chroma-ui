@@ -69,6 +69,7 @@ func ExampleNewCatalog() {
 	// spaceship-yellow-dark
 	// spaceship-yellow-light
 	// tactile-cyan-1
+	// winter-1
 }
 
 func ExampleCatalog_Handler() {

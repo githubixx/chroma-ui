@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 44">
+  <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#f3a674" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#ffb987" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff5d5"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffd096" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffd096" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M0 4q95 13 173 25-75-16-173-25z" fill="url(#trail)"/>
+  <path d="M26 2 174 32 173 27z" fill="url(#trail)"/>
+  <circle cx="173" cy="29" r="12" fill="url(#glow)"/>
+  <circle cx="173" cy="29" r="2.5" fill="#fff5d5"/>
+</svg>
