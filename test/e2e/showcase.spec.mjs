@@ -74,6 +74,7 @@ const themes = [
     { id: 'spaceship-2', font: 'Share Tech Mono', radius: 0, scheme: 'dark', framed: true },
     { id: 'crt-starfield-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
     { id: 'tactile-cyan-1', font: 'Manrope', radius: 1, scheme: 'dark' },
+    { id: 'winter-1', font: 'Inter', radius: 0.875, scheme: 'dark' },
 ];
 
 test('bundled fonts load locally for all families and variants', async ({ page }) => {
@@ -327,7 +328,7 @@ for (const app of ['memory', 'mail']) {
                     return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)?.closest('[role="option"]') === option;
                 })).toBe(true);
                 await lastOption.click();
-                await expect(page.locator('#theme')).toHaveValue('tactile-cyan-1');
+                await expect(page.locator('#theme')).toHaveValue('winter-1');
                 expect(await page.locator('.card').first().evaluate(card => card.scrollTop)).toBe(0);
             });
         }
@@ -335,6 +336,83 @@ for (const app of ['memory', 'mail']) {
 }
 
 for (const app of ['memory', 'mail']) {
+    for (const [width, height] of [[1920, 1080], [390, 844]]) {
+        test(`${app} winter-1 artwork and motion at ${width}px`, async ({ page }, testInfo) => {
+            await page.setViewportSize({ width, height });
+            await open(page, `?app=${app}&theme=winter-1`);
+            await expect(page.locator('#theme option:checked')).toHaveText('Winter 1');
+            const readScene = () => page.evaluate(() => {
+                const layers = [
+                    [document.documentElement, '::before'],
+                    [document.documentElement, '::after'],
+                    [document.body, '::before'],
+                    [document.body, '::after'],
+                ];
+                return layers.map(([element, pseudo]) => {
+                    const style = getComputedStyle(element, pseudo);
+                    return {
+                        image: style.backgroundImage, position: style.backgroundPosition, transform: style.transform,
+                        left: style.left, bottom: style.bottom, origin: style.transformOrigin,
+                        width: parseFloat(style.width),
+                        animation: style.animationName, pointerEvents: style.pointerEvents, display: style.display,
+                    };
+                });
+            });
+            const scene = await readScene();
+            const path = '/demo/skin/themes/winter-1/assets/';
+            expect(scene[0].image).toContain(`${path}night-${width === 390 ? 'mobile' : 'desktop'}.webp`);
+            expect(scene[1].image).toContain(`${path}snow.svg`);
+            expect(scene[1].image).toContain(`${path}comet.svg`);
+            expect(scene[2].image).toContain(`${path}snowman-base.webp`);
+            expect(scene[3].image).toContain(`${path}snowman.webp`);
+            expect(scene.every(layer => layer.pointerEvents === 'none' && layer.animation === 'none')).toBe(true);
+            await page.evaluate(async images => {
+                const urls = images.flatMap(image => Array.from(image.matchAll(/url\("([^"]+)"\)/g), match => match[1]));
+                await Promise.all(urls.map(url => {
+                    const image = new Image();
+                    image.src = url;
+                    return image.decode();
+                }));
+            }, scene.map(layer => layer.image));
+            await page.screenshot({ path: testInfo.outputPath('winter-scene.png') });
+            if (width === 390) {
+                await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+                await page.screenshot({ path: testInfo.outputPath('winter-scene-portrait-end.png') });
+            }
+
+            await page.emulateMedia({ reducedMotion: 'no-preference' });
+            const seek = time => page.evaluate(time => {
+                for (const animation of document.getAnimations()) {
+                    if (animation.animationName?.startsWith('winter-')) {
+                        animation.pause();
+                        animation.currentTime = time;
+                    }
+                }
+            }, time);
+            await seek(0);
+            const [, earlySky, base, earlySnowman] = await readScene();
+            await seek(1800);
+            const [, passingSky, stationaryBase, swayingSnowman] = await readScene();
+            await seek(9000);
+            const [, quietSky] = await readScene();
+            expect(stationaryBase).toEqual(base);
+            expect(base.transform).toBe('none');
+            expect(swayingSnowman.transform).not.toBe(earlySnowman.transform);
+            const [pivotX, pivotY] = swayingSnowman.origin.split(' ').map(parseFloat);
+            expect(pivotX / swayingSnowman.width).toBeCloseTo(0.5);
+            expect(pivotY / swayingSnowman.width).toBeCloseTo(0.7);
+            const [earlySnow, earlyComet] = earlySky.position.split(', ');
+            const [passingSnow, passingComet] = passingSky.position.split(', ');
+            const [quietSnow, quietComet] = quietSky.position.split(', ');
+            expect(new Set([earlySnow, passingSnow, quietSnow]).size).toBe(3);
+            expect(earlyComet).toMatch(/^(?:calc\(0% - 200px\)|-200px) /);
+            expect(passingComet).not.toBe(earlyComet);
+            expect(quietComet).toContain('100% + 200px');
+            await page.emulateMedia({ media: 'print' });
+            expect((await readScene()).every(layer => layer.display === 'none')).toBe(true);
+        });
+    }
+
     test(`${app} pager preserves keyboard access, native boundaries and live status`, async ({ page }) => {
         await open(page, `?app=${app}&theme=light`);
         const pagers = page.locator('.ui-pager');
