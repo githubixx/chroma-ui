@@ -31,6 +31,7 @@ func ExampleNewCatalog() {
 	// gold-1
 	// golden-moon
 	// golden-orbit-1
+	// hacker-1
 	// leather-style-black-1
 	// leather-style-red-1
 	// light
