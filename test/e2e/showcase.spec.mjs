@@ -49,6 +49,7 @@ const themes = [
     { id: 'gold-1', font: 'Inter', radius: 0.35, scheme: 'dark' },
     { id: 'golden-moon', font: 'Lora', radius: 0.75, scheme: 'dark' },
     { id: 'golden-orbit-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
+    { id: 'hacker-1', font: 'Share Tech Mono', radius: 0.375, scheme: 'dark' },
     { id: 'leather-style-black-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'leather-style-red-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'lighting-1', font: 'Rajdhani', radius: 0.25, scheme: 'dark' },
@@ -608,6 +609,81 @@ async function expectOpaqueDropdown(page, dropdown) {
         });
     }
 }
+
+for (const [width, height] of [[1920, 1080], [390, 844]]) {
+    test(`hacker-1 background terminal streams loop without scripts at ${width}px`, async ({ page }, testInfo) => {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.route('**/demo/skin/js/*.js', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
+        await open(page, '?theme=hacker-1');
+        const variant = width === 390 ? 'mobile' : 'desktop';
+        const body = page.locator('body');
+        const background = await body.evaluate(element => getComputedStyle(element).backgroundImage);
+        expect(background).toContain(`/demo/skin/themes/hacker-1/assets/server-room-${variant}.webp`);
+        await expect(page.getByLabel('Theme', { exact: true })).toBeVisible();
+        await expect(page.getByLabel('Theme', { exact: true })).toHaveValue('hacker-1');
+
+        const terminal = (pseudo = '::before') => body.evaluate((element, pseudo) => {
+            const style = getComputedStyle(element, pseudo);
+            return {
+                content: style.content, animation: style.animationName, duration: style.animationDuration,
+                iterations: style.animationIterationCount, pointerEvents: style.pointerEvents, zIndex: style.zIndex,
+                position: style.position, display: style.display, clipPath: style.clipPath, opacity: style.opacity,
+            };
+        }, pseudo);
+        const stream = {
+            animation: 'hacker-terminal-stream', iterations: 'infinite', pointerEvents: 'none',
+            position: 'fixed', zIndex: '-1',
+        };
+        const first = await terminal();
+        expect(first).toMatchObject({ ...stream, content: expect.stringContaining('WEB NODE / OFFLINE'), duration: '12s' });
+        expect(Number(first.opacity)).toBeCloseTo(0.35, 2);
+        expect(first.clipPath).toMatch(/^inset\(/);
+        await expect.poll(async () => (await terminal()).clipPath).not.toBe(first.clipPath);
+        if (width === 390) {
+            expect((await terminal('::after')).display).toBe('none');
+        } else {
+            expect(await terminal('::after')).toMatchObject({ ...stream, duration: '16s' });
+        }
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        for (const pseudo of ['::before', '::after']) {
+            expect(await terminal(pseudo)).toMatchObject({ animation: 'none', clipPath: 'none', opacity: '0.35' });
+        }
+        await page.screenshot({ path: testInfo.outputPath('hacker-scene.png') });
+        await page.emulateMedia({ media: 'print' });
+        for (const pseudo of ['::before', '::after']) {
+            expect((await terminal(pseudo)).display).toBe('none');
+        }
+    });
+}
+
+test('hacker-1 repositions each desktop stream independently when it loops', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    await page.addInitScript(() => {
+        let draws = 0;
+        Math.random = () => ++draws <= 4 ? 0.25 : 0.75;
+    });
+    await open(page, '?theme=hacker-1');
+    const body = page.locator('body');
+    const offsets = () => body.evaluate(element => {
+        const left = getComputedStyle(element, '::before');
+        const right = getComputedStyle(element, '::after');
+        return { left: parseFloat(left.left), top: parseFloat(left.top), right: parseFloat(right.right), bottom: parseFloat(right.bottom) };
+    });
+    expect(await offsets()).toEqual({ left: 40.8, top: 185, right: 40.8, bottom: 162.5 });
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    for (const [pseudo, expected] of [['::before', { left: 64, top: 275 }], ['::after', { right: 64, bottom: 247.5 }]]) {
+        await body.evaluate((element, pseudoElement) => {
+            element.dispatchEvent(new AnimationEvent('animationiteration', {
+                animationName: 'hacker-terminal-stream', pseudoElement, bubbles: true,
+            }));
+        }, pseudo);
+        const position = await offsets();
+        expect(position).toMatchObject(pseudo === '::before' ? { ...expected, right: 40.8, bottom: 162.5 } :
+            { ...expected, left: 64, top: 275 });
+    }
+});
 
 for (const width of [1440, 390]) {
     for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {

@@ -1,0 +1,155 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+@font-face {
+    font-family: 'Share Tech Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../../fonts/sharetechmono/ShareTechMono-Regular.otf) format('opentype');
+}
+
+:root[data-theme="hacker-1"] {
+    --font-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--font-mono);
+    --font-display: var(--font-mono);
+
+    --primary-color: #77ded0;
+    --primary-hover: #9af4e5;
+    --secondary-color: #789696;
+    --success-color: #71d894;
+    --warning-color: #f3c26f;
+    --danger-color: #ff8c8d;
+
+    --bg-color: #041415;
+    --bg-image: url('assets/server-room-desktop.webp');
+    --hacker-scene-shade: linear-gradient(180deg, rgba(4, 20, 21, 0.16), rgba(4, 20, 21, 0.34));
+    --surface-color: linear-gradient(165deg, rgba(7, 33, 35, 0.94), rgba(4, 22, 24, 0.89));
+    --surface-hover: rgba(119, 222, 208, 0.11);
+    --text-color: #dbf5f0;
+    --text-muted: #a2c6c2;
+    --border-color: #366966;
+
+    --shadow: 0 8px 24px rgba(0, 10, 11, 0.56);
+    --shadow-lg: 0 10px 28px rgba(0, 10, 11, 0.72);
+    --recess-shadow: inset 0 2px 6px rgba(0, 10, 11, 0.72);
+    --nav-active-bg: linear-gradient(180deg, #1a4546, #0c3032);
+    --nav-active-border: #6bc7bb;
+    --nav-active-shadow: inset 0 -2px 0 #6bc7bb;
+    --menu-scrim-color: rgba(0, 12, 14, 0.72);
+    --menu-scrim-padding: 14px;
+    --radius: 0.375rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+:root[data-theme="hacker-1"] body {
+    isolation: isolate;
+    min-height: 100vh;
+    background-image:
+        linear-gradient(to right, rgba(119, 222, 208, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(119, 222, 208, 0.055) 1px, transparent 1px),
+        var(--hacker-scene-shade),
+        var(--bg-image-selected, var(--bg-image));
+    background-size: 20px 20px, 20px 20px, cover, cover;
+    background-position: left top, left top, center, center;
+    background-repeat: repeat, repeat, no-repeat, no-repeat;
+}
+
+/* Empty alternatives keep the decorative terminal streams out of the accessibility tree. */
+:root[data-theme="hacker-1"] body::before,
+:root[data-theme="hacker-1"] body::after {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    max-width: calc(100vw - 2rem);
+    color: #8cecdf;
+    --hacker-terminal-opacity: 0.35;
+    opacity: var(--hacker-terminal-opacity);
+    text-shadow: 0 1px 5px #041415, 0 0 12px #399c94;
+    font: 400 clamp(0.6875rem, 1vw, 0.875rem)/1.65 var(--font-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="hacker-1"] body::before {
+    --hacker-terminal-lines: 9;
+    content: "guest@ghost:~$ open scene\A[SIM] WEB NODE / OFFLINE\Aguest@ghost:~$ trace path\A  01 gateway  ...  OK\A  02 web edge ...  OK\A  03 shadow   ...  LOCKED\Aguest@ghost:~$ read signal\A  [!] UNKNOWN HANDSHAKE\A  [*] TRACE PAUSED" / "";
+    inset: var(--hacker-left-y, 18vh) auto auto clamp(1rem, var(--hacker-left-x, 3vw), 4rem);
+}
+
+:root[data-theme="hacker-1"] body::after {
+    content: "guest@ghost:~$ replay feed\A[SIM] FRAME 01 ........\A  WEB EDGE / CHALLENGE\A[SIM] FRAME 02 ........\A  TOKEN REDACTED\A[SIM] FRAME 03 ........\A  SESSION CLOSED\Aguest@ghost:~$ _" / "";
+    inset: auto clamp(1rem, var(--hacker-right-x, 3vw), 4rem) var(--hacker-right-y, 16vh) auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-theme="hacker-1"] body::before {
+        animation: hacker-terminal-stream 12s steps(var(--hacker-terminal-lines), end) infinite;
+    }
+
+    :root[data-theme="hacker-1"] body::after {
+        animation: hacker-terminal-stream 16s steps(8, end) -7s infinite;
+    }
+}
+
+@keyframes hacker-terminal-stream {
+    0% { clip-path: inset(0 0 100% 0); }
+    52%, 100% { clip-path: inset(0); }
+    0%, 82% { opacity: var(--hacker-terminal-opacity); }
+    100% { opacity: 0; }
+}
+
+:root[data-theme="hacker-1"] :is(button, input, select, textarea) {
+    font-family: inherit;
+}
+
+:root[data-theme="hacker-1"] :is(.btn, .btn-nav) {
+    border-radius: var(--radius);
+}
+
+:root[data-theme="hacker-1"] :is(.btn-primary, .btn-success, .btn-danger, .badge) {
+    color: #041415;
+}
+
+:root[data-theme="hacker-1"] a:not([class]) {
+    color: var(--primary-color);
+}
+
+:root[data-theme="hacker-1"] :is(.custom-select-dropdown, .nav-burger-menu) {
+    background-color: #092426;
+}
+
+:root[data-theme="hacker-1"] .custom-select-option.selected {
+    background: #204e50;
+    color: #dbf5f0;
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="hacker-1"] {
+        --bg-image: url('assets/server-room-mobile.webp');
+        --hacker-scene-shade: linear-gradient(180deg, rgba(4, 20, 21, 0.16) 65%, var(--bg-color));
+    }
+
+    :root[data-theme="hacker-1"] body {
+        background-attachment: scroll;
+        background-size: 20px 20px, 20px 20px, 100% max(150vw, 100svh), max(100%, 66.667svh) auto;
+        background-position: top center;
+    }
+
+    :root[data-theme="hacker-1"] body::before {
+        --hacker-terminal-lines: 3;
+        content: "guest@ghost:~$ trace path\A[SIM] WEB NODE / OFFLINE\A[*] TRACE PAUSED" / "";
+        inset: 11vh 1rem auto auto;
+    }
+
+    :root[data-theme="hacker-1"] body::after {
+        display: none;
+    }
+}
+
+@media print {
+    :root[data-theme="hacker-1"] body::before,
+    :root[data-theme="hacker-1"] body::after {
+        display: none;
+    }
+}

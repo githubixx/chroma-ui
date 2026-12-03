@@ -127,6 +127,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `gold-1` | Gold accents and polished surfaces |
 | `golden-moon` | Lunar artwork and SVG button treatments |
 | `golden-orbit-1` | Cosmic obsidian-and-gold bitmap canvas, 9-slice HUD frames, translucent smoked panels, and brushed-amber controls |
+| `hacker-1` | Petrol-teal grid, Share Tech Mono typography, photorealistic server-room artwork, and looping terminal streams |
 | `leather-style-red-1` | Cinematic fashion artwork, glossy red patent surfaces, and chrome frames |
 | `leather-style-black-1` | Natural-color fashion artwork, glossy black patent surfaces, and chrome frames |
 | `lighting-1` | Luminous panels and electric accents |
@@ -147,6 +148,12 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `crt-starfield-1` | CRT/starfield artwork and restrained comet animation |
 | `tactile-cyan-1` | Dark neumorphic matte charcoal surfaces with sculpted shadows and glowing aqua-cyan LED accents |
 | `winter-1` | Glossy cranberry panels and honey-gold accents over a snowy scene with Santa, pets, a swaying snowman, and an occasional comet |
+
+Hacker 1 uses locally served desktop and portrait artwork. Fictional web-node
+terminal streams reveal lines, fade, and loop behind the page: two on wide
+screens and one on mobile. The optional `theme.js` helper randomizes each desktop
+stream within its side on page load and at the start of each new loop. Without
+JavaScript the streams still loop at their default positions. Reduced-motion mode keeps the text still; print hides it.
 
 Winter 1 uses locally served desktop and portrait artwork and a layered
 bitmap snowman. Its animations run without JavaScript; reduced-motion mode

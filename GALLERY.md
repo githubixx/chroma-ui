@@ -56,6 +56,12 @@ inspected at higher resolution.
 
 ![Memory Desk with the golden-orbit-1 theme](screenshots/golden-orbit-1.png)
 
+## hacker-1
+
+![Memory Desk with the Hacker 1 theme and its background terminal streams](screenshots/hacker-1.png)
+
+[Portrait view with the terminal in the background](screenshots/hacker-1-portrait.png)
+
 ## leather-style-black-1
 
 ![Memory Desk with the leather-style-black-1 theme](screenshots/leather-style-black-1.png)

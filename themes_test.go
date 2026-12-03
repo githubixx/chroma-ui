@@ -95,6 +95,9 @@ func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 		"golden-orbit-1/assets/field-recess.webp":                        "bb2532ead41a4a518f8936ce65f57967cc7fe442187ff2d2c21603b27e87c435",
 		"golden-orbit-1/assets/panel-frame.webp":                         "dcec1f0bdc28c4447f7f79c9968c76b398a109a3cd474fe5f536875260469d43",
 		"golden-orbit-1/assets/panel-surface.webp":                       "12fc2129a700c7e51155c23faee114ce42e26794be9fdd991b4b87f856cc7fc5",
+		"hacker-1/theme.yaml":                                            "6e8edfdf8b708547e8484e81b01d3946abb45ad48f27f43e92b99ffcad823e0d",
+		"hacker-1/assets/server-room-desktop.webp":                       "d91655bb3f36b16829b7bde964727a1d1abe909e929b9855e226b0fcebc9027c",
+		"hacker-1/assets/server-room-mobile.webp":                        "fdc3ad2e9eaf5380bc8d7de2f22998ee33e73734fe77bbf901cfc1234f6858b8",
 		"retro-arcade-2/theme.yaml":                                      "ff75753c9f8360726bedaf7f98327c375468b2bea10fbe6464d5bc31c78fd1ad",
 		"retro-arcade-2/assets/planet-saturn.svg":                        "c7365b686b202e9a9aaec014504dd871b15c524b9462c9a0482aa9a1853e9ea0",
 		"retro-arcade-2/assets/planets.svg":                              "686639a9ff4f6291af624497e41dec88938e775ec74e274558bde26cbbc99464",
@@ -225,6 +228,7 @@ func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 	for id, artwork := range map[string]string{
 		"crt-starfield-1":       "crt-sky.webp",
 		"golden-orbit-1":        "canvas-desktop.webp",
+		"hacker-1":              "server-room-desktop.webp",
 		"leather-style-red-1":   "editorial-desktop.webp",
 		"leather-style-black-1": "editorial-desktop.webp",
 		"tactile-cyan-1":        "tactile-cyan-bg.webp",
