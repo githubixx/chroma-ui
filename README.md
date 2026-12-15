@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 50 themes, a validated theme catalog, shared component CSS,
+The library embeds 53 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -141,6 +141,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `retro-arcade` | Pixel typography, noise, and arcade effects |
 | `retro-arcade-2` | 16-bit Amiga space-shooter styling, beveled cobalt chrome, pixel planets, and low-CPU cruising starfighters |
 | `retro-telemetry-1` | Matte dusty charcoal retro-futuristic telemetry surfaces with muted ice-cyan and warm sand-cream accents |
+| `rsi-megademo-1` | Amiga loader bitmap theme with fixed artwork, translucent 9-slice framed panels, chrome and amber controls and a flickering lighter |
 | `solar-system-1` | Solar-system background artwork |
 | `space-night-1` | Responsive night-sky artwork |
 | `spaceship-2` | Sharp SVG-framed controls, panels, and state fills |
@@ -148,6 +149,13 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `crt-starfield-1` | CRT/starfield artwork and restrained comet animation |
 | `tactile-cyan-1` | Dark neumorphic matte charcoal surfaces with sculpted shadows and glowing aqua-cyan LED accents |
 | `winter-1` | Glossy cranberry panels and honey-gold accents over a snowy scene with Santa, pets, a swaying snowman, and an occasional comet |
+
+RSI Megademo 1 reimagine the Red Sector Inc. Amiga loader
+as a fixed backdrop behind smoked panels. Vertical `Loading` lettering on the
+left edge alternates with `Decrunch` on the right. Both shrink to fit the side
+margins on smaller screens, each fading in for two seconds, holding for four
+and fading out for two. Reduced motion keeps Loading and the four-frame flame
+static.
 
 Hacker 1 uses locally served desktop and portrait artwork. Fictional web-node
 terminal streams reveal lines, fade, and loop behind the page: two on wide

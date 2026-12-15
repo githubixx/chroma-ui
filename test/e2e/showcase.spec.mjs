@@ -59,6 +59,7 @@ const themes = [
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
     { id: 'retro-telemetry-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
+    { id: 'rsi-megademo-1', font: 'Rajdhani', radius: 0.25, scheme: 'dark' },
     { id: 'solar-system-1', font: 'Rajdhani', radius: 0.35, scheme: 'dark' },
     { id: 'space-night-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'light', font: 'Inter', radius: 0.75, scheme: 'light' },
@@ -337,6 +338,80 @@ for (const app of ['memory', 'mail']) {
 }
 
 for (const app of ['memory', 'mail']) {
+    for (const [width, height] of [[1920, 1080], [768, 1024], [390, 844]]) {
+        test(`${app} rsi-megademo-1 loader at ${width}px`, async ({ page }, testInfo) => {
+            await page.setViewportSize({ width, height });
+            await open(page, `?app=${app}&theme=rsi-megademo-1`);
+            expect((await page.locator('header').boundingBox()).y).toBe(0);
+            const path = '/demo/skin/themes/rsi-megademo-1/assets/';
+            for (const [selector, pseudo, file] of [
+                ['html', '::before', 'loader.webp'], ['body', '::before', 'loading.svg'],
+                ['html', '::after', 'decrunch.svg'], ['body', '::after', 'flame.svg'],
+            ]) {
+                const layer = await page.locator(selector).evaluate((el, pseudo) => {
+                    const style = getComputedStyle(el, pseudo);
+                    return [style.backgroundImage, style.position, style.animationName];
+                }, pseudo);
+                expect(layer[0]).toContain(path + file);
+                expect(layer.slice(1)).toEqual(['fixed', 'none']);
+            }
+            const card = page.locator('.card').first();
+            const bounds = await card.boundingBox();
+            for (const [selector, pseudo, edge, direction] of [
+                ['body', '::before', 'left', -1], ['html', '::after', 'right', 1],
+            ]) {
+                const label = await page.locator(selector).evaluate((el, [pseudo, edge]) => {
+                    const style = getComputedStyle(el, pseudo);
+                    const matrix = new DOMMatrix(style.transform);
+                    return { rotation: matrix.b, inset: parseFloat(style[edge]), thickness: parseFloat(style.height) };
+                }, [pseudo, edge]);
+                expect(label.rotation).toBe(direction);
+                expect(label.inset).toBeGreaterThanOrEqual(0);
+                const margin = edge === 'left' ? bounds.x : width - bounds.x - bounds.width;
+                expect(label.inset + label.thickness).toBeLessThanOrEqual(margin);
+            }
+            await expect(card).toHaveCSS('background-image', /panel-surface\.webp/);
+            expect(await card.evaluate(el => getComputedStyle(el, '::before').borderImageSource))
+                .toContain(path + 'panel-frame.webp');
+            for (const kind of ['primary', 'secondary']) {
+                const button = page.locator(`.btn-${kind}`).first();
+                const before = await button.boundingBox();
+                await button.hover();
+                await button.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+                expect(await button.boundingBox()).toEqual(before);
+                await expect(button).toHaveCSS('background-image', new RegExp(`control-${kind}\\.webp`));
+                await expect(button).toHaveCSS('transform', 'none');
+            }
+            await card.hover();
+            await expect(card).toHaveCSS('transform', 'none');
+            await page.emulateMedia({ reducedMotion: 'no-preference' });
+            const frames = await page.evaluate(async () => {
+                const animations = document.getAnimations().filter(a => a.animationName?.startsWith('rsi-'));
+                await Promise.all(animations.map(a => a.ready));
+                return [0, 1000, 4000, 8000, 12000, 20000].map(time => {
+                    for (const animation of animations) {
+                        animation.pause();
+                        animation.currentTime = time;
+                    }
+                    return [Number(getComputedStyle(document.body, '::before').opacity),
+                        Number(getComputedStyle(document.documentElement, '::after').opacity),
+                        getComputedStyle(document.body, '::after').backgroundPositionX];
+                });
+            });
+            expect(frames.map(frame => frame.slice(0, 2))).toEqual([
+                [0, 0], [0.5, 0], [1, 0], [0, 0], [0, 1], [1, 0],
+            ]);
+            expect(new Set(frames.map(frame => frame[2])).size).toBeGreaterThan(1);
+            await page.evaluate(() => {
+                for (const animation of document.getAnimations()) {
+                    if (animation.animationName === 'rsi-message') animation.currentTime = 12000;
+                }
+            });
+            await page.screenshot({ path: testInfo.outputPath('decrunch.png') });
+        });
+
+    }
+
     for (const [width, height] of [[1920, 1080], [390, 844]]) {
         test(`${app} winter-1 artwork and motion at ${width}px`, async ({ page }, testInfo) => {
             await page.setViewportSize({ width, height });

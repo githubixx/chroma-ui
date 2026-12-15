@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 253 56">
+  <defs>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".13" stop-color="#39487f"/>
+      <stop offset=".49" stop-color="#020427"/>
+      <stop offset=".54" stop-color="#5964aa"/>
+      <stop offset=".81" stop-color="white"/>
+      <stop offset="1" stop-color="#979cb7"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#chrome)" stroke="#eef3ff" stroke-width="1.5" fill-rule="evenodd"
+        d="M2 2H23L30 9V47L23 54H2ZM13 12V44H19V12Z
+           M35 2H60V12H46V23H58V33H46V44H60V54H35Z
+           M65 7L70 2H91V12H76V44H91V54H70L65 49Z
+           M96 2H119L124 7V26L119 31L125 54H114L109 34H107V54H96ZM107 12V24H113V12Z
+           M129 2H140V44H146V2H157V49L152 54H134L129 49Z
+           M162 54V2H173L181 26V2H191V54H180L172 30V54Z
+           M196 7L201 2H220V12H207V44H220V54H201L196 49Z
+           M225 2H235V23H241V2H251V54H241V33H235V54H225Z"/>
+</svg>
