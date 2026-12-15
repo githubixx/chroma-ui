@@ -46,6 +46,7 @@ func ExampleNewCatalog() {
 	// retro-arcade
 	// retro-arcade-2
 	// retro-telemetry-1
+	// rsi-megademo-1
 	// solar-system-1
 	// space-night-1
 	// spaceship-2

@@ -1,0 +1,201 @@
+/* RSI Megademo 1 - chroma-ui */
+:root[data-theme="rsi-megademo-1"] {
+    color-scheme: dark;
+    --font-sans: 'Rajdhani', system-ui, sans-serif;
+    --font-display: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
+    --primary-color: #ffbc51;
+    --primary-hover: #ffe19a;
+    --secondary-color: #9297ab;
+    --success-color: #53d488;
+    --warning-color: #ffab26;
+    --danger-color: #ff4545;
+    --bg-color: #000;
+    --bg-image: url('assets/loader.webp');
+    --surface-color: #090c20d6;
+    --scene: min(62vw, 92svh, 780px);
+    --message-size: min(4vw, 10svh, 64px);
+    --message-inset: min(1vw, 16px);
+    background: var(--bg-color);
+    --surface-hover: #252e55;
+    --text-color: #f5f6ff;
+    --text-muted: #b7bdd8;
+    --border-color: #626e9c;
+    --shadow: inset 0 1px #ffffff40, inset 0 -2px #000, 0 4px 14px #000a;
+    --shadow-lg: inset 0 1px #ffffff66, 0 0 16px #3158ff44;
+    --recess-shadow: inset 0 2px 6px #000, 0 1px #ffffff30;
+    --nav-active-bg: #202a57;
+    --nav-active-border: #95a8e1;
+    --nav-active-shadow: inset 0 -2px #f21b12;
+    --menu-scrim-color: #000b;
+    --radius: 0.25rem;
+    --spacing: 1rem;
+}
+
+:root[data-theme="rsi-megademo-1"] body {
+    background: transparent;
+    text-shadow: 0 1px 3px #000;
+}
+
+:root[data-theme="rsi-megademo-1"] main a:not([class]) {
+    color: var(--primary-color);
+}
+
+:root[data-theme="rsi-megademo-1"] main.container {
+    width: calc(100% - 2 * (var(--message-size) + var(--message-inset)));
+}
+
+@media (max-width: 600px) {
+    :root[data-theme="rsi-megademo-1"] {
+        --message-size: 12px;
+        --message-inset: 2px;
+    }
+
+    :root[data-theme="rsi-megademo-1"] main.container {
+        width: 100%;
+    }
+}
+
+:root[data-theme="rsi-megademo-1"]::before,
+:root[data-theme="rsi-megademo-1"]::after,
+:root[data-theme="rsi-megademo-1"] body::before,
+:root[data-theme="rsi-megademo-1"] body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+
+:root[data-theme="rsi-megademo-1"]::before {
+    inset: 0;
+    z-index: -2;
+    background: var(--bg-image-selected, var(--bg-image)) center bottom / var(--scene) auto no-repeat;
+}
+
+:root[data-theme="rsi-megademo-1"]::after,
+:root[data-theme="rsi-megademo-1"] body::before {
+    top: 50%;
+    height: var(--message-size);
+}
+
+:root[data-theme="rsi-megademo-1"] body::before {
+    left: var(--message-inset);
+    aspect-ratio: 211 / 56;
+    transform-origin: left top;
+    transform: rotate(-90deg) translateX(-50%);
+    background: url('assets/loading.svg') center / contain no-repeat;
+}
+
+:root[data-theme="rsi-megademo-1"]::after {
+    right: var(--message-inset);
+    aspect-ratio: 253 / 56;
+    transform-origin: right top;
+    transform: rotate(90deg) translateX(50%);
+    background: url('assets/decrunch.svg') center / contain no-repeat;
+    opacity: 0;
+}
+
+/* Anchor the four-frame strip to the lighter wick at (1004, 668) in the 1254px square. */
+:root[data-theme="rsi-megademo-1"] body::after {
+    bottom: calc(var(--scene) * .467);
+    left: calc(50% + var(--scene) * .271);
+    width: calc(var(--scene) * .06);
+    aspect-ratio: 1 / 2;
+    background: url('assets/flame.svg') left top / 400% 100% no-repeat;
+    filter: drop-shadow(0 0 5px #ff7500) drop-shadow(0 0 12px #ff40009c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-theme="rsi-megademo-1"] body::before,
+    :root[data-theme="rsi-megademo-1"]::after {
+        animation: rsi-message 16s ease-in-out infinite;
+    }
+
+    :root[data-theme="rsi-megademo-1"]::after {
+        animation-delay: -8s;
+    }
+
+    :root[data-theme="rsi-megademo-1"] body::after {
+        animation: rsi-flame 480ms steps(1) infinite;
+    }
+}
+
+@keyframes rsi-message {
+    0%, 50%, 100% { opacity: 0; }
+    12.5%, 37.5% { opacity: 1; }
+}
+
+@keyframes rsi-flame {
+    0%, 50%, 100% { background-position-x: 0%; }
+    16%, 82% { background-position-x: 33.333%; }
+    33% { background-position-x: 66.667%; }
+    67% { background-position-x: 100%; }
+}
+
+:root[data-theme="rsi-megademo-1"] header {
+    background: url('assets/control-secondary.webp') center / 100% 100% no-repeat;
+    border-bottom: 1px solid #e3e9ff;
+    box-shadow: 0 -2px #ff1000, 0 2px #cc0c00, 0 4px 14px #000;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    color: #f4f6ff;
+    text-shadow: 0 2px #283876;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.card, .panel, .toolbar, .ui-pager, .ui-item, .data-table th) {
+    background: #06091c80 url('assets/panel-surface.webp') center / 100% 100% no-repeat;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.card, .panel, .toolbar, .ui-pager) {
+    position: relative;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.card, .panel, .toolbar, .ui-pager)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-image: url('assets/panel-frame.webp') 32 / 16px stretch;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(input:not([type=checkbox], [type=radio]), select, textarea, .custom-select-trigger, .progress) {
+    background: url('assets/field-recess.webp') center / 100% 100% no-repeat;
+    color: var(--text-color);
+    box-shadow: var(--recess-shadow);
+}
+
+:root[data-theme="rsi-megademo-1"] select option {
+    background: #090c20;
+}
+
+:root[data-theme="rsi-megademo-1"] .btn-secondary {
+    background: url('assets/control-secondary.webp') center / 100% 100% no-repeat;
+    backdrop-filter: none;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.btn-primary, .progress-bar, .badge) {
+    color: #140600;
+    text-shadow: none;
+    background: url('assets/control-primary.webp') center / 100% 100% no-repeat;
+    border-color: #ffce73;
+    box-shadow: inset 0 -2px #9b2500, 0 1px 4px #000;
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.card, .btn):hover {
+    transform: none;
+}
+
+:root[data-theme="rsi-megademo-1"] .btn:hover:not(:disabled, :active) {
+    filter: brightness(1.15);
+    box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme="rsi-megademo-1"] :is(.custom-select-dropdown, .nav-burger-menu) {
+    background: #090c20;
+}
+
+:root[data-theme="rsi-megademo-1"] .custom-select-option.selected {
+    color: #100600;
+    background: #ffbc51;
+}

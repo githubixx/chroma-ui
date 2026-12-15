@@ -118,6 +118,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the retro-telemetry-1 theme](screenshots/retro-telemetry-1.png)
 
+## rsi-megademo-1
+
+![Memory Desk with the RSI Megademo 1 loader](screenshots/rsi-megademo-1.png)
+
 ## solar-system-1
 
 ![Memory Desk with the solar-system-1 theme](screenshots/solar-system-1.png)
