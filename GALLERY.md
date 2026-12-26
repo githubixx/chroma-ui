@@ -110,6 +110,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the Raumpatrouille 1 theme](screenshots/raumpatrouille-1.png)
 
+## raumpatrouille-2
+
+![Memory Desk during the Raumpatrouille 2 flyby](screenshots/raumpatrouille-2.png)
+
 ## retro-arcade
 
 ![Memory Desk with the retro-arcade theme](screenshots/retro-arcade.png)
