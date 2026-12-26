@@ -43,6 +43,7 @@ func ExampleNewCatalog() {
 	// noir-observatory-1
 	// orbital-amber-1
 	// orbital-amber-2
+	// raumpatrouille-1
 	// retro-arcade
 	// retro-arcade-2
 	// retro-telemetry-1
