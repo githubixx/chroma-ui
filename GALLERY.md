@@ -106,6 +106,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the orbital-amber-2 theme](screenshots/orbital-amber-2.png)
 
+## raumpatrouille-1
+
+![Memory Desk with the Raumpatrouille 1 theme](screenshots/raumpatrouille-1.png)
+
 ## retro-arcade
 
 ![Memory Desk with the retro-arcade theme](screenshots/retro-arcade.png)

@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 53 themes, a validated theme catalog, shared component CSS,
+The library embeds 54 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -138,6 +138,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `noir-observatory-1` | Dark monochrome planetarium exhibition theme with deep matte obsidian surfaces, warm ivory accents, italic serif display headings, and fixed eclipse starfield artwork |
 | `orbital-amber-1` | Curved copper CRT telemetry theme with obsidian glass surfaces, subtle scanlines, and glowing amber phosphor accents |
 | `orbital-amber-2` | Retro-futuristic orbital star-map theme with slate-navy telemetry panels, cream-gold accents, mint-cyan highlights, and striped amber controls |
+| `raumpatrouille-1` | 1960s black-and-white sci-fi glossy bitmap theme with spaceship Orion artwork, chrome 9-slice frames, lacquered glass panels, and Michroma display typography |
 | `retro-arcade` | Pixel typography, noise, and arcade effects |
 | `retro-arcade-2` | 16-bit Amiga space-shooter styling, beveled cobalt chrome, pixel planets, and low-CPU cruising starfighters |
 | `retro-telemetry-1` | Matte dusty charcoal retro-futuristic telemetry surfaces with muted ice-cyan and warm sand-cream accents |

@@ -56,6 +56,7 @@ const themes = [
     { id: 'luxury-1', font: 'Inter', radius: 0.75, scheme: 'dark' },
     { id: 'mantle-1', font: 'Inter', radius: 1, scheme: 'dark' },
     { id: 'matrix-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
+    { id: 'raumpatrouille-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
     { id: 'retro-telemetry-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
@@ -761,7 +762,7 @@ test('hacker-1 repositions each desktop stream independently when it loops', asy
 });
 
 for (const width of [1440, 390]) {
-    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
+    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'raumpatrouille-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
         test(`${theme} uses mounted responsive artwork at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 1000 });
             await open(page, `?theme=${theme}`);
