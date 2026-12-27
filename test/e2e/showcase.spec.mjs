@@ -57,6 +57,7 @@ const themes = [
     { id: 'mantle-1', font: 'Inter', radius: 1, scheme: 'dark' },
     { id: 'matrix-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
     { id: 'raumpatrouille-1', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
+    { id: 'raumpatrouille-2', font: 'Space Grotesk', radius: 0.25, scheme: 'dark' },
     { id: 'retro-arcade', font: 'VT323', radius: 0.35, scheme: 'dark' },
     { id: 'retro-arcade-2', font: 'Share Tech Mono', radius: 0.125, scheme: 'dark' },
     { id: 'retro-telemetry-1', font: 'Space Grotesk', radius: 0.35, scheme: 'dark' },
@@ -762,7 +763,7 @@ test('hacker-1 repositions each desktop stream independently when it loops', asy
 });
 
 for (const width of [1440, 390]) {
-    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'raumpatrouille-1', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
+    for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'raumpatrouille-1', 'raumpatrouille-2', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
         test(`${theme} uses mounted responsive artwork at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 1000 });
             await open(page, `?theme=${theme}`);
@@ -773,6 +774,55 @@ for (const width of [1440, 390]) {
             expect(background).not.toContain(`-${width === 390 ? 'desktop' : 'mobile'}.`);
         });
     }
+
+    test(`raumpatrouille-2 flyby repeats and respects reduced motion at ${width}px`, async ({ page }, testInfo) => {
+        await page.setViewportSize({ width, height: 1000 });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        const midnight = Date.UTC(2026, 0, 1);
+        await page.clock.setFixedTime(midnight);
+        await open(page, '?theme=raumpatrouille-2');
+        const sample = time => page.evaluate(time => {
+            for (const animation of document.getAnimations().filter(a => a.animationName?.startsWith('orion-'))) {
+                animation.pause();
+                animation.currentTime = time;
+            }
+            const style = getComputedStyle(document.body, '::before');
+            const matrix = new DOMMatrix(style.transform);
+            return {
+                opacity: Number(style.opacity), x: matrix.e, y: matrix.f, bank: matrix.b, scale: matrix.a,
+                drift: style.translate, pitch: parseFloat(style.backgroundPositionY),
+            };
+        }, time);
+        const start = await sample(0);
+        expect(start.opacity).toBe(0);
+        expect(start.x).toBeCloseTo(width / 2);
+        expect(start.y).toBeGreaterThan(750);
+        expect(start.scale).toBeLessThan(0.15);
+        const fading = await sample(750);
+        expect(fading.opacity).toBeGreaterThan(0);
+        expect(fading.opacity).toBeLessThan(1);
+        const approach = await sample(1600);
+        expect(approach.opacity).toBe(1);
+        expect(approach.y).toBeLessThan(start.y);
+        expect(approach.scale).toBeGreaterThan(start.scale);
+        expect((await sample(6000)).opacity).toBeCloseTo(0, 5);
+        expect((await sample(29000)).opacity).toBe(0);
+        const pass = await sample(4500);
+        expect(pass.y).toBeLessThan(approach.y);
+        expect(pass.bank).toBeLessThan(approach.bank);
+        expect(pass.scale).toBeGreaterThan(approach.scale);
+        expect(pass.pitch).toBeGreaterThan(approach.pitch);
+        expect(await sample(34500)).toEqual(pass);
+        await page.screenshot({ path: testInfo.outputPath('flyby.png'), fullPage: true });
+        await page.clock.setFixedTime(midnight + 34500);
+        await open(page, '?app=mail&theme=raumpatrouille-2');
+        expect(await sample(0)).toEqual(pass);
+        await page.clock.setFixedTime(midnight + 42000);
+        await page.reload();
+        expect((await sample(1600)).opacity).toBe(0);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        expect(await page.evaluate(() => getComputedStyle(document.body, '::before').content)).toBe('none');
+    });
 
     test(`long theme lists reveal the current selection without scrolling the page at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });

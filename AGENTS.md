@@ -98,6 +98,9 @@
 - Run the smallest existing checks covering the change, expanding to the
   affected theme/application/browser matrix when shared behavior changes.
   Documentation-only edits do not require builds or browser tests.
+- Before declaring a new theme release-ready, run `bash scripts/check-ci.sh`
+  with the supported Go toolchain. Focused tests alone do not cover the effect
+  of a longer theme list on existing themes in both browsers.
 - Verify the library independently of consumer workspaces. The Go version in
   [go.mod](go.mod) and [CI](.github/workflows/ci.yml) is the supported minimum;
   changes must work there, not only with a newer installed toolchain.

@@ -3,7 +3,7 @@
 Reusable themes for server-rendered Go applications, initially extracted from
 [vdradmin-go](https://github.com/githubixx/vdradmin-go).
 
-The library embeds 54 themes, a validated theme catalog, shared component CSS,
+The library embeds 55 themes, a validated theme catalog, shared component CSS,
 configurable navigation templates, and optional JavaScript helpers. Applications
 retain their own content, routes, layouts, authorization, and theme selection.
 
@@ -139,6 +139,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `orbital-amber-1` | Curved copper CRT telemetry theme with obsidian glass surfaces, subtle scanlines, and glowing amber phosphor accents |
 | `orbital-amber-2` | Retro-futuristic orbital star-map theme with slate-navy telemetry panels, cream-gold accents, mint-cyan highlights, and striped amber controls |
 | `raumpatrouille-1` | 1960s black-and-white sci-fi glossy bitmap theme with spaceship Orion artwork, chrome 9-slice frames, lacquered glass panels, and Michroma display typography |
+| `raumpatrouille-2` | Matte 1960s monochrome TV console with Michroma headings and a grainy starfield. A silver Orion fades in low in the sky and banks overhead, revealing its underside through 40 Blender-rendered views. The six-second flyby repeats every 30 seconds unless reduced motion is requested. Load `theme.js` in the page head to keep the flyby synchronized across page loads. |
 | `retro-arcade` | Pixel typography, noise, and arcade effects |
 | `retro-arcade-2` | 16-bit Amiga space-shooter styling, beveled cobalt chrome, pixel planets, and low-CPU cruising starfighters |
 | `retro-telemetry-1` | Matte dusty charcoal retro-futuristic telemetry surfaces with muted ice-cyan and warm sand-cream accents |
@@ -440,6 +441,13 @@ they need a consistent on-disk update.
 
 ## Validation
 
+Before pushing a new theme, run `bash scripts/check-ci.sh` with Go 1.26 and
+Docker. It runs the Go checks below, then the complete browser suite in one
+Playwright run so both browsers appear in the same report. **One passing run
+is sufficient for normal validation.**
+
+To run the checks individually:
+
 ```sh
 GOWORK=off go mod tidy -diff
 GOWORK=off go mod verify
@@ -480,6 +488,16 @@ files against that record; browser tests reject external requests. Reports,
 screenshots, and traces go to ignored `test-results/` and `playwright-report/`.
 Browser selectors can be passed to the runner,
 for example `bash scripts/test-e2e.sh --project=firefox`.
+
+`--repeat-each` is optional and intended for troubleshooting intermittent
+failures. To avoid repeating the full suite, replace `<theme-id>` with the
+affected theme's ID and run its matching tests three times:
+
+```sh
+bash scripts/test-e2e.sh --grep '<theme-id>' --repeat-each=3
+```
+
+Copy any reports or failure artifacts you need to keep before the next run.
 
 Develop against a local checkout with an external Go workspace, not a
 committed local `replace` directive. Consumers must eventually pin a real
