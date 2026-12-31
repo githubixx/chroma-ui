@@ -25,6 +25,7 @@ func ExampleNewCatalog() {
 	// crt-starfield-1
 	// dark
 	// fitness
+	// funny-raccoon-1
 	// glas-1
 	// glas-2
 	// glas-3

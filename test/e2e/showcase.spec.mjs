@@ -43,6 +43,7 @@ const themes = [
     { id: 'astro-visor-1', font: 'Space Grotesk', radius: 0.45, scheme: 'dark' },
     { id: 'aurora-glass-1', font: 'Manrope', radius: 0.5, scheme: 'dark' },
     { id: 'fitness', font: 'Inter', radius: 1.25, scheme: 'dark' },
+    { id: 'funny-raccoon-1', font: 'Inter', radius: 0.35, scheme: 'dark' },
     { id: 'glas-1', font: 'Inter', radius: 0.75, scheme: 'light' },
     { id: 'glas-2', font: 'Manrope', radius: 1, scheme: 'dark' },
     { id: 'glas-3', font: 'Manrope', radius: 1, scheme: 'dark' },
@@ -267,7 +268,7 @@ for (const app of ['memory', 'mail']) {
                 await expect(page.getByRole('button', { name: app === 'memory' ? 'Create memory' : 'Create mailbox' })).toBeVisible();
                 expect(await page.locator('html').getAttribute('data-theme')).toBe(theme.id);
                 await expect(page.locator('html')).toHaveCSS('color-scheme', theme.scheme);
-                if (app === 'memory') {
+                if (app === 'memory' || theme.id === 'funny-raccoon-1') {
                     // Capture the sticky header before element screenshots scroll the page.
                     expect(await page.evaluate(() => window.scrollY)).toBe(0);
                     await page.screenshot({ path: testInfo.outputPath('showcase.png'), fullPage: true });
@@ -763,6 +764,19 @@ test('hacker-1 repositions each desktop stream independently when it loops', asy
 });
 
 for (const width of [1440, 390]) {
+    test(`funny-raccoon-1 uses mounted artwork at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1000 });
+        await open(page, '?theme=funny-raccoon-1');
+        const background = await page.locator('body').evaluate(body => {
+            const style = getComputedStyle(body);
+            return { image: style.backgroundImage, position: style.backgroundPosition, repeat: style.backgroundRepeat };
+        });
+        expect(background.image).toContain('/demo/skin/themes/funny-raccoon-1/assets/raccoon-selfie.webp');
+        expect(background.position).toContain(width === 390 ? '76%' : '50%');
+        expect(background.repeat.split(',').every(layer => layer.trim() === 'no-repeat')).toBe(true);
+        await expectRasterTextContrast(page, page.locator('.card p').first(), [211, 203, 187]);
+    });
+
     for (const theme of ['aurora-glass-1', 'golden-orbit-1', 'matrix-1', 'raumpatrouille-1', 'raumpatrouille-2', 'space-night-1', 'leather-style-red-1', 'leather-style-black-1']) {
         test(`${theme} uses mounted responsive artwork at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 1000 });
@@ -948,6 +962,21 @@ async function expectRasterTextContrast(page, locator, foreground) {
     }
     expect(contrast, `${locator} needs 4.5:1 text contrast over the rendered raster surface`).toBeGreaterThanOrEqual(4.5);
 }
+
+test.describe('funny-raccoon-1 native controls', () => {
+    test.use({ javaScriptEnabled: false });
+    for (const app of ['memory', 'mail']) {
+        test(`${app} keeps the theme selector and form controls usable without JavaScript`, async ({ page }) => {
+            const response = await page.goto(`/?app=${app}&theme=funny-raccoon-1`);
+            expect(response.status()).toBe(200);
+            await expect(page.getByLabel('Theme', { exact: true })).toHaveValue('funny-raccoon-1');
+            await page.locator('#visibility').selectOption('shared');
+            await expect(page.locator('#visibility')).toHaveValue('shared');
+            await page.getByLabel('Navigate', { exact: true }).click();
+            await expect(page.locator('.nav-burger-menu a').first()).toBeVisible();
+        });
+    }
+});
 
 test.describe('aurora-glass-1 native material controls', () => {
     test.use({ javaScriptEnabled: false });
