@@ -32,6 +32,10 @@ inspected at higher resolution.
 
 ![Memory Desk with the fitness theme](screenshots/fitness.png)
 
+## funny-raccoon-1
+
+![Memory Desk with the funny-raccoon-1 theme](screenshots/funny-raccoon-1.png)
+
 ## glas-1
 
 ![Memory Desk with the glas-1 theme](screenshots/glas-1.png)

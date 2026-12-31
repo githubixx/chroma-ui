@@ -121,6 +121,7 @@ replacement with the same ID. This value is assigned by the catalog, not YAML.
 | `aurora-glass-1` | Aurora artwork, glass panels, and framed controls |
 | `cartoon-1` | Rounded, colorful panels and Fredoka typography |
 | `fitness` | High-energy colors and textured surfaces |
+| `funny-raccoon-1` | Vintage monochrome screenprint with a laughing raccoon selfie, UFO, and ink-and-paper panels |
 | `glas-1` | Light glass surfaces |
 | `glas-2` | Midnight indigo glass surfaces with magenta-violet and cyan highlights |
 | `glas-3` | Dark smoked charcoal glass surfaces with crisp silver specular rims and turquoise-cyan accents |

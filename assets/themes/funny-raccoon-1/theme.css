@@ -1,0 +1,144 @@
+/* Funny Raccoon 1 - chroma-ui */
+
+:root[data-theme="funny-raccoon-1"] {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --primary-color: #f0e7d4;
+    --primary-hover: #fff9ec;
+    --secondary-color: #a7a399;
+    --success-color: #6dca8b;
+    --warning-color: #edbe60;
+    --danger-color: #ee7771;
+    --bg-color: #111211;
+    --bg-image: url('assets/raccoon-selfie.webp');
+    --surface-color: rgba(24, 25, 23, 0.88);
+    --surface-hover: rgba(240, 231, 212, 0.12);
+    --text-color: #f7f0e2;
+    --text-muted: #d3cbbb;
+    --border-color: rgba(240, 231, 212, 0.48);
+    --shadow: 3px 4px 0 rgba(0, 0, 0, 0.75);
+    --shadow-lg: 5px 6px 0 rgba(0, 0, 0, 0.8);
+    --nav-active-bg: #eee5d3;
+    --nav-active-border: #eee5d3;
+    --nav-active-shadow: none;
+    --menu-scrim-color: rgba(0, 0, 0, 0.65);
+    --menu-scrim-padding: 16px;
+    --radius: 0.35rem;
+    --spacing: 1rem;
+    color-scheme: dark;
+}
+
+:root[data-theme="funny-raccoon-1"] body {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(12, 13, 12, 0.62), rgba(12, 13, 12, 0.62)), var(--bg-image-selected, var(--bg-image));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+:root[data-theme="funny-raccoon-1"] header,
+:root[data-theme="funny-raccoon-1"] footer {
+    background: #171816;
+    border-color: #c1b8a7;
+}
+
+:root[data-theme="funny-raccoon-1"] :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+:root[data-theme="funny-raccoon-1"] a {
+    color: #f5e8ce;
+}
+
+:root[data-theme="funny-raccoon-1"] :is(.nav-links a, .nav-burger-menu a)[aria-current="page"],
+:root[data-theme="funny-raccoon-1"] :is(.nav-links a, .nav-burger-menu a).active {
+    color: #171816;
+}
+
+:root[data-theme="funny-raccoon-1"] :is(.card, .panel, .toolbar, .ui-item) {
+    border-width: 2px;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn {
+    border-radius: var(--radius);
+    font-weight: 700;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn-primary {
+    background: #eee5d3;
+    color: #171816;
+    border-color: #fff9ec;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn-primary:hover {
+    background: #fff9ec;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn-secondary {
+    background: #292a27;
+    color: #f7f0e2;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn-success {
+    background: #28683d;
+    color: #fff;
+}
+
+:root[data-theme="funny-raccoon-1"] .btn-danger {
+    background: #9c3333;
+    color: #fff;
+}
+
+:root[data-theme="funny-raccoon-1"] .badge {
+    background: #eee5d3;
+    color: #171816;
+    font-weight: 700;
+}
+
+:root[data-theme="funny-raccoon-1"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .custom-select-trigger) {
+    background: #22231f;
+    color: #f7f0e2;
+    border-color: #b6ae9f;
+}
+
+:root[data-theme="funny-raccoon-1"] :is(.nav-burger-menu, .custom-select-dropdown) {
+    background: #22231f;
+    color: #f7f0e2;
+    border-color: #b6ae9f;
+}
+
+:root[data-theme="funny-raccoon-1"] .custom-select-option.selected {
+    background: #eee5d3;
+    color: #171816;
+}
+
+:root[data-theme="funny-raccoon-1"] .toggle-chip-input:checked + .toggle-chip {
+    background: #eee5d3;
+    color: #171816;
+}
+
+:root[data-theme="funny-raccoon-1"] .progress {
+    background: #111211;
+}
+
+:root[data-theme="funny-raccoon-1"] .progress-bar {
+    background: #eee5d3;
+}
+
+@media (max-width: 768px) {
+    :root[data-theme="funny-raccoon-1"] body {
+        background-position: 76% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="funny-raccoon-1"] :is(.card, .btn) {
+        transition: none;
+    }
+
+    :root[data-theme="funny-raccoon-1"] :is(.card:hover, .btn:hover) {
+        transform: none;
+    }
+}

@@ -16,6 +16,8 @@ import (
 
 func TestBundledThemeMetadataAndArtwork(t *testing.T) {
 	fingerprints := map[string]string{
+		"funny-raccoon-1/theme.yaml":                                     "fc6b3f29ccd7d57b5d2b22580dbf2fe4406886ac5a8860bd801864d23c5c1125",
+		"funny-raccoon-1/assets/raccoon-selfie.webp":                     "39fcd727740445eea6cd1d4b0c3d07d283d57af394e45edfed29b16981982f96",
 		"leather-style-black-1/theme.yaml":                               "46c6b45fdb6cc2c211e23d2623594b4c8cdfc17fe9c0c796449cdbf6f142c04e",
 		"leather-style-black-1/assets/control-surface.webp":              "45eea860786f35219484831e5d01e29ee0965b15521d99cbfa98f9364b958dea",
 		"leather-style-black-1/assets/editorial-desktop.webp":            "766dc4a73771d5b0a9116eed62f441b7a4ca5e23e67b49171f79eed9e90020d9",
@@ -249,6 +251,7 @@ func TestThemeReferencesArePortableAndPublic(t *testing.T) {
 func TestWholeOverrideDoesNotBorrowBundledArtwork(t *testing.T) {
 	for id, artwork := range map[string]string{
 		"crt-starfield-1":       "crt-sky.webp",
+		"funny-raccoon-1":       "raccoon-selfie.webp",
 		"golden-orbit-1":        "canvas-desktop.webp",
 		"hacker-1":              "server-room-desktop.webp",
 		"leather-style-red-1":   "editorial-desktop.webp",
