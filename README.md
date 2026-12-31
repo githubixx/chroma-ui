@@ -369,6 +369,9 @@ dispatch a `change` event to refresh an existing widget.
 
 ## Local theme overrides
 
+See [Creating themes](THEMES.md) for a working example, CSS variable
+reference and artwork preparation instructions.
+
 `NewCatalog` accepts an optional `fs.FS` whose root contains theme directories:
 
 ```text
